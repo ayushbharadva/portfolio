@@ -1,0 +1,9 @@
+@import './theme/light';
+@import './theme/dark';
+
+body {
+	background-color: var(--bg-color);
+	color: var(--text-color);
+	margin: 0;
+	font-family: sans-serif;
+}

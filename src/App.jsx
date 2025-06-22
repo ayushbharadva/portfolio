@@ -1,12 +1,16 @@
 import './App.css';
+import About from './components/About';
+import Header from './components/Header';
+import Home from './components/Home';
 
 function App() {
 
   return (
-    <>
-      <h1>Portfolio</h1>
-      <p>Coming soon..</p>
-    </>
+    <div>
+      <Header />
+      <About />
+      <Home />
+    </div>
   );
 }
 
