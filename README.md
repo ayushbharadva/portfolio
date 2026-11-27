@@ -1,12 +1,19 @@
-# React + Vite
+# Portfolio — Ayush Bharadva
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio site. Next.js 15 (App Router) + Tailwind CSS v4 + Motion.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## Edit content
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+All copy (bio, experience, projects, skills, links) lives in `src/data/content.ts`.
+Sections are in `src/components/`; colors, fonts and keyframes are in `src/app/globals.css`.
+
+## Deploy
+
+Push to GitHub and import the repo on [Vercel](https://vercel.com/new). No configuration needed.
