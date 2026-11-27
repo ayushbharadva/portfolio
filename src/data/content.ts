@@ -123,6 +123,7 @@ export const projects: Project[] = [
     stack: ["Cognee", "LLMs", "GitHub OAuth", "Python"],
     status: "Hackathon",
     repo: "https://github.com/ayushbharadva/patch-pilot",
+    live: "https://patchpilotapp.vercel.app",
     accent: "from-sky-300 via-indigo-400 to-violet-500",
   },
   {
