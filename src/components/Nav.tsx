@@ -45,6 +45,14 @@ export function Nav() {
               {i.label}
             </a>
           ))}
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full px-4 py-1.5 text-sm text-fog transition hover:bg-white/5 hover:text-snow"
+          >
+            Resume
+          </a>
         </nav>
         <a
           href={`mailto:${profile.email}`}
@@ -77,11 +85,15 @@ export function Nav() {
           >
             {[
               ...items,
+              { href: profile.resume, label: "Resume", external: true },
               { href: `mailto:${profile.email}`, label: "Say hello" },
             ].map((i) => (
               <a
                 key={i.href}
                 href={i.href}
+                {...("external" in i && i.external
+                  ? { target: "_blank", rel: "noreferrer" }
+                  : {})}
                 onClick={() => setOpen(false)}
                 className="rounded-2xl px-4 py-3 font-display text-2xl font-semibold hover:bg-white/5"
               >

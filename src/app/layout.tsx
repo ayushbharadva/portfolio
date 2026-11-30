@@ -10,15 +10,25 @@ const display = Space_Grotesk({
 const body = Inter({ variable: "--nf-body", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--nf-mono", subsets: ["latin"] });
 
+const siteTitle = "Ayush Bharadva — React Native Engineer";
+const siteDescription =
+  "React Native engineer building Android and iOS apps end to end, from the UI to native modules in Kotlin and Swift.";
+
 export const metadata: Metadata = {
-  title: "Ayush Bharadva — React Native Engineer",
-  description:
-    "React Native engineer building production Android and iOS apps for smart home and connected devices: AI assistants, MQTT, WebRTC, BLE and the New Architecture.",
+  metadataBase: new URL("https://portfolio-ayushbharadva.vercel.app"),
+  title: siteTitle,
+  description: siteDescription,
   openGraph: {
-    title: "Ayush Bharadva — React Native Engineer",
-    description:
-      "Production React Native apps for smart homes, connected devices and AI assistants.",
+    title: siteTitle,
+    description: siteDescription,
+    url: "/",
+    siteName: "Ayush Bharadva",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
   },
 };
 

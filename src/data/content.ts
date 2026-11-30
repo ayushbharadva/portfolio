@@ -8,6 +8,8 @@ export const profile = {
   platforms: "Android & iOS",
   location: "Ahmedabad, India",
   email: "aayush.bharadva25@gmail.com",
+  // Public copy of the resume without the phone number.
+  resume: "/Ayush_Bharadva_Resume.pdf",
   links: {
     github: "https://github.com/ayushbharadva",
     linkedin: "https://www.linkedin.com/in/ayushbharadva256/",
@@ -59,7 +61,7 @@ export const experience = {
       name: "Octopus Home",
       tagline: "Smart camera & video doorbell app",
       points: [
-        "Integrated a third-party IoT SDK's sign-in and device pairing over Bluetooth and Wi-Fi.",
+        "Integrated a third-party SDK's sign-in and device pairing over Bluetooth and Wi-Fi.",
         "Exposed the SDK to React Native through TurboModules on Android and iOS.",
         "Delivered live video streaming and remote control of smart cameras and video doorbells through these native modules.",
       ],
@@ -227,7 +229,7 @@ export const marquee = [
 
 export const education = {
   school: "Darshan University",
-  degree: "B.Tech in Computer Science Engineering",
+  degree: "B.E. in Computer Engineering",
   period: "2020 – 2024",
   location: "Rajkot, Gujarat",
 };

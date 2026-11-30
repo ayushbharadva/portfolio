@@ -161,6 +161,14 @@ export function Hero() {
           >
             LinkedIn
           </a>
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full border border-line px-6 py-3 font-semibold transition hover:border-snow/40 hover:bg-white/5"
+          >
+            Resume
+          </a>
         </motion.div>
       </motion.div>
 
