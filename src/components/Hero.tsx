@@ -16,7 +16,12 @@ const ease = [0.16, 1, 0.3, 1] as const;
 
 function SplitWord({ word, delay }: { word: string; delay: number }) {
   return (
-    <span className="inline-flex overflow-hidden" aria-hidden>
+    // Padding (cancelled by negative margin) keeps descenders and the last
+    // letter's outline inside the reveal mask without changing layout.
+    <span
+      className="-mr-[0.08em] -mb-[0.16em] inline-flex overflow-hidden pr-[0.08em] pb-[0.16em]"
+      aria-hidden
+    >
       {word.split("").map((ch, i) => (
         <motion.span
           key={i}
@@ -42,7 +47,9 @@ function RotatingWord() {
     return () => clearInterval(t);
   }, []);
   return (
-    <span className="relative inline-grid overflow-hidden align-bottom">
+    // Own line with a fixed one-line height, so words of different lengths
+    // never reflow the paragraph (which used to make the hero jump).
+    <span className="relative grid h-[1.375em] overflow-hidden">
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={profile.rotating[i]}
@@ -127,9 +134,10 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 1, ease }}
-          className="mt-10 max-w-2xl font-display text-2xl leading-snug text-fog sm:text-4xl"
+          className="mt-10 max-w-3xl font-display text-2xl leading-snug text-balance text-fog sm:text-4xl"
         >
-          I build React Native apps for <RotatingWord />
+          I build React Native apps that are
+          <RotatingWord />
         </motion.p>
 
         <motion.div

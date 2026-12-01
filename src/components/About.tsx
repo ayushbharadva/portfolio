@@ -57,11 +57,9 @@ export function About() {
         <SectionLabel index="01">About</SectionLabel>
         <Reveal>
           <p className="max-w-4xl font-display text-3xl font-medium leading-tight tracking-tight sm:text-5xl">
-            I turn{" "}
-            <span className="text-volt">
-              hardware, AI and real-time protocols
-            </span>{" "}
-            into apps that feel effortless in your hand.
+            I build{" "}
+            <span className="text-volt">AI-powered, production-grade</span>{" "}
+            mobile apps that stay fast and maintainable as they scale.
           </p>
         </Reveal>
         <Reveal delay={0.1}>

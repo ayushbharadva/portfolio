@@ -28,8 +28,9 @@ export function Experience() {
               {experience.period} · {experience.location}
             </p>
             <p className="mt-6 max-w-sm text-fog">
-              Four products across smart home, security cameras, robotics and
-              collectible toys, all in React Native on Android and iOS.
+              Four React Native products for Android and iOS: an LLM-powered
+              assistant, live video streaming, real-time control and 3D
+              rendering.
             </p>
           </Reveal>
           <Reveal

@@ -60,8 +60,8 @@ export function Contact() {
               <span className="text-volt">together.</span>
             </h2>
             <p className="mt-8 max-w-md text-lg text-fog">
-              Open to React Native roles and interesting connected-device or AI
-              work. My inbox is always open.
+              Open to React Native and AI engineering roles. My inbox is always
+              open.
             </p>
             <button
               onClick={async () => {

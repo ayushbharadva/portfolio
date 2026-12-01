@@ -12,7 +12,7 @@ const mono = JetBrains_Mono({ variable: "--nf-mono", subsets: ["latin"] });
 
 const siteTitle = "Ayush Bharadva — React Native Engineer";
 const siteDescription =
-  "React Native engineer building Android and iOS apps end to end, from the UI to native modules in Kotlin and Swift.";
+  "React Native engineer building AI-powered, production-ready Android and iOS apps that scale.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-ayushbharadva.vercel.app"),

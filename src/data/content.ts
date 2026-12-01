@@ -14,22 +14,23 @@ export const profile = {
     github: "https://github.com/ayushbharadva",
     linkedin: "https://www.linkedin.com/in/ayushbharadva256/",
   },
+  // Each phrase completes "I build React Native apps that are …"
   rotating: [
-    "smart homes",
-    "AI assistants",
-    "live video",
-    "BLE devices",
-    "robot mowers",
+    "AI-powered",
+    "production-ready",
+    "built to scale",
+    "real-time",
+    "offline-first",
   ],
   summary:
-    "I build production React Native apps for Android and iOS, focused on smart home and connected-device products. At ZURU Tech I built Qe'ra, an AI assistant that controls devices through LLM function calling, led two major React Native version upgrades and the move to the New Architecture, and delivered real-time device control over MQTT, WebRTC and BLE.",
+    "I build production React Native apps for Android and iOS, with a focus on AI features and codebases that hold up as they grow. At ZURU Tech I built Qe'ra, an AI assistant that turns natural language into app actions through LLM function calling, led two major React Native version upgrades and the move to the New Architecture, and shipped apps that are live on the App Store and Google Play.",
 };
 
 export const stats = [
   { value: 3, suffix: "+", label: "years shipping React Native" },
-  { value: 4, suffix: "", label: "products at ZURU Tech" },
-  { value: 8, suffix: "", label: "device types controlled over MQTT" },
-  { value: 3200, suffix: "", label: "puzzles bundled in ChessPal" },
+  { value: 2, suffix: "", label: "apps live on the App Store & Google Play" },
+  { value: 2, suffix: "", label: "major React Native version upgrades led" },
+  { value: 4, suffix: "", label: "products built at ZURU Tech" },
 ];
 
 export type Product = {
@@ -48,29 +49,34 @@ export const experience = {
   products: [
     {
       name: "ZURU Smarthome",
-      tagline: "Smart home control app",
+      tagline: "Consumer app with an AI assistant",
       points: [
-        "Designed and developed Qe'ra, an AI smart home assistant that controls and monitors devices by voice and text, using the OpenAI SDK with LLM function calling to run the matching device action.",
+        "Designed and developed Qe'ra, an AI assistant that lets users control and monitor their home by voice and text, built on the OpenAI SDK with LLM function calling to run the matching action.",
         "Led two major React Native version upgrades, 0.65 to 0.75 and 0.75 to 0.82, moving the app onto the New Architecture and from React 17 to React 19.",
-        "Engineered real-time control for 8 device types over MQTT, with live status sync across lights, doors, locks, fans and more.",
-        "Built smart doorbell calling: push-notification incoming calls, live audio/video over WebRTC and in-app call controls.",
+        "Engineered real-time state sync over MQTT across 8 device types, with live status updates in the app.",
+        "Built in-app video calling: push-notification incoming calls, live audio/video over WebRTC and in-app call controls.",
       ],
-      tags: ["LLM function calling", "New Architecture", "MQTT", "WebRTC"],
+      tags: [
+        "LLM function calling",
+        "OpenAI SDK",
+        "New Architecture",
+        "WebRTC",
+      ],
     },
     {
       name: "Octopus Home",
-      tagline: "Smart camera & video doorbell app",
+      tagline: "Live video streaming app",
       points: [
         "Integrated a third-party SDK's sign-in and device pairing over Bluetooth and Wi-Fi.",
         "Exposed the SDK to React Native through TurboModules on Android and iOS.",
         "Delivered live video streaming and remote control of smart cameras and video doorbells through these native modules.",
       ],
-      tags: ["TurboModules", "Bluetooth", "Live video"],
+      tags: ["TurboModules", "Native SDK bridging", "Live video"],
       inStores: true,
     },
     {
       name: "Robot Lawn Mower",
-      tagline: "Device control app",
+      tagline: "Real-time control app",
       points: [
         "Built BLE connectivity and real-time control, with a live map of the mower's position, path, mowed areas, boundary and zones, plus joystick manual driving.",
       ],
@@ -78,7 +84,7 @@ export const experience = {
     },
     {
       name: "PopCons",
-      tagline: "Collectible-toy companion app",
+      tagline: "3D companion app",
       points: [
         "Built interactive 3D character rendering with Three.js, and BLE control of smart light boards: discovery, pairing, connection lifecycle and real-time lighting.",
       ],
@@ -92,13 +98,23 @@ export type Project = {
   name: string;
   blurb: string;
   stack: string[];
-  status: string;
+  status?: string;
   repo: string;
   live?: string;
   accent: string; // tailwind gradient classes
 };
 
 export const projects: Project[] = [
+  {
+    name: "PatchPilot",
+    blurb:
+      "Incident memory that never goes stale. It remembers incidents from GitHub issues, recalls evidence-backed root causes through graph-based retrieval, and forgets workarounds a new release has replaced. Built for the WeMakeDevs × Cognee hackathon.",
+    stack: ["Cognee", "RAG", "LLMs", "Python"],
+    status: "Hackathon",
+    repo: "https://github.com/ayushbharadva/patch-pilot",
+    live: "https://patchpilotapp.vercel.app",
+    accent: "from-sky-300 via-indigo-400 to-violet-500",
+  },
   {
     name: "ChessPal",
     blurb:
@@ -112,39 +128,19 @@ export const projects: Project[] = [
     name: "Overgrowth",
     blurb:
       "Feed it a GitHub username and it grows a living, generative tree from years of commits, languages, stars and abandoned side projects. Built for the DEV Weekend Challenge.",
-    stack: ["Generative art", "GitHub API", "Gemini", "ElevenLabs"],
+    stack: ["Gemini", "ElevenLabs", "GitHub API", "Generative art"],
     status: "Live",
     repo: "https://github.com/ayushbharadva/overgrowth",
     live: "https://overgrowth-one.vercel.app",
     accent: "from-amber-300 via-orange-400 to-rose-500",
   },
   {
-    name: "PatchPilot",
-    blurb:
-      "Incident memory that never goes stale. It remembers incidents from GitHub issues, recalls evidence-backed root causes, and forgets workarounds a new release has replaced. Built for the WeMakeDevs × Cognee hackathon.",
-    stack: ["Cognee", "LLMs", "GitHub OAuth", "Python"],
-    status: "Hackathon",
-    repo: "https://github.com/ayushbharadva/patch-pilot",
-    live: "https://patchpilotapp.vercel.app",
-    accent: "from-sky-300 via-indigo-400 to-violet-500",
-  },
-  {
     name: "react-native-frame-metrics",
     blurb:
       "A jank diagnoser for React Native: measures UI-thread and JS-thread frame drops independently through a TurboModule, so the number points at the layer that needs fixing.",
     stack: ["TurboModules", "Performance", "Library"],
-    status: "Pre-release",
     repo: "https://github.com/ayushbharadva/react-native-frame-metrics",
     accent: "from-fuchsia-300 via-pink-400 to-red-500",
-  },
-  {
-    name: "SplitLedger",
-    blurb:
-      "An offline-first shared expense ledger: a durable mutation outbox over encrypted SQLite, where the network is a background sync channel rather than a dependency. Tuned for low-end Android.",
-    stack: ["React Native", "SQLite", "Offline sync"],
-    status: "Pre-release",
-    repo: "https://github.com/ayushbharadva/splitledger",
-    accent: "from-cyan-300 via-teal-400 to-emerald-500",
   },
 ];
 
@@ -152,6 +148,18 @@ export const skills: { group: string; items: string[] }[] = [
   {
     group: "Languages",
     items: ["TypeScript", "JavaScript", "Kotlin", "Swift", "Python", "SQL"],
+  },
+  {
+    group: "AI & LLMs",
+    items: [
+      "LLM function calling",
+      "OpenAI SDK",
+      "RAG",
+      "Knowledge graphs (Cognee)",
+      "Gemini API",
+      "ElevenLabs",
+      "Prompt engineering",
+    ],
   },
   {
     group: "React Native",
@@ -171,7 +179,7 @@ export const skills: { group: string; items: string[] }[] = [
     ],
   },
   {
-    group: "Native & Device",
+    group: "Native & Real-time",
     items: [
       "Native Modules",
       "BLE",
@@ -215,16 +223,16 @@ export const skills: { group: string; items: string[] }[] = [
 export const marquee = [
   "React Native",
   "TypeScript",
+  "LLM function calling",
+  "RAG",
   "New Architecture",
   "TurboModules",
-  "MQTT",
+  "OpenAI SDK",
   "WebRTC",
-  "BLE",
-  "LLM function calling",
+  "Python",
   "Reanimated",
-  "Three.js",
   "Expo",
-  "Zustand",
+  "Three.js",
 ];
 
 export const education = {

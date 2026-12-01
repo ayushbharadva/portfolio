@@ -52,15 +52,17 @@ function TiltCard({ p, index }: { p: Project; index: number }) {
         <span className="font-mono text-sm text-fog">
           {String(index + 1).padStart(2, "0")}
         </span>
-        <span
-          className={`rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-wider ${
-            p.status === "Live"
-              ? "bg-volt text-ink"
-              : "border border-line text-fog"
-          }`}
-        >
-          {p.status}
-        </span>
+        {p.status && (
+          <span
+            className={`rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-wider ${
+              p.status === "Live"
+                ? "bg-volt text-ink"
+                : "border border-line text-fog"
+            }`}
+          >
+            {p.status}
+          </span>
+        )}
       </div>
 
       <h3
@@ -126,11 +128,7 @@ export function Projects() {
 
         <div className="mt-16 grid gap-6 md:grid-cols-2">
           {projects.map((p, i) => (
-            <Reveal
-              key={p.name}
-              delay={(i % 2) * 0.1}
-              className={i === 0 ? "md:col-span-2" : ""}
-            >
+            <Reveal key={p.name} delay={(i % 2) * 0.1} className="h-full">
               <TiltCard p={p} index={i} />
             </Reveal>
           ))}
