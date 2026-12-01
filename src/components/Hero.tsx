@@ -125,7 +125,7 @@ export function Hero() {
           <span className="block">
             <SplitWord word="Ayush" delay={0.25} />
           </span>
-          <span className="block text-outline">
+          <span className="mt-[0.12em] block text-outline">
             <SplitWord word="Bharadva" delay={0.45} />
           </span>
         </h1>

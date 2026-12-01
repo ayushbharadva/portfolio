@@ -106,23 +106,23 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "PatchPilot",
-    blurb:
-      "Incident memory that never goes stale. It remembers incidents from GitHub issues, recalls evidence-backed root causes through graph-based retrieval, and forgets workarounds a new release has replaced. Built for the WeMakeDevs × Cognee hackathon.",
-    stack: ["Cognee", "RAG", "LLMs", "Python"],
-    status: "Hackathon",
-    repo: "https://github.com/ayushbharadva/patch-pilot",
-    live: "https://patchpilotapp.vercel.app",
-    accent: "from-sky-300 via-indigo-400 to-violet-500",
-  },
-  {
     name: "ChessPal",
     blurb:
       "An offline-first chess learning app with 3,200 bundled puzzles, opening guides, spaced repetition and on-device progress. Puzzle and opening content is verified with Stockfish, and CI runs type checks, lint, tests and an Android bundle build.",
     stack: ["React Native", "Expo", "TypeScript", "Zustand", "Jest"],
-    status: "In development",
+    status: "Pre-release",
     repo: "https://github.com/ayushbharadva/chesspal",
     accent: "from-lime-300 via-emerald-400 to-teal-500",
+  },
+  {
+    name: "PatchPilot",
+    blurb:
+      "Incident memory that never goes stale. It remembers incidents from GitHub issues, recalls evidence-backed root causes through graph-based retrieval, and forgets workarounds a new release has replaced. Built for the WeMakeDevs × Cognee hackathon.",
+    stack: ["Cognee", "RAG", "LLMs", "Python"],
+    status: "Live",
+    repo: "https://github.com/ayushbharadva/patch-pilot",
+    live: "https://patchpilotapp.vercel.app",
+    accent: "from-sky-300 via-indigo-400 to-violet-500",
   },
   {
     name: "Overgrowth",
@@ -236,7 +236,7 @@ export const marquee = [
 ];
 
 export const education = {
-  school: "Darshan University",
+  school: "Gujarat Technological University",
   degree: "B.E. in Computer Engineering",
   period: "2020 – 2024",
   location: "Rajkot, Gujarat",
