@@ -10,9 +10,9 @@ const display = Space_Grotesk({
 const body = Inter({ variable: "--nf-body", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--nf-mono", subsets: ["latin"] });
 
-const siteTitle = "Ayush Bharadva — React Native Engineer";
+const siteTitle = "Ayush Bharadva — Software Engineer · AI & Full Stack";
 const siteDescription =
-  "React Native engineer building AI-powered, production-ready Android and iOS apps that scale.";
+  "Software engineer building AI-powered, production-ready products end to end: LLM features, Python backends, and web and mobile apps.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-ayushbharadva.vercel.app"),

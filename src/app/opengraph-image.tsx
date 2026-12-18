@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { brandFonts, colors } from "./brand-font";
 
-export const alt = "Ayush Bharadva, React Native Engineer";
+export const alt = "Ayush Bharadva, Software Engineer, AI & Full Stack";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -46,7 +46,7 @@ export default async function OpengraphImage() {
               background: colors.volt,
             }}
           />
-          React Native Engineer · Android & iOS
+          Software Engineer · AI & Full Stack
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -70,8 +70,8 @@ export default async function OpengraphImage() {
               maxWidth: 940,
             }}
           >
-            Android and iOS apps, from the UI to native modules in Kotlin and
-            Swift.
+            AI-powered products end to end: LLM features, Python backends,
+            and web and mobile apps.
           </div>
         </div>
 

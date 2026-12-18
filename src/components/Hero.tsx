@@ -117,7 +117,7 @@ export function Hero() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-volt opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-volt" />
           </span>
-          {profile.role} · {profile.platforms} · {profile.location}
+          {profile.role} · {profile.focus} · {profile.location}
         </motion.div>
 
         <h1 className="font-display text-[clamp(3.25rem,13vw,11rem)] font-bold leading-[0.88] tracking-[-0.04em]">
@@ -136,7 +136,7 @@ export function Hero() {
           transition={{ duration: 0.9, delay: 1, ease }}
           className="mt-10 max-w-3xl font-display text-2xl leading-snug text-balance text-fog sm:text-4xl"
         >
-          I build React Native apps that are
+          I build software that is
           <RotatingWord />
         </motion.p>
 

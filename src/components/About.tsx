@@ -59,7 +59,8 @@ export function About() {
           <p className="max-w-4xl font-display text-3xl font-medium leading-tight tracking-tight sm:text-5xl">
             I build{" "}
             <span className="text-volt">AI-powered, production-grade</span>{" "}
-            mobile apps that stay fast and maintainable as they scale.
+            software end to end: the AI layer, the backend and the app people
+            use.
           </p>
         </Reveal>
         <Reveal delay={0.1}>

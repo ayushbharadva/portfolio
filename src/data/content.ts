@@ -4,8 +4,8 @@
 export const profile = {
   name: "Ayush Bharadva",
   firstName: "Ayush",
-  role: "React Native Engineer",
-  platforms: "Android & iOS",
+  role: "Software Engineer",
+  focus: "AI & Full Stack",
   location: "Ahmedabad, India",
   email: "aayush.bharadva25@gmail.com",
   // Public copy of the resume without the phone number.
@@ -14,22 +14,22 @@ export const profile = {
     github: "https://github.com/ayushbharadva",
     linkedin: "https://www.linkedin.com/in/ayushbharadva256/",
   },
-  // Each phrase completes "I build React Native apps that are …"
+  // Each phrase completes "I build software that is …"
   rotating: [
     "AI-powered",
     "production-ready",
+    "full-stack",
     "built to scale",
     "real-time",
-    "offline-first",
   ],
   summary:
-    "I build production React Native apps for Android and iOS, with a focus on AI features and codebases that hold up as they grow. At ZURU Tech I built Qe'ra, an AI assistant that turns natural language into app actions through LLM function calling, led two major React Native version upgrades and the move to the New Architecture, and shipped apps that are live on the App Store and Google Play.",
+    "Software engineer with 3+ years of shipping production software. At ZURU Tech I built an AI assistant that turns natural language into app actions through LLM function calling, led two major React Native version upgrades, and shipped apps that are live on the App Store and Google Play. Today I focus on AI engineering: RAG, evals and agents, with Python and FastAPI on the backend.",
 };
 
 export const stats = [
-  { value: 3, suffix: "+", label: "years shipping React Native" },
+  { value: 3, suffix: "+", label: "years shipping production software" },
+  { value: 3, suffix: "", label: "AI-powered apps built" },
   { value: 2, suffix: "", label: "apps live on the App Store & Google Play" },
-  { value: 2, suffix: "", label: "major React Native version upgrades led" },
   { value: 4, suffix: "", label: "products built at ZURU Tech" },
 ];
 
@@ -51,7 +51,7 @@ export const experience = {
       name: "ZURU Smarthome",
       tagline: "Consumer app with an AI assistant",
       points: [
-        "Designed and developed Qe'ra, an AI assistant that lets users control and monitor their home by voice and text, built on the OpenAI SDK with LLM function calling to run the matching action.",
+        "Designed and developed an AI assistant that lets users control and monitor their home by voice and text, built on the OpenAI SDK with LLM function calling to run the matching action.",
         "Led two major React Native version upgrades, 0.65 to 0.75 and 0.75 to 0.82, moving the app onto the New Architecture and from React 17 to React 19.",
         "Engineered real-time state sync over MQTT across 8 device types, with live status updates in the app.",
         "Built in-app video calling: push-notification incoming calls, live audio/video over WebRTC and in-app call controls.",
@@ -84,11 +84,11 @@ export const experience = {
     },
     {
       name: "PopCons",
-      tagline: "3D companion app",
+      tagline: "Companion app for connected toys",
       points: [
-        "Built interactive 3D character rendering with Three.js, and BLE control of smart light boards: discovery, pairing, connection lifecycle and real-time lighting.",
+        "Built BLE control of smart light boards: device discovery, pairing, connection lifecycle and real-time lighting controls.",
       ],
-      tags: ["Three.js", "BLE"],
+      tags: ["BLE", "Real-time control"],
       inStores: true,
     },
   ] satisfies Product[],
@@ -144,66 +144,63 @@ export const projects: Project[] = [
   },
 ];
 
+// Ordered for AI Engineer roles first, full stack second.
 export const skills: { group: string; items: string[] }[] = [
-  {
-    group: "Languages",
-    items: ["TypeScript", "JavaScript", "Kotlin", "Swift", "Python", "SQL"],
-  },
   {
     group: "AI & LLMs",
     items: [
       "LLM function calling",
-      "OpenAI SDK",
       "RAG",
-      "Knowledge graphs (Cognee)",
-      "Gemini API",
-      "ElevenLabs",
+      "Embeddings & vector search",
       "Prompt engineering",
+      "OpenAI SDK",
+      "Gemini API",
+      "Knowledge graphs (Cognee)",
+      "ElevenLabs",
     ],
   },
   {
-    group: "React Native",
+    group: "Languages",
+    items: ["Python", "TypeScript", "JavaScript", "SQL", "Kotlin", "Swift"],
+  },
+  {
+    group: "Backend & Data",
     items: [
+      "FastAPI",
+      "Pydantic",
+      "PostgreSQL",
+      "pgvector",
+      "SQLite",
+      "REST APIs",
+      "Firebase",
+    ],
+  },
+  {
+    group: "Frontend & Mobile",
+    items: [
+      "React",
+      "Next.js",
+      "React Native",
       "New Architecture",
-      "Fabric",
       "TurboModules",
-      "Hermes",
-      "Reanimated",
-      "Gesture Handler",
-      "React Navigation",
       "Expo",
+      "Reanimated",
+      "React Navigation",
       "Zustand",
       "Redux",
-      "Three.js",
-      "@react-three/fiber",
     ],
   },
   {
     group: "Native & Real-time",
     items: [
       "Native Modules",
-      "BLE",
-      "MQTT",
       "WebRTC",
+      "MQTT",
+      "BLE",
       "CallKit",
       "PushKit",
       "FCM",
       "APNs",
-      "Keychain",
-      "Keystore",
-      "Xcode",
-      "Gradle",
-    ],
-  },
-  {
-    group: "Data & APIs",
-    items: [
-      "REST",
-      "axios",
-      "SQLite",
-      "AsyncStorage",
-      "Protocol Buffers",
-      "Firebase",
     ],
   },
   {
@@ -213,26 +210,26 @@ export const skills: { group: string; items: string[] }[] = [
       "RNTL",
       "GitHub Actions",
       "GitLab CI",
+      "Vercel",
       "Firebase App Distribution",
       "Sentry",
-      "ESLint/Prettier",
     ],
   },
 ];
 
 export const marquee = [
-  "React Native",
-  "TypeScript",
   "LLM function calling",
   "RAG",
-  "New Architecture",
-  "TurboModules",
+  "Python",
+  "FastAPI",
+  "PostgreSQL",
+  "pgvector",
+  "TypeScript",
+  "Next.js",
+  "React Native",
   "OpenAI SDK",
   "WebRTC",
-  "Python",
-  "Reanimated",
-  "Expo",
-  "Three.js",
+  "GitHub Actions",
 ];
 
 export const education = {
