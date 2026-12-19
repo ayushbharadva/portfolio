@@ -28,7 +28,7 @@ export function Experience() {
               {experience.period} · {experience.location}
             </p>
             <p className="mt-6 max-w-sm text-fog">
-              Four production products for Android and iOS: an LLM-powered
+              Four products for Android and iOS: an LLM-powered
               assistant, live video streaming and real-time device control.
             </p>
           </Reveal>
