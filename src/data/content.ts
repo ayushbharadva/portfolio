@@ -236,5 +236,4 @@ export const education = {
   school: "Gujarat Technological University",
   degree: "B.E. in Computer Engineering",
   period: "2020 – 2024",
-  location: "Rajkot, Gujarat",
 };
