@@ -99,7 +99,6 @@ export type Project = {
   status?: string;
   repo: string;
   live?: string;
-  accent: string; // tailwind gradient classes
   caseStudy?: CaseStudy;
 };
 
@@ -112,7 +111,6 @@ export const featuredProject: Project = {
   status: "Live",
   repo: "https://github.com/ayushbharadva/patch-pilot",
   live: "https://patchpilotapp.vercel.app",
-  accent: "from-sky-300 via-indigo-400 to-violet-500",
   caseStudy: {
     problem:
       "Incident knowledge is scattered across GitHub issues, tickets and chat. Old workarounds keep getting recommended after a release has replaced them.",
@@ -151,7 +149,6 @@ export const projects: Project[] = [
     status: "Live",
     repo: "https://github.com/ayushbharadva/overgrowth",
     live: "https://overgrowth-one.vercel.app",
-    accent: "from-amber-300 via-orange-400 to-rose-500",
   },
   {
     name: "ChessPal",
@@ -161,7 +158,6 @@ export const projects: Project[] = [
     stack: ["React Native", "Expo", "TypeScript", "Jest"],
     status: "Pre-release",
     repo: "https://github.com/ayushbharadva/chesspal",
-    accent: "from-lime-300 via-emerald-400 to-teal-500",
   },
   {
     name: "react-native-frame-metrics",
@@ -171,7 +167,6 @@ export const projects: Project[] = [
     stack: ["TurboModules", "Performance", "Library"],
     status: "In progress",
     repo: "https://github.com/ayushbharadva/react-native-frame-metrics",
-    accent: "from-fuchsia-300 via-pink-400 to-red-500",
   },
 ];
 
