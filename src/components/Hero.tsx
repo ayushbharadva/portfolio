@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  AnimatePresence,
   motion,
   useMotionTemplate,
   useMotionValue,
@@ -9,7 +8,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { profile } from "@/data/content";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -33,35 +32,6 @@ function SplitWord({ word, delay }: { word: string; delay: number }) {
           {ch}
         </motion.span>
       ))}
-    </span>
-  );
-}
-
-function RotatingWord() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const t = setInterval(
-      () => setI((n) => (n + 1) % profile.rotating.length),
-      2200,
-    );
-    return () => clearInterval(t);
-  }, []);
-  return (
-    // Own line with a fixed one-line height, so words of different lengths
-    // never reflow the paragraph (which used to make the hero jump).
-    <span className="relative grid h-[1.375em] overflow-hidden">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={profile.rotating[i]}
-          initial={{ y: "100%", opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: "-100%", opacity: 0 }}
-          transition={{ duration: 0.6, ease }}
-          className="col-start-1 row-start-1 whitespace-nowrap bg-gradient-to-r from-volt to-emerald-300 bg-clip-text text-transparent"
-        >
-          {profile.rotating[i]}
-        </motion.span>
-      </AnimatePresence>
     </span>
   );
 }
@@ -117,7 +87,7 @@ export function Hero() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-volt opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-volt" />
           </span>
-          {profile.role} · {profile.focus} · {profile.location}
+          {profile.location}
         </motion.div>
 
         <h1 className="font-display text-[clamp(3.25rem,13vw,11rem)] font-bold leading-[0.88] tracking-[-0.04em]">
@@ -130,15 +100,21 @@ export function Hero() {
           </span>
         </h1>
 
-        <motion.p
+        <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 1, ease }}
-          className="mt-10 max-w-3xl font-display text-2xl leading-snug text-balance text-fog sm:text-4xl"
+          className="mt-10 max-w-3xl"
         >
-          I build software that is
-          <RotatingWord />
-        </motion.p>
+          <p className="font-display text-2xl font-semibold leading-snug sm:text-4xl">
+            {profile.headline}
+            <span className="text-volt"> | </span>
+            <span className="text-fog">{profile.subline}</span>
+          </p>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-fog">
+            {profile.intro}
+          </p>
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -147,11 +123,17 @@ export function Hero() {
           className="mt-10 flex flex-wrap gap-3"
         >
           <a
-            href="#work"
+            href="#projects"
             className="group inline-flex items-center gap-2 rounded-full bg-volt px-6 py-3 font-semibold text-ink transition hover:shadow-[0_0_40px_-5px] hover:shadow-volt"
           >
-            See my work
+            View projects
             <span className="transition group-hover:translate-x-1">→</span>
+          </a>
+          <a
+            href="#contact"
+            className="rounded-full border border-line px-6 py-3 font-semibold transition hover:border-snow/40 hover:bg-white/5"
+          >
+            Contact me
           </a>
           <a
             href={profile.links.github}
@@ -168,14 +150,6 @@ export function Hero() {
             className="rounded-full border border-line px-6 py-3 font-semibold transition hover:border-snow/40 hover:bg-white/5"
           >
             LinkedIn
-          </a>
-          <a
-            href={profile.resume}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full border border-line px-6 py-3 font-semibold transition hover:border-snow/40 hover:bg-white/5"
-          >
-            Resume
           </a>
         </motion.div>
       </motion.div>

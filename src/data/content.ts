@@ -1,37 +1,25 @@
 // Single source of truth for the portfolio's copy.
-// Drawn from the master CV (ai-job-search/cv/main_example.tex) and project READMEs.
+// Drawn from the Applied AI resume and project READMEs.
 
 export const profile = {
   name: "Ayush Bharadva",
   firstName: "Ayush",
-  role: "Software Engineer",
-  focus: "AI & Full Stack",
+  headline: "Applied AI Engineer",
+  subline: "Python Backend & LLM Applications",
+  intro:
+    "I build LLM-powered applications and the Python backends behind them: tool calling, agentic workflows and retrieval. 3+ years of production software at ZURU Tech.",
   location: "Ahmedabad, India",
   email: "aayush.bharadva25@gmail.com",
-  // Public copy of the resume without the phone number.
   resume: "/Ayush_Bharadva_Resume.pdf",
   links: {
     github: "https://github.com/ayushbharadva",
     linkedin: "https://www.linkedin.com/in/ayushbharadva256/",
   },
-  // Each phrase completes "I build software that is …"
-  rotating: [
-    "AI-powered",
-    "production-ready",
-    "full-stack",
-    "built to scale",
-    "real-time",
-  ],
-  summary:
-    "Software engineer with 3+ years of shipping production software. At ZURU Tech I built an AI assistant that turns natural language into app actions through LLM function calling, led two major React Native version upgrades, and shipped apps that are live on the App Store and Google Play. Today I focus on AI engineering: RAG, evals and agents, with Python and FastAPI on the backend.",
+  about:
+    "I'm a software engineer with 3+ years at ZURU Tech, where my work has moved from product engineering into Applied AI. On Qe'ra, an AI smart-home assistant, I moved the LLM orchestration to the backend and built its function-calling workflow. I also contributed to Synex, an internal agentic assistant that reviews merge requests. Alongside that, I've built production backend APIs and asynchronous workflows on PostgreSQL. Today I focus on LLM applications, RAG and agentic workflows, with Python and FastAPI.",
+  contactLine:
+    "Open to Applied AI, AI Engineer and LLM application roles. Email is the fastest way to reach me.",
 };
-
-export const stats = [
-  { value: 3, suffix: "+", label: "years shipping production software" },
-  { value: 3, suffix: "", label: "AI-powered apps built" },
-  { value: 2, suffix: "", label: "apps live on the App Store & Google Play" },
-  { value: 4, suffix: "", label: "products built at ZURU Tech" },
-];
 
 export type Product = {
   name: string;
@@ -218,18 +206,15 @@ export const skills: { group: string; items: string[] }[] = [
 ];
 
 export const marquee = [
-  "LLM function calling",
+  "LLM applications",
+  "Function calling",
+  "LangGraph",
   "RAG",
   "Python",
   "FastAPI",
   "PostgreSQL",
   "pgvector",
-  "TypeScript",
-  "Next.js",
-  "React Native",
-  "OpenAI SDK",
-  "WebRTC",
-  "GitHub Actions",
+  "Agentic workflows",
 ];
 
 export const education = {
