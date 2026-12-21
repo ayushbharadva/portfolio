@@ -11,7 +11,7 @@ export function Skills() {
         <SectionLabel index="04">Toolbox</SectionLabel>
         <Reveal>
           <h2 className="font-display text-5xl font-bold tracking-tight sm:text-7xl">
-            What I work with
+            Skills
           </h2>
         </Reveal>
 

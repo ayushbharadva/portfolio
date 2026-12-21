@@ -175,77 +175,34 @@ export const projects: Project[] = [
   },
 ];
 
-// Ordered for AI Engineer roles first, full stack second.
+// Ordered by how central each competency is to Applied AI roles.
 export const skills: { group: string; items: string[] }[] = [
+  { group: "Programming languages", items: ["Python", "TypeScript", "JavaScript", "SQL"] },
   {
-    group: "AI & LLMs",
-    items: [
-      "LLM function calling",
-      "RAG",
-      "Embeddings & vector search",
-      "Prompt engineering",
-      "OpenAI SDK",
-      "Gemini API",
-      "Knowledge graphs (Cognee)",
-      "ElevenLabs",
-    ],
+    group: "Python backend",
+    items: ["FastAPI", "REST API design", "Pydantic", "Async processing", "Background jobs"],
   },
   {
-    group: "Languages",
-    items: ["Python", "TypeScript", "JavaScript", "SQL", "Kotlin", "Swift"],
+    group: "LLM & GenAI",
+    items: ["LLM APIs", "Function / tool calling", "Structured outputs", "Prompt engineering"],
   },
   {
-    group: "Backend & Data",
-    items: [
-      "FastAPI",
-      "Pydantic",
-      "PostgreSQL",
-      "pgvector",
-      "SQLite",
-      "REST APIs",
-      "Firebase",
-    ],
+    group: "Agentic AI & orchestration",
+    items: ["LangGraph", "Agentic workflows", "MCP (Model Context Protocol)"],
   },
   {
-    group: "Frontend & Mobile",
-    items: [
-      "React",
-      "Next.js",
-      "React Native",
-      "New Architecture",
-      "TurboModules",
-      "Expo",
-      "Reanimated",
-      "React Navigation",
-      "Zustand",
-      "Redux",
-    ],
+    group: "RAG & retrieval",
+    items: ["RAG", "Embeddings", "Vector search", "Knowledge graphs"],
   },
   {
-    group: "Native & Real-time",
-    items: [
-      "Native Modules",
-      "WebRTC",
-      "MQTT",
-      "BLE",
-      "CallKit",
-      "PushKit",
-      "FCM",
-      "APNs",
-    ],
+    group: "Databases & infrastructure",
+    items: ["PostgreSQL", "pgvector", "Redis", "SQLite", "Docker", "AWS", "Cloudflare R2"],
   },
   {
-    group: "Testing & Delivery",
-    items: [
-      "Jest",
-      "RNTL",
-      "GitHub Actions",
-      "GitLab CI",
-      "Vercel",
-      "Firebase App Distribution",
-      "Sentry",
-    ],
+    group: "Testing, evaluation & reliability",
+    items: ["pytest", "API testing", "LLM output validation", "GitHub Actions", "GitLab CI"],
   },
+  { group: "Also", items: ["React", "React Native", "MQTT", "WebRTC"] },
 ];
 
 export const marquee = [
