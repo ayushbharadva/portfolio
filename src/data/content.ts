@@ -9,6 +9,7 @@ export const profile = {
   intro:
     "I build LLM-powered applications and the Python backends behind them: tool calling, agentic workflows and retrieval. 3+ years of production software at ZURU Tech.",
   location: "Ahmedabad, India",
+  siteUrl: "https://portfolio-ayushbharadva.vercel.app",
   email: "aayush.bharadva25@gmail.com",
   resume: "/Ayush_Bharadva_Resume.pdf",
   links: {

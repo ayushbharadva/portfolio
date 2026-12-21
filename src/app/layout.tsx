@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { profile } from "@/data/content";
 import "./globals.css";
 
 const body = Inter({ variable: "--nf-body", subsets: ["latin"] });
@@ -10,7 +11,7 @@ const siteDescription =
   "Applied AI Engineer with 3+ years of production software experience, building LLM applications, agentic workflows, RAG systems and Python/FastAPI backends.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-ayushbharadva.vercel.app"),
+  metadataBase: new URL(profile.siteUrl),
   title: siteTitle,
   description: siteDescription,
   openGraph: {
