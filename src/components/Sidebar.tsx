@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { profile } from "@/data/content";
+import { Copyright } from "./Copyright";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "./Icons";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -93,43 +94,46 @@ export function Sidebar() {
         </nav>
       </div>
 
-      <div className="mt-10 flex items-center gap-1 lg:mt-0">
-        <a
-          href={profile.links.github}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="GitHub"
-          className="rounded-full p-2 text-muted transition hover:bg-accent-soft hover:text-fg"
-        >
-          <GitHubIcon />
-        </a>
-        <a
-          href={profile.links.linkedin}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="LinkedIn"
-          className="rounded-full p-2 text-muted transition hover:bg-accent-soft hover:text-fg"
-        >
-          <LinkedInIcon />
-        </a>
-        <a
-          href={`mailto:${profile.email}`}
-          aria-label="Email"
-          className="rounded-full p-2 text-muted transition hover:bg-accent-soft hover:text-fg"
-        >
-          <MailIcon />
-        </a>
-        <a
-          href={profile.resume}
-          target="_blank"
-          rel="noreferrer"
-          className="ml-2 rounded-full px-3 py-1.5 text-sm font-medium text-muted transition hover:bg-accent-soft hover:text-fg"
-        >
-          Resume
-        </a>
-        <span className="ml-auto lg:ml-2">
-          <ThemeToggle />
-        </span>
+      <div className="mt-10 lg:mt-0">
+        <div className="flex items-center gap-1">
+          <a
+            href={profile.links.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className="rounded-full p-2 text-muted transition hover:bg-accent-soft hover:text-fg"
+          >
+            <GitHubIcon />
+          </a>
+          <a
+            href={profile.links.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="rounded-full p-2 text-muted transition hover:bg-accent-soft hover:text-fg"
+          >
+            <LinkedInIcon />
+          </a>
+          <a
+            href={`mailto:${profile.email}`}
+            aria-label="Email"
+            className="rounded-full p-2 text-muted transition hover:bg-accent-soft hover:text-fg"
+          >
+            <MailIcon />
+          </a>
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noreferrer"
+            className="ml-2 rounded-full px-3 py-1.5 text-sm font-medium text-muted transition hover:bg-accent-soft hover:text-fg"
+          >
+            Resume
+          </a>
+          <span className="ml-auto lg:ml-2">
+            <ThemeToggle />
+          </span>
+        </div>
+        <Copyright className="mt-4 hidden pl-2 lg:block" />
       </div>
     </header>
   );

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { profile } from "@/data/content";
+import { Copyright } from "./Copyright";
 import { ArrowUpRight } from "./Icons";
 import { Section } from "./Section";
 
@@ -61,9 +62,9 @@ export function Contact() {
         ))}
       </ul>
 
-      <footer className="mt-24 border-t border-rule pt-6 text-sm text-muted">
-        © {new Date().getFullYear()} {profile.name}. Built with Next.js and
-        Tailwind CSS.
+      {/* On desktop the copyright sits in the fixed sidebar instead */}
+      <footer className="mt-24 border-t border-rule pt-6 lg:hidden">
+        <Copyright />
       </footer>
     </Section>
   );
