@@ -19,10 +19,10 @@ export async function brandFonts() {
   ];
 }
 
+// Dark-theme palette from globals.css, for images that can't read CSS variables.
 export const colors = {
-  ink: "#07070b",
-  snow: "#f4f4f8",
-  fog: "#a1a1b5",
-  volt: "#c6ff3d",
-  violet: "#8b5cf6",
+  background: "#0c0e12",
+  foreground: "#e7e9ec",
+  muted: "#959ca6",
+  accent: "#5fd4c4",
 };

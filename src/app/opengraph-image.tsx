@@ -5,7 +5,7 @@ export const alt = "Ayush Bharadva, Applied AI Engineer, Python Backend & LLM Ap
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Link preview image (LinkedIn, Slack, X, etc.), styled like the hero section.
+// Link preview image (LinkedIn, Slack, X, etc.) in the site's dark theme.
 export default async function OpengraphImage() {
   return new ImageResponse(
     (
@@ -17,10 +17,9 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 80px",
-          background: colors.ink,
-          backgroundImage: `radial-gradient(circle at 8% 0%, rgba(139,92,246,0.35), transparent 45%), radial-gradient(circle at 95% 60%, rgba(198,255,61,0.18), transparent 45%)`,
+          background: colors.background,
           fontFamily: "Space Grotesk",
-          color: colors.snow,
+          color: colors.foreground,
         }}
       >
         <div
@@ -35,7 +34,7 @@ export default async function OpengraphImage() {
             background: "rgba(255,255,255,0.04)",
             fontSize: 24,
             fontWeight: 500,
-            color: colors.fog,
+            color: colors.muted,
           }}
         >
           <div
@@ -43,7 +42,7 @@ export default async function OpengraphImage() {
               width: 12,
               height: 12,
               borderRadius: 999,
-              background: colors.volt,
+              background: colors.accent,
             }}
           />
           Applied AI Engineer · Python Backend & LLM Applications
@@ -66,7 +65,7 @@ export default async function OpengraphImage() {
               fontSize: 36,
               fontWeight: 500,
               lineHeight: 1.3,
-              color: colors.fog,
+              color: colors.muted,
               maxWidth: 940,
             }}
           >
@@ -82,11 +81,11 @@ export default async function OpengraphImage() {
             alignItems: "center",
             fontSize: 26,
             fontWeight: 500,
-            color: colors.fog,
+            color: colors.muted,
           }}
         >
-          <div style={{ display: "flex", fontWeight: 700, color: colors.snow, fontSize: 34 }}>
-            Ayush<span style={{ color: colors.volt }}>.</span>
+          <div style={{ display: "flex", fontWeight: 700, color: colors.foreground, fontSize: 34 }}>
+            Ayush<span style={{ color: colors.accent }}>.</span>
           </div>
           <div style={{ display: "flex" }}>portfolio-ayushbharadva.vercel.app</div>
         </div>

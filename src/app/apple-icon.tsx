@@ -15,15 +15,15 @@ export default async function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: colors.ink,
+          background: colors.background,
           fontFamily: "Space Grotesk",
           fontWeight: 700,
           fontSize: 120,
-          color: colors.snow,
+          color: colors.foreground,
           letterSpacing: -4,
         }}
       >
-        A<span style={{ color: colors.volt }}>.</span>
+        A<span style={{ color: colors.accent }}>.</span>
       </div>
     ),
     { ...size, fonts: await brandFonts() },
