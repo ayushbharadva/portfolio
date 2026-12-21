@@ -21,12 +21,12 @@ export const profile = {
     "Open to Applied AI, AI Engineer and LLM application roles. Email is the fastest way to reach me.",
 };
 
-export type Product = {
+export type ExperienceArea = {
+  area: string;
   name: string;
   tagline: string;
   points: string[];
   tags: string[];
-  inStores?: boolean;
 };
 
 export const experience = {
@@ -34,52 +34,51 @@ export const experience = {
   title: "Software Developer I",
   location: "Ahmedabad, India",
   period: "Aug 2023 – Present",
-  products: [
+  summary:
+    "Applied AI, agentic code review, backend services, and web and mobile product work.",
+  areas: [
     {
-      name: "ZURU Smarthome",
-      tagline: "Consumer app with an AI assistant",
+      area: "Applied AI",
+      name: "Qe'ra",
+      tagline: "AI-powered smart-home assistant",
       points: [
-        "Designed and developed an AI assistant that lets users control and monitor their home by voice and text, built on the OpenAI SDK with LLM function calling to run the matching action.",
-        "Led two major React Native version upgrades, 0.65 to 0.75 and 0.75 to 0.82, moving the app onto the New Architecture and from React 17 to React 19.",
-        "Engineered real-time state sync over MQTT across 8 device types, with live status updates in the app.",
-        "Built in-app video calling: push-notification incoming calls, live audio/video over WebRTC and in-app call controls.",
+        "Moved Qe'ra's AI orchestration from the app to backend services. OpenAI API access, prompts, tool definitions and conversation management now live on the server; device commands still run in the app.",
+        "Built a multi-step function-calling workflow that turns a natural-language request into structured device actions, reads back the results the app reports, and writes the confirmation reply.",
+        "Added PostgreSQL persistence for conversations, turns and tool calls, with idempotency, a cap on tool rounds, request deadlines, usage limits and safety checks enforced in code.",
+        "Works by voice and text: speech-to-text feeds the model, and replies are cleaned of markdown and symbols before text-to-speech. The system prompt keeps Qe'ra to smart-home requests and has it ask a clarifying question when a request is ambiguous.",
       ],
-      tags: [
-        "LLM function calling",
-        "OpenAI SDK",
-        "New Architecture",
-        "WebRTC",
-      ],
+      tags: ["OpenAI API", "Function calling", "PostgreSQL", "Speech-to-text / TTS"],
     },
     {
+      area: "Agentic AI",
+      name: "Synex",
+      tagline: "Internal AI engineering assistant",
+      points: [
+        "Contributed to its merge request review workflow, which responds to GitLab and GitHub events, analyses code changes and posts contextual review comments.",
+        "Worked on the LangGraph-orchestrated review flow: LLM tool calling and repository-context retrieval to inspect changed files and the code around them, with a critic model that filters out weak findings.",
+      ],
+      tags: ["LangGraph", "Tool calling", "Code retrieval", "GitLab / GitHub"],
+    },
+    {
+      area: "Backend engineering",
       name: "Octopus Home",
-      tagline: "Live video streaming app",
+      tagline: "Camera and video doorbell platform",
       points: [
-        "Integrated a third-party SDK's sign-in and device pairing over Bluetooth and Wi-Fi.",
-        "Exposed the SDK to React Native through TurboModules on Android and iOS.",
-        "Delivered live video streaming and remote control of smart cameras and video doorbells through these native modules.",
+        "Contributed to production backend APIs and PostgreSQL-backed workflows for authenticated access, per-camera cloud-storage settings and recording lifecycle management.",
+        "Worked on asynchronous camera-event and recording-job workflows: deduplication, job coordination, and signed Cloudflare R2 media uploads and downloads.",
       ],
-      tags: ["TurboModules", "Native SDK bridging", "Live video"],
-      inStores: true,
+      tags: ["REST APIs", "PostgreSQL", "Async jobs", "Cloudflare R2"],
     },
     {
-      name: "Robot Lawn Mower",
-      tagline: "Real-time control app",
+      area: "Product engineering",
+      name: "Web and mobile",
+      tagline: "React and React Native across ZURU products",
       points: [
-        "Built BLE connectivity and real-time control, with a live map of the mower's position, path, mowed areas, boundary and zones, plus joystick manual driving.",
+        "Built React and React Native features across ZURU products: two major React Native upgrades onto the New Architecture, real-time device control over MQTT and BLE, WebRTC video calling, and TurboModules that bridge a native SDK into React Native.",
       ],
-      tags: ["BLE", "Live map", "Joystick"],
+      tags: ["React", "React Native", "MQTT", "WebRTC"],
     },
-    {
-      name: "PopCons",
-      tagline: "Companion app for connected toys",
-      points: [
-        "Built BLE control of smart light boards: device discovery, pairing, connection lifecycle and real-time lighting controls.",
-      ],
-      tags: ["BLE", "Real-time control"],
-      inStores: true,
-    },
-  ] satisfies Product[],
+  ] satisfies ExperienceArea[],
 };
 
 export type Project = {

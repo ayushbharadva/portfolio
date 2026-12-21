@@ -27,10 +27,7 @@ export function Experience() {
             <p className="mt-1 font-mono text-sm text-fog">
               {experience.period} · {experience.location}
             </p>
-            <p className="mt-6 max-w-sm text-fog">
-              Four products for Android and iOS: an LLM-powered
-              assistant, live video streaming and real-time device control.
-            </p>
+            <p className="mt-6 max-w-sm text-fog">{experience.summary}</p>
           </Reveal>
           <Reveal
             delay={0.2}
@@ -55,20 +52,16 @@ export function Experience() {
           />
 
           <div className="space-y-8">
-            {experience.products.map((p, i) => (
+            {experience.areas.map((p, i) => (
               <Reveal key={p.name} delay={i * 0.05} className="relative">
                 <span className="absolute -left-8 top-8 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-volt bg-ink sm:-left-12" />
                 <article className="group rounded-3xl border border-line bg-ink-2/60 p-6 transition duration-500 hover:-translate-y-1 hover:border-volt/40 hover:bg-ink-2 sm:p-8">
-                  <div className="flex flex-wrap items-baseline justify-between gap-3">
-                    <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-                      {p.name}
-                    </h3>
-                    {p.inStores && (
-                      <span className="rounded-full border border-volt/30 bg-volt/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-volt">
-                        App Store · Google Play
-                      </span>
-                    )}
-                  </div>
+                  <p className="font-mono text-xs uppercase tracking-[0.25em] text-volt">
+                    {p.area}
+                  </p>
+                  <h3 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+                    {p.name}
+                  </h3>
                   <p className="mt-1 text-fog">{p.tagline}</p>
                   <ul className="mt-5 space-y-3">
                     {p.points.map((pt) => (
