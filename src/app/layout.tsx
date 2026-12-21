@@ -1,12 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Space_Grotesk({
-  variable: "--nf-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
 const body = Inter({ variable: "--nf-body", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--nf-mono", subsets: ["latin"] });
 
@@ -51,7 +46,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body
-        className={`${display.variable} ${body.variable} ${mono.variable} bg-bg font-sans text-fg antialiased`}
+        className={`${body.variable} ${mono.variable} bg-bg font-sans text-fg antialiased`}
       >
         {children}
       </body>
