@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { brandFonts, colors } from "./brand-font";
 
-export const alt = "Ayush Bharadva, Software Engineer, AI & Full Stack";
+export const alt = "Ayush Bharadva, Applied AI Engineer, Python Backend & LLM Applications";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -46,7 +46,7 @@ export default async function OpengraphImage() {
               background: colors.volt,
             }}
           />
-          Software Engineer · AI & Full Stack
+          Applied AI Engineer · Python Backend & LLM Applications
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -70,8 +70,8 @@ export default async function OpengraphImage() {
               maxWidth: 940,
             }}
           >
-            AI-powered products end to end: LLM features, Python backends,
-            and web and mobile apps.
+            LLM applications, agentic workflows, RAG and Python/FastAPI
+            backends.
           </div>
         </div>
 

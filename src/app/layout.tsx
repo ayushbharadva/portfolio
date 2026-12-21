@@ -10,9 +10,9 @@ const display = Space_Grotesk({
 const body = Inter({ variable: "--nf-body", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--nf-mono", subsets: ["latin"] });
 
-const siteTitle = "Ayush Bharadva — Software Engineer · AI & Full Stack";
+const siteTitle = "Ayush Bharadva — Applied AI Engineer | Python Backend & LLM Applications";
 const siteDescription =
-  "Software engineer building AI-powered, production-ready products end to end: LLM features, Python backends, and web and mobile apps.";
+  "Applied AI Engineer with 3+ years of production software experience, building LLM applications, agentic workflows, RAG systems and Python/FastAPI backends.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-ayushbharadva.vercel.app"),
