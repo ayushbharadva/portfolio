@@ -1,5 +1,40 @@
 @import "tailwindcss";
 
+/* Dark styles apply when <html data-theme="dark"> (set before paint in layout.tsx) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --fg: #1c1917;
+  --muted: #5b5753;
+  --line: rgb(28 25 23 / 0.1);
+  --accent: #0f766e;
+  --accent-soft: rgb(15 118 110 / 0.09);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0c0e12;
+  --surface: #13161c;
+  --fg: #e7e9ec;
+  --muted: #959ca6;
+  --line: rgb(255 255 255 / 0.08);
+  --accent: #5fd4c4;
+  --accent-soft: rgb(95 212 196 / 0.1);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-rule: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+}
+
 /* next/font sets --nf-* on <body>; inline so utilities resolve them there */
 @theme inline {
   --font-display: var(--nf-display), ui-sans-serif, system-ui;
