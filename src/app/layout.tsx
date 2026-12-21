@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: siteTitle,
   description: siteDescription,
+  alternates: { canonical: "/" },
   openGraph: {
     title: siteTitle,
     description: siteDescription,
