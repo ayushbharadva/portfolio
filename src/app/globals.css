@@ -49,7 +49,8 @@ html {
 body {
   background: var(--bg);
   color: var(--fg);
-  overflow-x: hidden;
+  /* clip, not hidden: hidden would make body a scroll box and break sticky labels */
+  overflow-x: clip;
 }
 
 ::selection {
