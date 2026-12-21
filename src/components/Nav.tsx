@@ -5,7 +5,7 @@ import { useState } from "react";
 import { profile } from "@/data/content";
 
 const items = [
-  { href: "#work", label: "Work" },
+  { href: "#work", label: "Experience" },
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },

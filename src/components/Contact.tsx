@@ -53,15 +53,12 @@ export function Contact() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.5fr_1fr]">
           <Reveal>
             <h2 className="font-display text-[clamp(3rem,9vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.03em]">
-              Let&apos;s build
+              Get in
               <br />
-              <span className="text-outline">something</span>
-              <br />
-              <span className="text-volt">together.</span>
+              <span className="text-volt">touch.</span>
             </h2>
             <p className="mt-8 max-w-md text-lg text-fog">
-              Hiring for an AI engineering or full-stack role? I&apos;d love to
-              hear what you&apos;re building.
+              {profile.contactLine}
             </p>
             <button
               onClick={async () => {
@@ -78,6 +75,23 @@ export function Contact() {
               {profile.email}
               <span className="text-volt">{copied ? "copied ✓" : "copy"}</span>
             </button>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {[
+                { href: profile.links.linkedin, label: "LinkedIn" },
+                { href: profile.links.github, label: "GitHub" },
+                { href: profile.resume, label: "Download resume" },
+              ].map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold transition hover:border-snow/40 hover:bg-white/5"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
           </Reveal>
           <Reveal delay={0.15} className="flex justify-center lg:justify-end">
             <MagneticButton href={`mailto:${profile.email}`}>
