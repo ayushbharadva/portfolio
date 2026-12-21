@@ -14,23 +14,34 @@ export const sections = [
   { id: "contact", label: "Contact" },
 ];
 
-/** Highlights the section currently near the top of the screen. */
+/** Highlights the last section whose top has passed 35% of the screen; at the very bottom, the last section. */
 function useActiveSection() {
   const [active, setActive] = useState(sections[0].id);
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
+    function update() {
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      if (atBottom) {
+        setActive(sections[sections.length - 1].id);
+        return;
+      }
+      let current = sections[0].id;
+      for (const section of sections) {
+        const element = document.getElementById(section.id);
+        if (element && element.getBoundingClientRect().top <= window.innerHeight * 0.35) {
+          current = section.id;
         }
-      },
-      { rootMargin: "-30% 0px -60% 0px" },
-    );
-    for (const section of sections) {
-      const element = document.getElementById(section.id);
-      if (element) observer.observe(element);
+      }
+      setActive(current);
     }
-    return () => observer.disconnect();
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
   return active;
 }
