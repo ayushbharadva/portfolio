@@ -1,134 +1,70 @@
 "use client";
 
-import { motion, useMotionValue, useSpring } from "motion/react";
 import { useState } from "react";
 import { profile } from "@/data/content";
-import { Reveal, SectionLabel } from "./Motion";
-
-function MagneticButton({
-  href,
-  children,
-}: {
-  href: string;
-  children: React.ReactNode;
-}) {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 200, damping: 15 });
-  const sy = useSpring(y, { stiffness: 200, damping: 15 });
-
-  return (
-    <motion.a
-      href={href}
-      onPointerMove={(e) => {
-        if (e.pointerType !== "mouse") return;
-        const r = e.currentTarget.getBoundingClientRect();
-        x.set((e.clientX - (r.left + r.width / 2)) * 0.35);
-        y.set((e.clientY - (r.top + r.height / 2)) * 0.35);
-      }}
-      onPointerLeave={() => {
-        x.set(0);
-        y.set(0);
-      }}
-      style={{ x: sx, y: sy }}
-      whileTap={{ scale: 0.95 }}
-      className="relative inline-flex h-40 w-40 items-center justify-center rounded-full bg-volt text-center font-display text-lg font-bold text-ink shadow-[0_0_80px_-10px] shadow-volt sm:h-48 sm:w-48 sm:text-xl"
-    >
-      {children}
-    </motion.a>
-  );
-}
+import { ArrowUpRight } from "./Icons";
+import { Section } from "./Section";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
 
   return (
-    <section
-      id="contact"
-      className="relative overflow-hidden px-4 pt-28 pb-10 sm:px-8 sm:pt-36"
-    >
-      <div className="pointer-events-none absolute left-1/2 top-1/3 h-[40rem] w-[40rem] -translate-x-1/2 animate-blob rounded-full bg-violet/20 blur-[140px]" />
-      <div className="relative mx-auto max-w-6xl">
-        <SectionLabel index="05">Contact</SectionLabel>
-        <div className="grid items-center gap-12 lg:grid-cols-[1.5fr_1fr]">
-          <Reveal>
-            <h2 className="font-display text-[clamp(3rem,9vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.03em]">
-              Get in
-              <br />
-              <span className="text-volt">touch.</span>
-            </h2>
-            <p className="mt-8 max-w-md text-lg text-fog">
-              {profile.contactLine}
-            </p>
-            <button
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(profile.email);
-                  setCopied(true);
-                  setTimeout(() => setCopied(false), 1800);
-                } catch {
-                  window.location.href = `mailto:${profile.email}`;
-                }
-              }}
-              className="mt-6 inline-flex items-center gap-3 rounded-full border border-line px-5 py-2.5 font-mono text-sm transition hover:border-volt"
-            >
-              {profile.email}
-              <span className="text-volt">{copied ? "copied ✓" : "copy"}</span>
-            </button>
-            <div className="mt-6 flex flex-wrap gap-3">
-              {[
-                { href: profile.links.linkedin, label: "LinkedIn" },
-                { href: profile.links.github, label: "GitHub" },
-                { href: profile.resume, label: "Download resume" },
-              ].map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold transition hover:border-snow/40 hover:bg-white/5"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </Reveal>
-          <Reveal delay={0.15} className="flex justify-center lg:justify-end">
-            <MagneticButton href={`mailto:${profile.email}`}>
-              Get in
-              <br />
-              touch →
-            </MagneticButton>
-          </Reveal>
-        </div>
+    <Section id="contact" label="Contact">
+      <h3 className="text-2xl font-semibold tracking-tight text-fg">
+        Get in touch
+      </h3>
+      <p className="mt-3 max-w-md leading-relaxed text-muted">
+        {profile.contactLine}
+      </p>
 
-        <footer className="mt-32 flex flex-col items-center justify-between gap-4 border-t border-line pt-8 text-sm text-fog sm:flex-row">
-          <p>
-            © {new Date().getFullYear()} {profile.name}
-          </p>
-          <div className="flex gap-6">
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-volt"
-            >
-              GitHub
-            </a>
-            <a
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-volt"
-            >
-              LinkedIn
-            </a>
-            <a href={`mailto:${profile.email}`} className="hover:text-volt">
-              Email
-            </a>
-          </div>
-        </footer>
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <a
+          href={`mailto:${profile.email}`}
+          className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg transition hover:opacity-90"
+        >
+          {profile.email}
+        </a>
+        <button
+          type="button"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(profile.email);
+              setCopied(true);
+              setTimeout(() => setCopied(false), 1800);
+            } catch {
+              window.location.href = `mailto:${profile.email}`;
+            }
+          }}
+          className="rounded-full border border-rule px-4 py-2.5 text-sm font-medium text-muted transition hover:border-accent hover:text-accent"
+        >
+          <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
+        </button>
       </div>
-    </section>
+
+      <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
+        {[
+          { href: profile.links.linkedin, label: "LinkedIn" },
+          { href: profile.links.github, label: "GitHub" },
+          { href: profile.resume, label: "Download resume" },
+        ].map((link) => (
+          <li key={link.label}>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-fg transition hover:text-accent"
+            >
+              {link.label}
+              <ArrowUpRight />
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <footer className="mt-24 border-t border-rule pt-6 text-sm text-muted">
+        © {new Date().getFullYear()} {profile.name}. Built with Next.js and
+        Tailwind CSS.
+      </footer>
+    </Section>
   );
 }
