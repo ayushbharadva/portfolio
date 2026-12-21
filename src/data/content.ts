@@ -205,18 +205,6 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Also", items: ["React", "React Native", "MQTT", "WebRTC"] },
 ];
 
-export const marquee = [
-  "LLM applications",
-  "Function calling",
-  "LangGraph",
-  "RAG",
-  "Python",
-  "FastAPI",
-  "PostgreSQL",
-  "pgvector",
-  "Agentic workflows",
-];
-
 export const education = {
   school: "Gujarat Technological University",
   degree: "B.E. in Computer Engineering",

@@ -51,7 +51,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body
-        className={`${display.variable} ${body.variable} ${mono.variable} grain font-sans antialiased`}
+        className={`${display.variable} ${body.variable} ${mono.variable} bg-bg font-sans text-fg antialiased`}
       >
         {children}
       </body>
