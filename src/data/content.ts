@@ -81,38 +81,70 @@ export const experience = {
   ] satisfies ExperienceArea[],
 };
 
+export type CaseStudy = {
+  problem: string;
+  whatItDoes: string;
+  architecture: string[]; // request path, left to right
+  decisions: string[];
+  challenges: string[];
+  testing: string;
+  limits: string;
+};
+
 export type Project = {
   name: string;
+  kind: string;
   blurb: string;
   stack: string[];
   status?: string;
   repo: string;
   live?: string;
   accent: string; // tailwind gradient classes
+  caseStudy?: CaseStudy;
+};
+
+export const featuredProject: Project = {
+  name: "PatchPilot",
+  kind: "Engineering incident memory · Hackathon project (WeMakeDevs × Cognee, Jul 2026)",
+  blurb:
+    "Built an incident-memory app that recalls past incidents with evidence-backed root causes and forgets workarounds a new release has replaced.",
+  stack: ["Python", "FastAPI", "Cognee", "Mistral", "Next.js", "pytest"],
+  status: "Live",
+  repo: "https://github.com/ayushbharadva/patch-pilot",
+  live: "https://patchpilotapp.vercel.app",
+  accent: "from-sky-300 via-indigo-400 to-violet-500",
+  caseStudy: {
+    problem:
+      "Incident knowledge is scattered across GitHub issues, tickets and chat. Old workarounds keep getting recommended after a release has replaced them.",
+    whatItDoes:
+      "It ingests GitHub issues, tickets and changelogs into a knowledge-graph memory. For a new bug, it returns a root-cause recommendation with the past-incident evidence behind it. When a release note replaces a workaround, it flags that workaround as stale and removes just that dataset.",
+    architecture: [
+      "Next.js frontend",
+      "FastAPI backend · 12 endpoints",
+      "Cognee memory · graph, vector, SQLite",
+      "Mistral · LLM and embeddings",
+    ],
+    decisions: [
+      "Each release gets its own dataset, so forgetting a stale workaround never touches the durable incident records.",
+      "The graph answer is combined with the raw retrieved text, so every recommendation shows its evidence.",
+      "GitHub sync is incremental, and the server builds every GitHub URL itself, so users can't make it call other sites.",
+    ],
+    challenges: [
+      "Pinned the Mistral client to 1.x because 2.x breaks Cognee's import, and patched a Cognee adapter bug.",
+      "Ran database migrations at startup, because self-hosting Cognee skips them.",
+      "Runs on a single worker because the graph database file is locked by one process.",
+    ],
+    testing:
+      "A pytest suite, plus a script that drives the whole demo loop over HTTP.",
+    limits:
+      "The \"accept fix\" feedback is wired up but doesn't yet visibly change results.",
+  },
 };
 
 export const projects: Project[] = [
   {
-    name: "ChessPal",
-    blurb:
-      "An offline-first chess learning app with 3,200 bundled puzzles, opening guides, spaced repetition and on-device progress. Puzzle and opening content is verified with Stockfish, and CI runs type checks, lint, tests and an Android bundle build.",
-    stack: ["React Native", "Expo", "TypeScript", "Zustand", "Jest"],
-    status: "Pre-release",
-    repo: "https://github.com/ayushbharadva/chesspal",
-    accent: "from-lime-300 via-emerald-400 to-teal-500",
-  },
-  {
-    name: "PatchPilot",
-    blurb:
-      "Incident memory that never goes stale. It remembers incidents from GitHub issues, recalls evidence-backed root causes through graph-based retrieval, and forgets workarounds a new release has replaced. Built for the WeMakeDevs × Cognee hackathon.",
-    stack: ["Cognee", "RAG", "LLMs", "Python"],
-    status: "Live",
-    repo: "https://github.com/ayushbharadva/patch-pilot",
-    live: "https://patchpilotapp.vercel.app",
-    accent: "from-sky-300 via-indigo-400 to-violet-500",
-  },
-  {
     name: "Overgrowth",
+    kind: "Generative art from GitHub history",
     blurb:
       "Feed it a GitHub username and it grows a living, generative tree from years of commits, languages, stars and abandoned side projects. Built for the DEV Weekend Challenge.",
     stack: ["Gemini", "ElevenLabs", "GitHub API", "Generative art"],
@@ -122,10 +154,22 @@ export const projects: Project[] = [
     accent: "from-amber-300 via-orange-400 to-rose-500",
   },
   {
+    name: "ChessPal",
+    kind: "Offline-first chess learning app",
+    blurb:
+      "An offline-first chess learning app with 3,200 bundled puzzles, opening guides, spaced repetition and on-device progress. Puzzle and opening content is verified with Stockfish, and CI runs type checks, lint, tests and an Android bundle build.",
+    stack: ["React Native", "Expo", "TypeScript", "Jest"],
+    status: "Pre-release",
+    repo: "https://github.com/ayushbharadva/chesspal",
+    accent: "from-lime-300 via-emerald-400 to-teal-500",
+  },
+  {
     name: "react-native-frame-metrics",
+    kind: "React Native performance library",
     blurb:
       "A jank diagnoser for React Native: measures UI-thread and JS-thread frame drops independently through a TurboModule, so the number points at the layer that needs fixing.",
     stack: ["TurboModules", "Performance", "Library"],
+    status: "In progress",
     repo: "https://github.com/ayushbharadva/react-native-frame-metrics",
     accent: "from-fuchsia-300 via-pink-400 to-red-500",
   },
