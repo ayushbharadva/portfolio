@@ -11,7 +11,7 @@ export function PatchPilotStory({ stage }: { stage: number }) {
         <span className="text-muted">{answered ? "Answer ready" : released ? "Memory updated" : recalled ? "2 documents recalled" : "New bug"}</span>
       </div>
 
-      <div className="relative min-h-[22rem] flex-1 sm:min-h-[17rem] overflow-hidden">
+      <div className="relative min-h-[23rem] flex-1 sm:min-h-[17rem] overflow-hidden">
         <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" fill="none" strokeWidth="1.5">
           {[
             { d: "M50 16 C 50 34, 24 32, 24 46", show: recalled, tone: "stroke-signal" },
@@ -22,10 +22,10 @@ export function PatchPilotStory({ stage }: { stage: number }) {
             <path key={line.d} d={line.d} vectorEffect="non-scaling-stroke" className={`${wire} ${line.tone} ${line.show ? "opacity-70" : "opacity-0"}`} />
           ))}
         </svg>
-        <Node at="top-[16%] left-1/2" show title="Forgot-password emails aren't sending" note="Bug report" strong />
+        <Node at="top-3 left-1/2 translate-y-0! sm:top-[16%] sm:-translate-y-1/2!" show title="Forgot-password emails aren't sending" note="Bug report" strong />
         <Node at="top-[52%] left-[24%]" show waiting={!recalled} title="Mail worker gets stuck" note="Incident report, kept" />
         <Node at="top-[52%] left-[76%]" show waiting={!recalled} title="Run flush_mail_queue" note={released ? "Stale since 1.9" : "Workaround for 1.8"} stale={released} />
-        <Node at="top-[85%] left-1/2" show={released} title="Emails go through SendGrid" note="Release notes for 1.9" />
+        <Node at="bottom-3 left-1/2 translate-y-0! sm:top-[85%] sm:bottom-auto sm:-translate-y-1/2!" show={released} title="Emails go through SendGrid" note="Release notes for 1.9" />
       </div>
 
       <div className="border-t border-rule bg-inset px-4 py-4 sm:px-5">
