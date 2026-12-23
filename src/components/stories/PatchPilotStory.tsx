@@ -11,7 +11,7 @@ export function PatchPilotStory({ stage }: { stage: number }) {
         <span className="text-muted">{answered ? "Answer ready" : released ? "Memory updated" : recalled ? "2 documents recalled" : "New bug"}</span>
       </div>
 
-      <div className="relative min-h-[23rem] flex-1 max-[379px]:min-h-[28rem] sm:min-h-[17rem] overflow-hidden">
+      <div className="relative min-h-[23rem] flex-1 max-[379px]:min-h-[31rem] sm:min-h-[17rem] overflow-hidden">
         <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" fill="none" strokeWidth="1.5">
           {[
             { d: "M50 16 C 50 34, 24 32, 24 46", show: recalled, tone: "stroke-signal" },
