@@ -1,0 +1,21 @@
+{
+ "id": "02NG1",
+ "fen": "4N3/p2k4/5p2/2p1p3/4q3/P7/1P6/K5R1 w - - 4 48",
+ "moves": [
+  "e8f6",
+  "d7e6",
+  "f6e4"
+ ],
+ "rating": 963,
+ "goal": "Find the fork",
+ "hints": [
+  "Look for a move that attacks two pieces at once.",
+  "Consider your knight on e8.",
+  "Knight captures on f6"
+ ],
+ "explanation": "One move created two threats, and the opponent could only answer one of them. The line finishes by winning the queen.",
+ "refutations": [
+  "e8g7e4f3d e8d6d7d6c e8c7d7c7c a3a4e4a4c b2b3e4d4d b2b4e4d4d a1a2e4c4d g1g2d7e8c g1g3d7e8c g1g4e4e1d g1g5e4h1d g1g6e4g6c g1g7d7e8c g1g8e4h1d g1h1e4h1c g1f1d7e8c g1e1e4e1c g1d1d7e8c g1c1d7e8c g1b1d7e8c",
+  "f6d7e6d7c f6e8e4d3d f6g8e4h7d f6h7e4h7c f6h5e4f3d f6g4e4d4d f6d5e4d5c a3a4e4a4c b2b3e4d4d b2b4e4d4d a1a2e4c4d g1g2e4g2c g1g3e4h1d g1g4e4h1d g1g5e4h1d g1g6e4g6c g1g7e4h1d g1g8e6f6c g1h1e4h1c g1f1e4g2d g1e1e4e1c g1d1e6f6c g1c1e6f6c g1b1e6f6c"
+ ]
+}

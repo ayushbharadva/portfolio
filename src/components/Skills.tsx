@@ -1,22 +1,33 @@
+import Link from "next/link";
 import { skills } from "@/data/content";
-import { Section } from "./Section";
 
 export function Skills() {
   return (
-    <Section id="skills" label="Skills">
-      <dl className="divide-y divide-rule border-y border-rule">
-        {skills.map((group) => (
-          <div
-            key={group.group}
-            className="grid gap-1 py-4 sm:grid-cols-[13rem_1fr] sm:gap-6"
-          >
-            <dt className="font-medium text-fg">{group.group}</dt>
-            <dd className="leading-relaxed text-muted">
-              {group.items.join(", ")}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </Section>
+    <section id="skills" aria-labelledby="skills-title" className="border-t border-rule">
+      <div className="mx-auto max-w-[78rem] px-5 py-20 sm:px-8 lg:py-28">
+        <h2 id="skills-title" className="display text-4xl sm:text-5xl">
+          Skills
+        </h2>
+        <dl className="mt-10 border-t border-rule">
+          {skills.map((skill) => (
+            <div key={skill.group} className="grid gap-x-16 gap-y-1 border-b border-rule py-5 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)_minmax(0,16rem)] lg:items-baseline">
+              <dt className="text-[1.125rem] font-semibold">{skill.group}</dt>
+              <dd className="max-w-[58ch]">{skill.items.join(", ")}</dd>
+              <dd className="text-[0.9375rem] text-muted">
+                See it in{" "}
+                {skill.usedIn.map((use, i) => (
+                  <span key={use.label}>
+                    {i ? " and " : ""}
+                    <Link href={use.href} className="link">
+                      {use.label}
+                    </Link>
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
   );
 }

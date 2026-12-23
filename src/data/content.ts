@@ -1,208 +1,321 @@
-// Single source of truth for the portfolio's copy.
-// Drawn from the Applied AI resume and project READMEs.
+// Single source of truth for the site's copy.
+// Drawn from the Applied AI resume and the READMEs and code of each project.
 
 export const profile = {
   name: "Ayush Bharadva",
-  firstName: "Ayush",
-  headline: "Applied AI Engineer",
-  subline: "Python Backend & LLM Applications",
-  intro:
-    "I build LLM-powered applications and the Python backends behind them: tool calling, agentic workflows and retrieval. 3+ years of production software at ZURU Tech.",
+  headline: "AI Engineer",
+  subline: "LLM applications, agents and RAG",
+  statement: "I build LLM applications and the Python backends behind them: tool calling, agents and retrieval, with checks in code around what the model does.",
+  background: "3+ years of building production software, now working on AI assistants full time.",
   location: "Ahmedabad, India",
   siteUrl: "https://portfolio-ayushbharadva.vercel.app",
+  repo: "https://github.com/ayushbharadva/portfolio",
   email: "aayush.bharadva25@gmail.com",
   resume: "/Ayush_Bharadva_Resume.pdf",
   links: {
     github: "https://github.com/ayushbharadva",
     linkedin: "https://www.linkedin.com/in/ayushbharadva256/",
   },
-  about:
-    "I'm a software engineer with 3+ years at ZURU Tech, where my work has moved from product engineering into Applied AI. On Qe'ra, an AI smart-home assistant, I moved the LLM orchestration to the backend and built its function-calling workflow. I also contributed to Synex, an internal agentic assistant that reviews merge requests. Alongside that, I've built production backend APIs and asynchronous workflows on PostgreSQL. Today I focus on LLM applications, RAG and agentic workflows, with Python and FastAPI.",
-  contactLine:
-    "Open to Applied AI, AI Engineer and LLM application roles. Email is the fastest way to reach me.",
+  contactLine: "I'm open to AI Engineer, Applied AI and LLM application roles. Email is the fastest way to reach me.",
 };
 
+export type Step = { by: "Model" | "Tool" | "Check" | "App" | "You"; text: string; code?: string };
+
+/** One example request through each AI system, shown in the opening. The steps are real, the requests are made up. */
+export const traces: { name: string; where: string; href: string; input: string; steps: Step[] }[] = [
+  {
+    name: "Qe'ra",
+    where: "Smart-home assistant, from my day job",
+    href: "/#qera",
+    input: "Turn off the living room lights",
+    steps: [
+      { by: "Model", text: "Turns the request into a tool call", code: "set_lights(room: \"living room\", on: false)" },
+      { by: "Check", text: "Not a repeat, and within the round and usage limits" },
+      { by: "App", text: "Runs the command on the device and reports the result" },
+      { by: "Model", text: "\u201cThe living room lights are off.\u201d" },
+    ],
+  },
+  {
+    name: "Synex",
+    where: "Code review agent, from my day job",
+    href: "/#synex",
+    input: "Merge request opened: add retry to the upload job",
+    steps: [
+      { by: "Tool", text: "Reads the changed files and the code that calls them" },
+      { by: "Model", text: "Drafts its review findings" },
+      { by: "Check", text: "A second model drops the weak ones" },
+      { by: "Model", text: "Comments: \u201cA retry here can upload the same file twice.\u201d" },
+    ],
+  },
+  {
+    name: "PatchPilot",
+    where: "My project, live",
+    href: "/work/patchpilot",
+    input: "Forgot password emails not sending. What is the fix?",
+    steps: [
+      { by: "Tool", text: "Searches past incidents and release notes" },
+      { by: "Check", text: "The 1.8 workaround is stale, so it can't be the answer", code: "workarounds_v1_8" },
+      { by: "Model", text: "\u201cNothing to run by hand. Release 1.9 sends these emails through SendGrid.\u201d" },
+      { by: "Tool", text: "Attaches the incident and release note as evidence" },
+    ],
+  },
+];
+
 export type ExperienceArea = {
+  id: string;
   area: string;
   name: string;
   tagline: string;
+  lead: string;
   points: string[];
   tags: string[];
 };
 
 export const experience = {
-  company: "ZURU Tech",
   title: "Software Developer I",
   location: "Ahmedabad, India",
   period: "Aug 2023 – Present",
   summary:
-    "Applied AI, agentic code review, backend services, and web and mobile product work.",
+    "I work on two AI systems here: a smart-home assistant that acts on requests, and an agent that reviews code. I came to them from backend and product work, so I can build the whole path from the model to the screen.",
   areas: [
     {
+      id: "qera",
       area: "Applied AI",
       name: "Qe'ra",
       tagline: "AI-powered smart-home assistant",
+      lead: "Moved the assistant's LLM orchestration out of the app and onto the server. OpenAI API access, prompts, tool definitions and conversation management now live in backend services; device commands still run in the app.",
       points: [
-        "Moved Qe'ra's AI orchestration from the app to backend services. OpenAI API access, prompts, tool definitions and conversation management now live on the server; device commands still run in the app.",
         "Built a multi-step function-calling workflow that turns a natural-language request into structured device actions, reads back the results the app reports, and writes the confirmation reply.",
         "Added PostgreSQL persistence for conversations, turns and tool calls, with idempotency, a cap on tool rounds, request deadlines, usage limits and safety checks enforced in code.",
         "Works by voice and text: speech-to-text feeds the model, and replies are cleaned of markdown and symbols before text-to-speech. The system prompt keeps Qe'ra to smart-home requests and has it ask a clarifying question when a request is ambiguous.",
       ],
-      tags: ["OpenAI API", "Function calling", "PostgreSQL", "Speech-to-text / TTS"],
+      tags: ["LLM (OpenAI API)", "Function calling", "PostgreSQL", "Speech-to-text and text-to-speech"],
     },
     {
+      id: "synex",
       area: "Agentic AI",
       name: "Synex",
-      tagline: "Internal AI engineering assistant",
+      tagline: "Internal agent for engineering teams",
+      lead: "Contributed to the agent's merge request review: it responds to GitLab and GitHub events, analyses the code changes and posts review comments in context.",
       points: [
-        "Contributed to its merge request review workflow, which responds to GitLab and GitHub events, analyses code changes and posts contextual review comments.",
-        "Worked on the LangGraph-orchestrated review flow: LLM tool calling and repository-context retrieval to inspect changed files and the code around them, with a critic model that filters out weak findings.",
+        "Worked on the review flow, which LangGraph orchestrates. The model uses tool calls and repository-context retrieval to inspect the changed files and the code around them.",
+        "A critic model then reads the findings and filters out the weak ones before anything is posted.",
       ],
-      tags: ["LangGraph", "Tool calling", "Code retrieval", "GitLab / GitHub"],
+      tags: ["LangGraph", "Tool calling", "Code retrieval", "GitLab and GitHub"],
     },
     {
-      area: "Backend engineering",
+      id: "octopus-home",
+      area: "Backend",
       name: "Octopus Home",
       tagline: "Camera and video doorbell platform",
+      lead: "Contributed to production backend APIs and PostgreSQL-backed workflows for authenticated access, per-camera cloud-storage settings and recording lifecycle management.",
       points: [
-        "Contributed to production backend APIs and PostgreSQL-backed workflows for authenticated access, per-camera cloud-storage settings and recording lifecycle management.",
         "Worked on asynchronous camera-event and recording-job workflows: deduplication, job coordination, and signed Cloudflare R2 media uploads and downloads.",
       ],
       tags: ["REST APIs", "PostgreSQL", "Async jobs", "Cloudflare R2"],
     },
     {
-      area: "Product engineering",
+      id: "web-and-mobile",
+      area: "Product",
       name: "Web and mobile",
-      tagline: "React and React Native across ZURU products",
+      tagline: "React and React Native product work",
+      lead: "Built React and React Native features across several products, including two major React Native upgrades onto the New Architecture.",
       points: [
-        "Built React and React Native features across ZURU products: two major React Native upgrades onto the New Architecture, real-time device control over MQTT and BLE, WebRTC video calling, and TurboModules that bridge a native SDK into React Native.",
+        "Real-time device control over MQTT and BLE, WebRTC video calling, and TurboModules that bridge a native SDK into React Native.",
       ],
       tags: ["React", "React Native", "MQTT", "WebRTC"],
     },
   ] satisfies ExperienceArea[],
 };
 
-export type CaseStudy = {
-  problem: string;
-  whatItDoes: string;
-  architecture: string[]; // request path, left to right
-  decisions: string[];
-  challenges: string[];
-  testing: string;
-  limits: string;
-};
-
-export type Project = {
-  name: string;
-  kind: string;
-  blurb: string;
-  stack: string[];
-  status?: string;
-  repo: string;
-  live?: string;
-  caseStudy?: CaseStudy;
-};
-
-export const featuredProject: Project = {
-  name: "PatchPilot",
-  kind: "Engineering incident memory · Hackathon project (WeMakeDevs × Cognee, Jul 2026)",
-  blurb:
-    "Built an incident-memory app that recalls past incidents with evidence-backed root causes and forgets workarounds a new release has replaced.",
-  stack: ["Python", "FastAPI", "Cognee", "Mistral", "Next.js", "pytest"],
-  status: "Live",
-  repo: "https://github.com/ayushbharadva/patch-pilot",
-  live: "https://patchpilotapp.vercel.app",
-  caseStudy: {
-    problem:
-      "Incident knowledge is scattered across GitHub issues, tickets and chat. Old workarounds keep getting recommended after a release has replaced them.",
-    whatItDoes:
-      "It ingests GitHub issues, tickets and changelogs into a knowledge-graph memory. For a new bug, it returns a root-cause recommendation with the past-incident evidence behind it. When a release note replaces a workaround, it flags that workaround as stale and removes just that dataset.",
-    architecture: [
-      "Next.js frontend",
-      "FastAPI backend · 12 endpoints",
-      "Cognee memory · graph, vector, SQLite",
-      "Mistral · LLM and embeddings",
-    ],
-    decisions: [
-      "Each release gets its own dataset, so forgetting a stale workaround never touches the durable incident records.",
-      "The graph answer is combined with the raw retrieved text, so every recommendation shows its evidence.",
-      "GitHub sync is incremental, and the server builds every GitHub URL itself, so users can't make it call other sites.",
-    ],
-    challenges: [
-      "Pinned the Mistral client to 1.x because 2.x breaks Cognee's import, and patched a Cognee adapter bug.",
-      "Ran database migrations at startup, because self-hosting Cognee skips them.",
-      "Runs on a single worker because the graph database file is locked by one process.",
-    ],
-    testing:
-      "A pytest suite, plus a script that drives the whole demo loop over HTTP.",
-    limits:
-      "The \"accept fix\" feedback is wired up but doesn't yet visibly change results.",
-  },
-};
-
-export const projects: Project[] = [
-  {
-    name: "Overgrowth",
-    kind: "Generative art from GitHub history",
-    blurb:
-      "Feed it a GitHub username and it grows a living, generative tree from years of commits, languages, stars and abandoned side projects. Built for the DEV Weekend Challenge.",
-    stack: ["Gemini", "ElevenLabs", "GitHub API", "Generative art"],
-    status: "Live",
-    repo: "https://github.com/ayushbharadva/overgrowth",
-    live: "https://overgrowth-one.vercel.app",
-  },
-  {
-    name: "ChessPal",
-    kind: "Offline-first chess learning app",
-    blurb:
-      "An offline-first chess learning app with 3,200 bundled puzzles, opening guides, spaced repetition and on-device progress. Puzzle and opening content is verified with Stockfish, and CI runs type checks, lint, tests and an Android bundle build.",
-    stack: ["React Native", "Expo", "TypeScript", "Jest"],
-    status: "Pre-release",
-    repo: "https://github.com/ayushbharadva/chesspal",
-  },
-  {
-    name: "react-native-frame-metrics",
-    kind: "React Native performance library",
-    blurb:
-      "A jank diagnoser for React Native: measures UI-thread and JS-thread frame drops independently through a TurboModule, so the number points at the layer that needs fixing.",
-    stack: ["TurboModules", "Performance", "Library"],
-    status: "In progress",
-    repo: "https://github.com/ayushbharadva/react-native-frame-metrics",
-  },
-];
-
-// Ordered by how central each competency is to Applied AI roles.
-export const skills: { group: string; items: string[] }[] = [
-  { group: "Programming languages", items: ["Python", "TypeScript", "JavaScript", "SQL"] },
-  {
-    group: "Python backend",
-    items: ["FastAPI", "REST API design", "Pydantic", "Async processing", "Background jobs"],
-  },
-  {
-    group: "LLM & GenAI",
-    items: ["LLM APIs", "Function / tool calling", "Structured outputs", "Prompt engineering"],
-  },
-  {
-    group: "Agentic AI & orchestration",
-    items: ["LangGraph", "Agentic workflows", "MCP (Model Context Protocol)"],
-  },
-  {
-    group: "RAG & retrieval",
-    items: ["RAG", "Embeddings", "Vector search", "Knowledge graphs"],
-  },
-  {
-    group: "Databases & infrastructure",
-    items: ["PostgreSQL", "pgvector", "Redis", "SQLite", "Docker", "AWS", "Cloudflare R2"],
-  },
-  {
-    group: "Testing, evaluation & reliability",
-    items: ["pytest", "API testing", "LLM output validation", "GitHub Actions", "GitLab CI"],
-  },
-  { group: "Also", items: ["React", "React Native", "MQTT", "WebRTC"] },
-];
-
 export const education = {
   school: "Gujarat Technological University",
   degree: "B.E. in Computer Engineering",
   period: "2020 – 2024",
 };
+
+export type Block = { heading: string; text?: string; items?: string[] };
+
+export type Project = {
+  slug: string;
+  name: string;
+  kind: string;
+  line: string; // one sentence, used on the home page and in link previews
+  status: string;
+  when: string;
+  stack: string[];
+  repo: string;
+  live?: string;
+  figure: { title: string; note: string };
+  numbers: { value: string; label: string }[];
+  blocks: Block[];
+};
+
+export const projects: Project[] = [
+  {
+    slug: "patchpilot",
+    name: "PatchPilot",
+    kind: "Incident memory for engineering teams",
+    line: "Recalls past incidents with the evidence behind each root cause, and forgets workarounds that a new release has replaced.",
+    status: "Live",
+    when: "Jun to Jul 2026, for the WeMakeDevs × Cognee hackathon",
+    stack: ["Python", "FastAPI", "Cognee", "Mistral", "Next.js", "pytest"],
+    repo: "https://github.com/ayushbharadva/patch-pilot",
+    live: "https://patchpilotapp.vercel.app",
+    figure: {
+      title: "Watch an old fix go stale",
+      note: "A replay of the project's own demo, using the three documents in its seed folder. The live app runs this through Cognee and Mistral.",
+    },
+    numbers: [
+      { value: "12", label: "FastAPI endpoints" },
+      { value: "68", label: "pytest tests" },
+      { value: "19.7 s", label: "for the whole recall, drift and forget loop, measured locally" },
+    ],
+    blocks: [
+      {
+        heading: "The problem",
+        text: "Incident knowledge is scattered across GitHub issues, tickets and chat. Old workarounds keep getting recommended after a release has replaced them.",
+      },
+      {
+        heading: "What it does",
+        text: "It ingests GitHub issues, tickets and changelogs into a knowledge-graph memory. For a new bug, it returns a root-cause recommendation with the past-incident evidence behind it. When a release note replaces a workaround, it flags that workaround as stale and removes just that dataset.",
+      },
+      {
+        heading: "Decisions that mattered",
+        items: [
+          "Each release gets its own dataset, so forgetting a stale workaround never touches the durable incident records.",
+          "The graph answer is combined with the raw retrieved text, so every recommendation shows its evidence.",
+          "GitHub sync is incremental, and the server builds every GitHub URL itself, so users can't make it call other sites.",
+          "The server refuses to forget the incident records or the newest release, whatever the frontend asks for.",
+        ],
+      },
+      {
+        heading: "What broke along the way",
+        items: [
+          "Pinned the Mistral client to 1.x because 2.x breaks Cognee's import, and patched a Cognee adapter bug.",
+          "Ran database migrations at startup, because self-hosting Cognee skips them.",
+          "Runs on a single worker because the graph database file is locked by one process.",
+        ],
+      },
+      {
+        heading: "Testing",
+        text: "A pytest suite, plus a script that drives the whole demo loop over HTTP and fails if it takes longer than 120 seconds.",
+      },
+      {
+        heading: "Known limits",
+        text: "The \"accept fix\" feedback is wired up but doesn't yet visibly change results.",
+      },
+    ],
+  },
+  {
+    slug: "chesspal",
+    name: "ChessPal",
+    kind: "Offline chess app with engine-checked answers",
+    line: "Teaches beginners with 3,200 puzzles, and answers every wrong move with the reply that punishes it. No account and no internet needed.",
+    status: "Pre-release",
+    when: "Since Oct 2026",
+    stack: ["React Native", "Expo", "TypeScript", "Stockfish", "Zustand", "Jest"],
+    repo: "https://github.com/ayushbharadva/chesspal",
+    figure: {
+      title: "Play a puzzle from the app",
+      note: "Puzzle 02NG1 from the app, with its real stored replies. Pieces: RhosGFX, CC0.",
+    },
+    numbers: [
+      { value: "3,200", label: "puzzles checked with Stockfish" },
+      { value: "164,296", label: "wrong moves with a stored reply" },
+      { value: "3.6 h", label: "of engine time to find those replies" },
+    ],
+    blocks: [
+      {
+        heading: "The problem",
+        text: "A wrong move used to shake the board and say \"Not quite\". That doesn't tell a beginner why it was wrong. Seeing the opponent's reply does.",
+      },
+      {
+        heading: "How it works",
+        text: "The app ships no chess engine. Stockfish runs ahead of time on a computer, finds the best reply to every legal wrong move in every puzzle, and the results are bundled as data. On the phone, the reply slides in and one line says why it works.",
+      },
+      {
+        heading: "Decisions that mattered",
+        items: [
+          "Answers come from data that an engine checked, never from a guess in the app.",
+          "Progress stays on the phone. There is no server, no account and no subscription.",
+          "Spaced repetition brings puzzles back after a delay, including ones that were solved the first time.",
+          "Each big choice has a short decision record in the repo, 21 so far, with what was rejected and why.",
+        ],
+      },
+      {
+        heading: "Testing",
+        text: "CI runs type checks, lint, tests and an Android bundle build. The tests cover complete workouts, saved state and the legality of every bundled puzzle.",
+      },
+      {
+        heading: "Known limits",
+        text: "It isn't in a store yet. The checks on Android phones, the signed build and the Google Play release are still to do.",
+      },
+    ],
+  },
+];
+
+export const libraries = [
+  {
+    name: "react-native-frame-metrics",
+    kind: "npm library for React Native",
+    line: "Built to time the UI thread and the JS thread separately, so dropped frames point at the thread that caused them. It uses a TurboModule, with Kotlin on Android and Objective-C++ on iOS.",
+    status: "0.0.1, pre-release",
+    npm: "https://www.npmjs.com/package/react-native-frame-metrics",
+    repo: "https://github.com/ayushbharadva/react-native-frame-metrics",
+  },
+];
+
+// Ordered by how central each competency is to AI engineering roles. `usedIn` points at the proof.
+export const skills: { group: string; items: string[]; usedIn: { label: string; href: string }[] }[] = [
+  {
+    group: "LLM applications",
+    items: ["OpenAI API", "LiteLLM", "Function and tool calling", "Structured outputs", "Prompt engineering"],
+    usedIn: [
+      { label: "Qe'ra", href: "/#qera" },
+      { label: "PatchPilot", href: "/work/patchpilot" },
+    ],
+  },
+  {
+    group: "Agents",
+    items: ["LangGraph", "Agentic workflows", "MCP (Model Context Protocol)"],
+    usedIn: [{ label: "Synex", href: "/#synex" }],
+  },
+  {
+    group: "RAG and retrieval",
+    items: ["RAG", "Embeddings", "Vector search", "Knowledge graphs (Cognee)"],
+    usedIn: [
+      { label: "PatchPilot", href: "/work/patchpilot" },
+      { label: "Synex", href: "/#synex" },
+    ],
+  },
+  {
+    group: "Python backend",
+    items: ["Python", "FastAPI", "Pydantic", "REST API design", "Async processing", "Background jobs"],
+    usedIn: [{ label: "PatchPilot", href: "/work/patchpilot" }],
+  },
+  {
+    group: "Data and infrastructure",
+    items: ["PostgreSQL", "pgvector", "Redis", "SQLite", "SQL", "Docker", "AWS", "Cloudflare R2"],
+    usedIn: [
+      { label: "Qe'ra", href: "/#qera" },
+      { label: "Octopus Home", href: "/#octopus-home" },
+    ],
+  },
+  {
+    group: "Testing and delivery",
+    items: ["pytest", "Jest", "API testing", "LLM output validation", "GitHub Actions", "GitLab CI"],
+    usedIn: [
+      { label: "PatchPilot", href: "/work/patchpilot" },
+      { label: "ChessPal", href: "/work/chesspal" },
+    ],
+  },
+  {
+    group: "Web and mobile",
+    items: ["TypeScript", "JavaScript", "React", "React Native", "MQTT", "WebRTC"],
+    usedIn: [
+      { label: "Web and mobile work", href: "/#web-and-mobile" },
+      { label: "ChessPal", href: "/work/chesspal" },
+    ],
+  },
+];

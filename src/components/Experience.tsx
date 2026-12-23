@@ -1,62 +1,53 @@
 import { education, experience } from "@/data/content";
-import { Section } from "./Section";
-import { TagList } from "./Tag";
 
 export function Experience() {
   return (
-    <Section id="experience" label="Experience">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 className="text-xl font-semibold text-fg">
-          {experience.title} · {experience.company}
-        </h3>
-        <p className="font-mono text-xs text-muted">
-          {experience.period} · {experience.location}
-        </p>
-      </div>
-      <p className="mt-2 text-muted">{experience.summary}</p>
+    <section id="experience" aria-labelledby="experience-title" className="border-t border-rule">
+      <div className="mx-auto max-w-[78rem] px-5 py-20 sm:px-8 lg:py-28">
+        <div className="grid gap-x-16 gap-y-5 lg:grid-cols-2 lg:items-end">
+          <div>
+            <h2 id="experience-title" className="display text-4xl sm:text-5xl">
+              Experience
+            </h2>
+            <p className="mt-5 text-[1.125rem] font-medium">
+              {experience.title}
+            </p>
+            <p className="text-muted">
+              {experience.period}, {experience.location}
+            </p>
+          </div>
+          <p className="max-w-[36rem] text-[1.125rem]">{experience.summary}</p>
+        </div>
 
-      <ol className="mt-10 space-y-12">
-        {experience.areas.map((area) => (
-          <li key={area.name}>
-            <article className="grid gap-3 sm:grid-cols-[9rem_1fr] sm:gap-6">
-              <p className="pt-1 font-mono text-xs uppercase tracking-wider text-muted">
-                {area.area}
-              </p>
-              <div>
-                <h4 className="font-semibold text-fg">
-                  {area.name}
-                  <span className="font-normal text-muted"> · {area.tagline}</span>
-                </h4>
-                <ul className="mt-3 space-y-2.5">
+        {/* The two AI systems lead as cards; the work they grew out of follows without one. */}
+        <ol className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+          {experience.areas.map((area, i) => (
+            <li key={area.id} id={area.id} className={i < 2 ? "card p-6 sm:p-8" : "pt-8 sm:px-8"}>
+              <article>
+                <h3 className={`display ${i < 2 ? "text-3xl" : "text-2xl"}`}>{area.name}</h3>
+                <p className="mt-1.5 text-muted">{area.tagline}</p>
+                <p className={`mt-5 ${i < 2 ? "text-[1.0625rem]" : ""}`}>{area.lead}</p>
+                <ul className="mt-4 space-y-3 text-muted">
                   {area.points.map((point) => (
-                    <li
-                      key={point}
-                      className="relative pl-4 leading-relaxed text-muted before:absolute before:top-[0.7em] before:left-0 before:h-1 before:w-1 before:rounded-full before:bg-accent"
-                    >
-                      {point}
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+                <ul aria-label="Built with" className="mt-6 flex flex-wrap gap-2 text-[0.875rem]">
+                  {area.tags.map((tag) => (
+                    <li key={tag} className="rounded-full border border-rule px-3 py-1">
+                      {tag}
                     </li>
                   ))}
                 </ul>
-                <div className="mt-4">
-                  <TagList tags={area.tags} />
-                </div>
-              </div>
-            </article>
-          </li>
-        ))}
-      </ol>
+              </article>
+            </li>
+          ))}
+        </ol>
 
-      <div className="mt-14 grid gap-3 border-t border-rule pt-8 sm:grid-cols-[9rem_1fr] sm:gap-6">
-        <p className="pt-1 font-mono text-xs uppercase tracking-wider text-muted">
-          Education
+        <p className="mt-14 border-t border-rule pt-6 text-muted">
+          <span className="font-medium text-fg">{education.degree}</span>, {education.school}, <span className="whitespace-nowrap">{education.period}</span>
         </p>
-        <div>
-          <h4 className="font-semibold text-fg">{education.degree}</h4>
-          <p className="text-muted">
-            {education.school} · {education.period}
-          </p>
-        </div>
       </div>
-    </Section>
+    </section>
   );
 }

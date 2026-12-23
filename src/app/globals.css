@@ -1,27 +1,50 @@
 @import "tailwindcss";
 
-/* Dark styles apply when <html data-theme="dark"> (set before paint in layout.tsx) */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Dark styles apply when <html data-theme="dark"> (set before paint in layout.tsx). */
+@custom-variant dark {
+  @media not print {
+    &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
+  }
+}
 
+/* Cool neutrals and one blue. The blue is the accent, and it fills the plates behind pictures. */
 :root {
-  --bg: #fafaf9;
+  --bg: #f6f7f9;
   --surface: #ffffff;
-  --fg: #1c1917;
-  --muted: #5b5753;
-  --line: rgb(28 25 23 / 0.1);
-  --accent: #0f766e;
-  --accent-soft: rgb(15 118 110 / 0.09);
+  --inset: #f1f3f7;
+  --fg: #0e1118;
+  --muted: #565e6c;
+  --line: rgb(14 17 24 / 0.11);
+  --signal: #2a4bdb;
+  --on-signal: #ffffff;
+  --bad: #b42a2a;
+  --cobalt-a: #4263f3;
+  --cobalt-b: #1e36b8;
+  --slate-a: #353e52;
+  --slate-b: #1a1f2b;
+  --ice-a: #dbe3ff;
+  --ice-b: #b3c3fb;
+  --lift: 0 1px 2px rgb(14 17 24 / 0.05), 0 12px 32px -12px rgb(14 17 24 / 0.12);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --bg: #0c0e12;
-  --surface: #13161c;
-  --fg: #e7e9ec;
-  --muted: #959ca6;
-  --line: rgb(255 255 255 / 0.08);
-  --accent: #5fd4c4;
-  --accent-soft: rgb(95 212 196 / 0.1);
+  --bg: #0b0d12;
+  --surface: #14171e;
+  --inset: #1f242f;
+  --fg: #eef0f5;
+  --muted: #9ba4b4;
+  --line: rgb(255 255 255 / 0.1);
+  --signal: #93abff;
+  --on-signal: #0b0d12;
+  --bad: #ff9a92;
+  --cobalt-a: #3553d6;
+  --cobalt-b: #16246f;
+  --slate-a: #2c3447;
+  --slate-b: #171b26;
+  --ice-a: #8ea3e8;
+  --ice-b: #5268b8;
+  --lift: 0 1px 0 rgb(255 255 255 / 0.04) inset;
   color-scheme: dark;
 }
 
@@ -31,35 +54,100 @@
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-rule: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-}
-
-/* next/font sets --nf-* on <body>; inline so utilities resolve them there */
-@theme inline {
-  --font-sans: var(--nf-body), ui-sans-serif, system-ui;
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
+  --color-inset: var(--inset);
+  --color-bad: var(--bad);
+  --font-sans: var(--nf-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--nf-mono), ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
   background: var(--bg);
 }
 
 body {
   background: var(--bg);
   color: var(--fg);
-  /* clip, not hidden: hidden would make body a scroll box and break sticky labels */
-  overflow-x: clip;
 }
 
-::selection {
-  background: var(--accent);
-  color: var(--bg);
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+.display { font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; }
+
+/* The coloured field behind a picture or a demo. */
+.plate { border-radius: 1.25rem; background: linear-gradient(155deg, var(--cobalt-a), var(--cobalt-b)); }
+.plate-ice { background: linear-gradient(155deg, var(--ice-a), var(--ice-b)); }
+
+.card { border-radius: 1rem; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--lift); }
+
+:where(a, button, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
+
+.on-plate :where(a, button):focus-visible { outline-color: #fff; }
+.on-plate .link:hover { color: inherit; }
+
+::selection { background: var(--signal); color: var(--on-signal); }
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.15s, color 0.15s;
+}
+.link:hover { color: var(--signal); text-decoration-color: currentColor; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  font-weight: 500;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-solid { background: var(--signal); color: var(--on-signal); }
+.btn-solid:hover { background: color-mix(in oklab, var(--signal) 86%, var(--fg)); }
+.btn-white { background: #fff; color: #14205e; }
+.btn-white:hover { background: #e6ebff; }
+.btn-line { border: 1px solid color-mix(in oklab, currentColor 28%, transparent); }
+.btn-line:hover { border-color: currentColor; }
+
+/* Show code as it is typed: the font would turn => into an arrow. */
+code, pre, .font-mono { font-variant-ligatures: none; }
+
+/* The opening's trace: each step arrives after the one before it. */
+.step { animation: step 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 0.42s + 0.15s); }
+@keyframes step { from { opacity: 0; transform: translateY(0.5rem); } }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+  .step { animation: none; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  html { font-size: 75%; }
+  .step { animation: none; }
+  /* Paper is white: print the light colours, without the coloured fields and shadows. */
+  :root, [data-theme="dark"] {
+    --bg: #fff; --surface: #fff; --inset: #f1f3f7; --fg: #0e1118; --muted: #444b57;
+    --line: rgb(14 17 24 / 0.25); --signal: #2a4bdb; --on-signal: #fff; --bad: #b42a2a; --lift: none;
+    color-scheme: light;
   }
+  .plate { background: none; border: 1px solid var(--line); }
+  .plate, .plate * { box-shadow: none !important; }
+  .plate .text-white, .plate.text-white { color: var(--fg); }
+  .card, article, li { break-inside: avoid; }
 }
