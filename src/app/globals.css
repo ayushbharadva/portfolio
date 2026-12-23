@@ -146,5 +146,6 @@ code, pre, .font-mono { font-variant-ligatures: none; }
     color-scheme: light;
   }
   .haze { background: none; border: 1px solid var(--line); }
-  article, li, tr { break-inside: avoid; }
+  li, tr, .haze { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; }
 }

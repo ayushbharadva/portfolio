@@ -63,7 +63,7 @@ export async function shareImage(first: string, second: string, line: string) {
       >
         <div style={{ display: "flex", flexDirection: "column", letterSpacing: -3 }}>
           <div style={{ fontSize: 104, lineHeight: 1.08 }}>{first}</div>
-          <div style={{ fontSize: second.length > 14 ? 60 : 104, lineHeight: 1.12, color: colors.signal }}>{second}</div>
+          <div style={{ fontSize: second.length > 14 ? 48 : 104, letterSpacing: second.length > 14 ? -1 : -3, marginTop: second.length > 14 ? 10 : 0, lineHeight: 1.12, color: colors.signal }}>{second}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 34, lineHeight: 1.4, maxWidth: 1000 }}>{line}</div>
