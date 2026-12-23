@@ -24,7 +24,7 @@ export function PatchPilotStory({ stage }: { stage: number }) {
         </svg>
         <Node at="top-3 left-1/2 translate-y-0! sm:top-[16%] sm:-translate-y-1/2!" show title="Forgot-password emails aren't sending" note="Bug report" strong />
         <Node at="top-[52%] left-[24%]" show waiting={!recalled} title="Mail worker gets stuck" note="Incident report, kept" />
-        <Node at="top-[52%] left-[76%]" show waiting={!recalled} title="Run flush_mail_queue" note={released ? "Stale since 1.9" : "Workaround for 1.8"} stale={released} />
+        <Node at="top-[52%] left-[76%]" show waiting={!recalled} title={"Run flush_\u200bmail_\u200bqueue"} note={released ? "Stale since 1.9" : "Workaround for 1.8"} stale={released} />
         <Node at="bottom-3 left-1/2 translate-y-0! sm:top-[85%] sm:bottom-auto sm:-translate-y-1/2!" show={released} title="Emails go through SendGrid" note="Release notes for 1.9" />
       </div>
 

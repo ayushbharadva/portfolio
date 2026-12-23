@@ -5,7 +5,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
   return (
-    <header className="no-print sticky top-0 z-30 border-b border-rule bg-bg/85 backdrop-blur-lg">
+    <header className="no-print sticky top-0 z-30 border-b border-rule bg-bg/95 backdrop-blur-lg">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-fg focus:px-4 focus:py-2 focus:text-bg">
         Skip to content
       </a>
