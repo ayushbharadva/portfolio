@@ -2,13 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import puzzle from "@/data/chess-puzzle.json";
-import { isDark, play, SQUARES, START, type Piece } from "./chess";
+import { Board, kindOf, on } from "./Board";
+import { play, START } from "./chess";
 import { PIECES } from "./pieces";
-
-const NAMES: Record<string, string> = { K: "king", Q: "queen", R: "rook", B: "bishop", N: "knight", P: "pawn" };
-
-const on = (pieces: Piece[], square: string) => pieces.find((p) => p.square === square);
-const nameOf = (piece: Piece) => `${piece.kind[0] === "w" ? "white" : "black"} ${NAMES[piece.kind[1]]}`;
 
 // Each token is a wrong move, the reply that punishes it, and a letter for the reason.
 const replies = puzzle.refutations.map((line) => new Map(line.split(" ").map((t) => [t.slice(0, 4), { reply: t.slice(4, 8), reason: t[8] }])));
@@ -24,10 +20,8 @@ export function Puzzle() {
   const [phase, setPhase] = useState<Phase>("ready");
   const [text, setText] = useState(PROMPT);
   const [hints, setHints] = useState(0);
-  const [cursor, setCursor] = useState("e8");
   const before = useRef(START);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const grid = useRef<HTMLDivElement>(null);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const answer = puzzle.moves[step];
@@ -42,7 +36,6 @@ export function Puzzle() {
 
   function select(square: string) {
     if (phase !== "ready") return;
-    setCursor(square);
     if (picked && targets.includes(square)) return move(picked + square);
     setPicked(on(board, square)?.kind[0] === "w" && square !== picked ? square : null);
   }
@@ -77,7 +70,7 @@ export function Puzzle() {
         setBoard(play(after, reply));
         setLast(reply);
         setPhase("wrong");
-        setText(reason === "c" && lost ? `Black takes your ${NAMES[lost.kind[1]]} on ${reply.slice(2)}.` : `Black is safe now. ${puzzle.hints[0]}`);
+        setText(reason === "c" && lost ? `Black takes your ${kindOf(lost)} on ${reply.slice(2)}.` : `Black is safe now. ${puzzle.hints[0]}`);
       });
     }
   }
@@ -100,56 +93,18 @@ export function Puzzle() {
     setText(PROMPT);
   }
 
-  function steer(event: React.KeyboardEvent) {
-    const jump = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -8, ArrowDown: 8 }[event.key];
-    if (!jump) return;
-    event.preventDefault();
-    const from = SQUARES.indexOf(cursor);
-    if (Math.abs(jump) === 1 && Math.floor(from / 8) !== Math.floor((from + jump) / 8)) return;
-    const to = SQUARES[from + jump];
-    if (!to) return;
-    setCursor(to);
-    grid.current?.querySelector<HTMLElement>(`[data-square="${to}"]`)?.focus();
-  }
-
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 @2xl:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] @5xl:grid-cols-[minmax(0,36rem)_minmax(0,1fr)] @2xl:items-center @2xl:gap-10">
-      <div ref={grid} role="group" aria-label="Chess board. Use the arrow keys to move between squares." onKeyDown={steer} className="relative aspect-square w-full max-w-[36rem] overflow-hidden rounded-xl select-none">
-        <div className="grid h-full grid-cols-8">
-          {SQUARES.map((square, i) => {
-            const dark = isDark(i);
-            const piece = on(board, square);
-            const target = targets.includes(square);
-            const marked = picked === square || last?.slice(0, 2) === square || last?.slice(2) === square;
-            return (
-              <button
-                key={square}
-                type="button"
-                data-square={square}
-                tabIndex={square === cursor ? 0 : -1}
-                onClick={() => select(square)}
-                aria-label={`${square}${piece ? `, ${nameOf(piece)}` : ""}${target ? ", can move here" : ""}`}
-                aria-pressed={picked === square}
-                className={`relative aspect-square focus-visible:z-10 focus-visible:!rounded-none focus-visible:!outline-offset-[-4px] ${marked ? (dark ? "bg-[#c5a469]" : "bg-[#ecd9a8]") : dark ? "bg-[#8fa3b8]" : "bg-[#e6ebf0]"}`}
-              >
-                {target ? <span className={`absolute inset-0 m-auto rounded-full ${piece ? "h-[88%] w-[88%] border-[5px] border-[#23272e]/60" : "h-[30%] w-[30%] bg-[#23272e]/45"}`} /> : null}
-              </button>
-            );
-          })}
-        </div>
-        {board.map((piece) => {
-          const at = SQUARES.indexOf(piece.square);
-          return (
-            <span
-              key={piece.id}
-              aria-hidden
-              className="pointer-events-none absolute top-0 left-0 h-1/8 w-1/8 p-[1%] transition-transform duration-300 ease-out motion-reduce:transition-none [&_svg]:h-full [&_svg]:w-full"
-              style={{ transform: `translate(${(at % 8) * 100}%, ${Math.floor(at / 8) * 100}%)` }}
-              dangerouslySetInnerHTML={{ __html: PIECES[piece.kind] }}
-            />
-          );
-        })}
-      </div>
+      <Board
+        pieces={board}
+        art={PIECES}
+        start="e8"
+        onSquare={select}
+        picked={picked}
+        targets={targets}
+        last={last ? [last.slice(0, 2), last.slice(2)] : []}
+        className="max-w-[36rem] rounded-xl"
+      />
 
       <div>
         <h3 className="display text-2xl">{phase === "solved" ? "You won the queen" : puzzle.goal}</h3>

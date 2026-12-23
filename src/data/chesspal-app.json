@@ -1,0 +1,508 @@
+{
+ "total": 84,
+ "unit": "The board",
+ "section": {
+  "title": "Learn the game",
+  "summary": "How the pieces move and how to win."
+ },
+ "lessons": [
+  {
+   "id": "goal-of-chess",
+   "title": "The goal of chess",
+   "steps": [
+    {
+     "kind": "read",
+     "text": "Chess is a game for two players, White and Black. White moves first, then you take turns.",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+    },
+    {
+     "kind": "choice",
+     "prompt": "Who makes the first move?",
+     "options": [
+      "White",
+      "Black"
+     ],
+     "answer": 0,
+     "explanation": "White always moves first."
+    },
+    {
+     "kind": "read",
+     "text": "You win by trapping the other king so it has no way out. That is called checkmate.",
+     "fen": "R5k1/5ppp/8/8/8/8/5PPP/6K1 b - - 1 1",
+     "arrows": [
+      [
+       "a8",
+       "g8"
+      ]
+     ],
+     "check": "g8"
+    },
+    {
+     "kind": "tap",
+     "prompt": "Tap the black king.",
+     "fen": "R5k1/5ppp/8/8/8/8/5PPP/6K1 b - - 1 1",
+     "answers": [
+      "g8"
+     ],
+     "explanation": "The trapped king is on g8.",
+     "check": "g8"
+    },
+    {
+     "kind": "choice",
+     "prompt": "How do you win a game of chess?",
+     "options": [
+      "Take every piece",
+      "Checkmate the king",
+      "Reach the far side"
+     ],
+     "answer": 1,
+     "explanation": "You win by checkmate. You never actually take the king."
+    },
+    {
+     "kind": "read",
+     "text": "Each side has 16 pieces: a king, a queen, two rooks, two bishops, two knights and eight pawns.",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+    },
+    {
+     "kind": "tap",
+     "prompt": "Tap every white pawn.",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "answers": [
+      "a2",
+      "b2",
+      "c2",
+      "d2",
+      "e2",
+      "f2",
+      "g2",
+      "h2"
+     ],
+     "explanation": "The pawns stand in a row on rank 2."
+    },
+    {
+     "kind": "choice",
+     "prompt": "How many pawns does each side start with?",
+     "options": [
+      "Six",
+      "Eight",
+      "Ten"
+     ],
+     "answer": 1,
+     "explanation": "Eight pawns stand in a row in front of the other pieces."
+    },
+    {
+     "kind": "move",
+     "prompt": "Make White’s first move: push the e-pawn two squares.",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "line": [
+      "e2e4"
+     ],
+     "hint": "Move the pawn in front of the king forward two squares.",
+     "explanation": "The game has begun.",
+     "legal": [
+      "a2a3",
+      "a2a4",
+      "b2b3",
+      "b2b4",
+      "c2c3",
+      "c2c4",
+      "d2d3",
+      "d2d4",
+      "e2e3",
+      "e2e4",
+      "f2f3",
+      "f2f4",
+      "g2g3",
+      "g2g4",
+      "h2h3",
+      "h2h4",
+      "b1a3",
+      "b1c3",
+      "g1f3",
+      "g1h3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "square-names",
+   "title": "Squares and their names",
+   "steps": [
+    {
+     "kind": "read",
+     "text": "The board has 64 squares. Columns are called files, a to h. Rows are called ranks, 1 to 8.",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "marks": [
+      "a1",
+      "b1",
+      "c1",
+      "d1",
+      "e1",
+      "f1",
+      "g1",
+      "h1"
+     ]
+    },
+    {
+     "kind": "read",
+     "text": "A square is named by its file, then its rank. This square is e4.",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "marks": [
+      "e4"
+     ]
+    },
+    {
+     "kind": "tap",
+     "prompt": "Tap e4.",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "answers": [
+      "e4"
+     ],
+     "explanation": "File e, rank 4."
+    },
+    {
+     "kind": "tap",
+     "prompt": "Tap d5.",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "answers": [
+      "d5"
+     ],
+     "explanation": "File d, rank 5."
+    },
+    {
+     "kind": "tap",
+     "prompt": "Tap the two corners on rank 1: a1 and h1.",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "answers": [
+      "a1",
+      "h1"
+     ],
+     "explanation": "Rank 1 is the row nearest White."
+    },
+    {
+     "kind": "read",
+     "text": "Set the board so each player has a light square in the bottom-right corner.",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "marks": [
+      "h1"
+     ]
+    },
+    {
+     "kind": "choice",
+     "prompt": "What colour is the square in White's bottom-right corner?",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "options": [
+      "Light",
+      "Dark"
+     ],
+     "answer": 0,
+     "explanation": "h1 is always a light square."
+    }
+   ]
+  },
+  {
+   "id": "setting-up",
+   "title": "Setting up the pieces",
+   "steps": [
+    {
+     "kind": "read",
+     "text": "Every game starts like this. White fills ranks 1 and 2; Black fills ranks 7 and 8.",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+    },
+    {
+     "kind": "read",
+     "text": "Rooks go in the corners, knights next to them, then bishops.",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "marks": [
+      "a1",
+      "h1",
+      "b1",
+      "g1",
+      "c1",
+      "f1"
+     ]
+    },
+    {
+     "kind": "tap",
+     "prompt": "Tap both white rooks.",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "answers": [
+      "a1",
+      "h1"
+     ],
+     "explanation": "The rooks start in the corners."
+    },
+    {
+     "kind": "tap",
+     "prompt": "Tap both white knights.",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "answers": [
+      "b1",
+      "g1"
+     ],
+     "explanation": "The knights start next to the rooks."
+    },
+    {
+     "kind": "read",
+     "text": "The queen starts on her own colour: White's on light d1, Black's on dark d8. The king takes the last square.",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "marks": [
+      "d1",
+      "d8"
+     ]
+    },
+    {
+     "kind": "tap",
+     "prompt": "Tap the white king.",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "answers": [
+      "e1"
+     ],
+     "explanation": "The king starts next to the queen, on e1."
+    },
+    {
+     "kind": "choice",
+     "prompt": "Where does the white queen start?",
+     "options": [
+      "d1",
+      "e1",
+      "c1"
+     ],
+     "answer": 0,
+     "explanation": "The queen goes on her own colour: d1 is light."
+    }
+   ]
+  }
+ ],
+ "puzzle": {
+  "id": "01BjV",
+  "fen": "1r6/8/3bk3/2p5/P2pN3/3P3P/R4PP1/6K1 b - - 0 47",
+  "answer": "b8b1",
+  "goal": "Find checkmate in one",
+  "hints": [
+   "Check the king and look at its escape squares.",
+   "Look at the piece on b8.",
+   "Rook to b1."
+  ],
+  "explanation": "The move gives check and the king has no legal escape. Look at which pieces cover the squares around the king.",
+  "mated": "g1",
+  "wrong": {
+   "b8c8": {
+    "reply": "e4d2",
+    "text": "That's not checkmate. Check the king and look at its escape squares.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "b8d8": {
+    "reply": "e4d2",
+    "text": "That's not checkmate. Check the king and look at its escape squares.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "b8e8": {
+    "reply": "e4d2",
+    "text": "That's not checkmate. Check the king and look at its escape squares.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "b8f8": {
+    "reply": "e4d2",
+    "text": "That's not checkmate. Check the king and look at its escape squares.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "b8g8": {
+    "reply": "e4d2",
+    "text": "That's not checkmate. Check the king and look at its escape squares.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "b8h8": {
+    "reply": "e4d2",
+    "text": "That's not checkmate. Check the king and look at its escape squares.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "b8b7": {
+    "reply": "e4d6",
+    "text": "That's not checkmate. White takes your bishop on d6.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "b8b6": {
+    "reply": "a2a1",
+    "text": "That's not checkmate. Check the king and look at its escape squares.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "b8b5": {
+    "reply": "a4b5",
+    "text": "That's not checkmate. White takes your rook on b5.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "b8b4": {
+    "reply": "a2a1",
+    "text": "That's not checkmate. Check the king and look at its escape squares.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "b8b3": {
+    "reply": "e4d6",
+    "text": "That's not checkmate. White takes your bishop on d6.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "b8b2": {
+    "reply": "a2b2",
+    "text": "That's not checkmate. White takes your rook on b2.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "b8a8": {
+    "reply": "e4d2",
+    "text": "That's not checkmate. Check the king and look at its escape squares.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "d6c7": {
+    "reply": "g2g4",
+    "text": "That's not checkmate. Check the king and look at its escape squares.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "d6e7": {
+    "reply": "e4d2",
+    "text": "That's not checkmate. Check the king and look at its escape squares.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "d6f8": {
+    "reply": "e4d2",
+    "text": "That's not checkmate. Check the king and look at its escape squares.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "d6e5": {
+    "reply": "g1f1",
+    "text": "The king escapes to f1.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "d6f4": {
+    "reply": "e4c5",
+    "text": "That's not checkmate. White takes your pawn on c5.",
+    "checks": [
+     null,
+     "e6"
+    ]
+   },
+   "d6g3": {
+    "reply": "f2g3",
+    "text": "That's not checkmate. White takes your bishop on g3.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "d6h2": {
+    "reply": "g1h2",
+    "text": "That's not checkmate. White takes your bishop on h2.",
+    "checks": [
+     "g1",
+     null
+    ]
+   },
+   "e6d7": {
+    "reply": "a2a1",
+    "text": "That's not checkmate. Check the king and look at its escape squares.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "e6e7": {
+    "reply": "a2a1",
+    "text": "That's not checkmate. Check the king and look at its escape squares.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "e6f7": {
+    "reply": "e4d6",
+    "text": "That's not checkmate. White takes your bishop on d6.",
+    "checks": [
+     null,
+     "f7"
+    ]
+   },
+   "e6f5": {
+    "reply": "e4d6",
+    "text": "That's not checkmate. White takes your bishop on d6.",
+    "checks": [
+     null,
+     "f5"
+    ]
+   },
+   "e6e5": {
+    "reply": "e4d2",
+    "text": "That's not checkmate. Check the king and look at its escape squares.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "e6d5": {
+    "reply": "f2f3",
+    "text": "That's not checkmate. Check the king and look at its escape squares.",
+    "checks": [
+     null,
+     null
+    ]
+   },
+   "c5c4": {
+    "reply": "e4d6",
+    "text": "That's not checkmate. White takes your bishop on d6.",
+    "checks": [
+     null,
+     null
+    ]
+   }
+  }
+ }
+}

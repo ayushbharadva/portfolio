@@ -208,7 +208,7 @@ export const projects: Project[] = [
     story: [
       { title: "A beginner tries a move", text: "The rook slides over to attack the queen. It looks right, but it loses the rook." },
       { title: "The app plays the reply", text: "Black takes the rook. Seeing the punishment teaches more than a red cross does." },
-      { title: "The reply was checked in advance", text: "There's no chess engine on the phone. Stockfish worked out the best answer to every wrong move beforehand, and the app looks it up." },
+      { title: "The reply was checked in advance", text: "The phone doesn't work it out on the spot. Stockfish found the best answer to every wrong move beforehand, and the app looks it up." },
       { title: "Then the right move makes sense", text: "The knight takes on f6 and attacks the king and the queen at once. Black can only save one of them." },
     ],
     numbers: [
@@ -223,12 +223,12 @@ export const projects: Project[] = [
       },
       {
         heading: "How it works",
-        text: "The app ships no chess engine. Stockfish runs ahead of time on a computer, finds the best reply to every legal wrong move in every puzzle, and the results are bundled as data. On the phone, the reply slides in and one line says why it works.",
+        text: "The puzzles need no chess engine on the phone. Stockfish runs ahead of time on a computer, finds the best reply to every legal wrong move in every puzzle, and the results are bundled as data. On the phone, the reply slides in and one line says why it works.",
       },
       {
         heading: "Decisions that mattered",
         items: [
-          "Answers come from data that an engine checked, never from a guess in the app.",
+          "Puzzle answers come from data that an engine checked, never from a guess in the app.",
           "Progress stays on the phone. There is no server, no account and no subscription.",
           "Spaced repetition brings puzzles back after a delay, including ones that were solved the first time.",
           "Each big choice has a short decision record in the repo, 21 so far, with what was rejected and why.",

@@ -3,6 +3,8 @@ import { test } from "node:test";
 import { projects, skills, experience } from "../src/data/content";
 import { check, read, written } from "../src/lib/commands";
 import puzzle from "../src/data/chess-puzzle.json";
+import app from "../src/data/chesspal-app.json";
+import { readFen, SQUARES } from "../src/components/figures/chess";
 
 test("every stored chess reply is readable and the answer is never listed as wrong", () => {
   puzzle.refutations.forEach((line, i) => {
@@ -27,6 +29,24 @@ test("every project has a walkthrough, and every AI system at work has a step th
 test("the chess walkthrough uses a wrong move and reply from the stored data", () => {
   assert.ok(puzzle.refutations[0].split(" ").includes("g1e1e4e1c"));
   assert.equal(puzzle.moves[0], "e8f6");
+});
+
+test("every ChessPal lesson step can be solved, and every puzzle reply can be played", () => {
+  const lessons: { steps: { kind: string; options?: string[]; answer?: number; answers?: string[]; line?: string[]; legal?: string[] }[] }[] = app.lessons;
+  for (const step of lessons.flatMap((l) => l.steps)) {
+    if (step.kind === "choice") assert.ok(step.options![step.answer!]);
+    if (step.kind === "tap") for (const square of step.answers!) assert.ok(SQUARES.includes(square));
+    if (step.kind === "move") assert.ok(step.line!.length === 1 && step.legal!.includes(step.line![0]));
+    assert.ok(["read", "choice", "tap", "move"].includes(step.kind), step.kind);
+  }
+  const pieces = readFen(app.puzzle.fen);
+  const wrong: Record<string, { reply: string; text: string }> = app.puzzle.wrong;
+  assert.ok(!(app.puzzle.answer in wrong));
+  for (const [move, { reply, text }] of Object.entries(wrong)) {
+    assert.ok(text);
+    assert.equal(pieces.find((p) => p.square === move.slice(0, 2))?.kind[0], "b", move);
+    assert.equal(pieces.find((p) => p.square === reply.slice(0, 2))?.kind[0], "w", reply);
+  }
 });
 
 test("the command line picks the right tool, and asks when it can't tell", () => {

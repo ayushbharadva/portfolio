@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
+import { ChessPalApp } from "@/components/chesspal/ChessPalApp";
 import { figures } from "@/components/figures";
 import { ArrowOut } from "@/components/Icons";
 import { Shots } from "@/components/Shots";
@@ -9,6 +10,9 @@ import { projectData, StructuredData } from "@/components/StructuredData";
 import { profile, projects } from "@/data/content";
 
 type Props = { params: Promise<{ slug: string }> };
+
+/** What sits in the middle of each project page. */
+const inside: Record<string, React.ReactNode> = { patchpilot: <Shots />, chesspal: <ChessPalApp /> };
 
 export const dynamicParams = false;
 export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
@@ -101,7 +105,7 @@ export default async function ProjectPage({ params }: Props) {
                 </ul>
               ) : null}
             </section>
-            {i === 1 ? <Shots slug={slug} /> : null}
+            {i === 1 ? inside[slug] : null}
           </Fragment>
         ))}
       </div>

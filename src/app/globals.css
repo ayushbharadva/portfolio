@@ -117,6 +117,41 @@ p, li { text-wrap: pretty; }
 /* Show code as it is typed: the font would turn => into an arrow. */
 code, pre, .font-mono { font-variant-ligatures: none; }
 
+/* Chess boards: slate by default, ChessPal's walnut inside its phone. */
+.board { --sq-light: #e6ebf0; --sq-dark: #8fa3b8; --sq-light-on: #ecd9a8; --sq-dark-on: #c5a469; }
+
+/* ChessPal's own colours, light and dark, from the app's theme file. */
+.cp {
+  --cp-text: #17181c; --cp-soft: #5c574e; --cp-quiet: #eee9df; --cp-card: #fff; --cp-line: #e4dccd;
+  --cp-primary: #1b1d24; --cp-on-primary: #f8f5ee; --cp-accent: #8a5f0e; --cp-brass: #c9993f; --cp-hint-bg: #f4e9d3;
+  --cp-hero: #1b1d24; --cp-on-hero: #f8f5ee; --cp-on-hero-soft: #b8b2a5; --cp-hero-accent: #e2b65e;
+  --cp-good: #1a6b43; --cp-good-bg: #e3f0e6; --cp-bad: #af2a1f; --cp-bad-bg: #fbe8e5;
+  --signal: var(--cp-accent);
+  background: #f6f3ec;
+  color: var(--cp-text);
+}
+.cp .board {
+  --sq-light: #ecd9b9; --sq-dark: #b3865d; --sq-light-on: #f0de97; --sq-dark-on: #d1ad5e; --sq-label-light: #82552f; --sq-label-dark: #24170b;
+  --sq-mark: #c9993f8c; --sq-found: #2e9e6680; --sq-wrong: #c8402f66; --sq-check: #c8402f8c; --sq-arrow: #1a6b43cc;
+  --signal: #1b1d24;
+}
+.cp-title { font-family: var(--nf-serif), Georgia, serif; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+.cp-btn { display: flex; width: 100%; min-height: 3rem; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 0.875rem; background: var(--cp-primary); color: var(--cp-on-primary); font-weight: 600; }
+.cp-btn-plain { background: var(--cp-card); color: var(--cp-text); box-shadow: inset 0 0 0 1px var(--cp-line); }
+.cp-btn-brass { background: #e2b65e; color: #1b1d24; }
+.cp-in { animation: cp-in 0.3s ease-out; }
+@keyframes cp-in { from { opacity: 0; transform: translateY(0.35rem); } }
+@media not print {
+  [data-theme="dark"] .cp {
+    --cp-text: #f2eee6; --cp-soft: #a7a296; --cp-quiet: #21242b; --cp-card: #17191f; --cp-line: #2b2e36;
+    --cp-primary: #e2b65e; --cp-on-primary: #1a1407; --cp-accent: #e2b65e; --cp-brass: #e2b65e; --cp-hint-bg: #2a2417;
+    --cp-hero: #1e2129; --cp-on-hero: #f2eee6; --cp-on-hero-soft: #aba699;
+    --cp-good: #5fcb94; --cp-good-bg: #13281d; --cp-bad: #ff9186; --cp-bad-bg: #2f1816;
+    background: #0e0f13;
+  }
+  [data-theme="dark"] .cp .board { --sq-light: #d8c3a0; --sq-dark: #94694a; --sq-light-on: #e3cf86; --sq-dark-on: #bc984c; --sq-label-light: #6b4426; --sq-label-dark: #fff; }
+}
+
 /* Steps of a run arrive one after another. */
 .step { animation: step 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 0.4s + 0.1s); }
 @keyframes step { from { opacity: 0; transform: translateY(0.4rem); } }
