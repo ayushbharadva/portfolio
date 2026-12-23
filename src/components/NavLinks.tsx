@@ -35,12 +35,12 @@ function useCurrentSection(home: boolean) {
 }
 
 const style =
-  "relative block rounded px-1.5 py-1.5 text-muted transition-colors hover:text-fg min-[360px]:px-2 aria-[current]:text-fg after:absolute after:inset-x-2 after:bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-signal after:transition-transform after:duration-300 aria-[current]:after:scale-x-100 motion-reduce:after:transition-none";
+  "flex min-h-11 items-center rounded-full px-2 text-muted transition-colors hover:text-fg aria-[current]:text-signal sm:px-3";
 
 export function NavLinks() {
   const current = useCurrentSection(usePathname() === "/");
   return (
-    <ul className="flex justify-between text-[0.8125rem] min-[360px]:text-[0.875rem] sm:justify-end sm:gap-x-3 sm:text-[0.9375rem]">
+    <ul className="flex text-[0.8125rem] font-semibold sm:text-[0.9375rem]">
       {sections.map(({ id, label }) => (
         <li key={id}>
           <Link href={`/#${id}`} aria-current={current === id ? "location" : undefined} className={style}>
@@ -48,7 +48,7 @@ export function NavLinks() {
           </Link>
         </li>
       ))}
-      <li>
+      <li className="hidden sm:block">
         <a href={profile.resume} className={style}>
           Resume
         </a>

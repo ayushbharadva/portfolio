@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import { figures } from "@/components/figures";
-import { plates } from "@/components/figures/plates";
+import { zones } from "@/components/figures/plates";
 import { ArrowOut } from "@/components/Icons";
 import { Shots } from "@/components/Shots";
 import { projectData, StructuredData } from "@/components/StructuredData";
@@ -39,90 +39,85 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <article>
       <StructuredData data={projectData(project)} />
-      <header className="mx-auto max-w-[78rem] px-5 pt-8 pb-10 sm:px-8 lg:pt-14 lg:pb-14">
-        <Link href="/#work" className="link text-muted">
-          All projects
-        </Link>
-        <div className="mt-5 gap-x-16 lg:flex lg:items-end lg:justify-between">
-          <h1 className="display text-[clamp(2.75rem,9vw,5.5rem)]">{project.name}</h1>
-          <p className="mt-5 max-w-[34rem] text-[1.25rem] leading-snug lg:mt-0 lg:text-[1.375rem]">{project.line}</p>
-        </div>
-        <div className="mt-7 flex flex-wrap gap-3">
-          {project.live ? (
-            <a className="btn btn-solid" href={project.live}>
-              Open the live app <ArrowOut />
-            </a>
-          ) : null}
-          <a className="btn btn-line" href={project.repo}>
-            Read the code <ArrowOut />
-          </a>
+      <header className={`zone ${zones[slug]}`}>
+        <div className="wrap pt-28 pb-28 lg:pb-36">
+          <Link href="/#work" className="link font-semibold">
+            All projects
+          </Link>
+          <h1 className="giant mt-6 text-[14.2vw] sm:text-[min(14.4vw,15.5rem)]">{project.name}</h1>
+          <div className="mt-9 grid grid-cols-[minmax(0,1fr)] items-end gap-x-14 gap-y-7 lg:mt-12 lg:grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)]">
+            <p className="display text-[clamp(1.5rem,2.9vw,2.75rem)] leading-[1.18]!">{project.line}</p>
+            <div className="flex flex-wrap gap-3 lg:justify-end">
+              {project.live ? (
+                <a className="btn btn-solid" href={project.live}>
+                  Open the live app <ArrowOut />
+                </a>
+              ) : null}
+              <a className={`btn ${project.live ? "btn-line" : "btn-solid"}`} href={project.repo}>
+                Read the code <ArrowOut />
+              </a>
+            </div>
+          </div>
+          <section aria-labelledby="figure-title" className="mt-14 rounded-[1.75rem] bg-surface p-4 sm:p-8 lg:mt-20 lg:p-12">
+            <h2 id="figure-title" className="display text-[clamp(1.625rem,3vw,2.75rem)]">
+              {project.figure.title}
+            </h2>
+            <div className="@container mt-7">{figures[slug]}</div>
+            <p className="mt-6 max-w-[74ch] text-[0.9375rem] text-muted">{project.figure.note}</p>
+          </section>
         </div>
       </header>
 
-      <section aria-labelledby="figure-title" className="mx-auto max-w-[78rem] px-2 sm:px-8">
-        <div className={`${plates[slug]} p-2.5 sm:p-8 lg:p-10`}>
-          <div className="rounded-2xl bg-surface p-4 shadow-[0_24px_60px_-20px_rgb(5_12_50/0.55)] sm:p-8">
-            <h2 id="figure-title" className="display text-3xl">
-              {project.figure.title}
-            </h2>
-            <div className="mt-6">{figures[slug]}</div>
-            <p className="mt-6 border-t border-rule pt-5 text-[0.9375rem] text-muted">
-              <span className="block max-w-[74ch]">{project.figure.note}</span>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <div className="mx-auto grid max-w-[78rem] grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-12 px-5 py-16 sm:px-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:py-24">
-        <dl className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+      <div className="zone zone-ink panel">
+        <dl className="wrap grid grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-10 pt-16 pb-28 sm:grid-cols-3 lg:pt-24 lg:pb-32">
           {project.numbers.map((n) => (
-            <div key={n.label} className="flex flex-col-reverse">
-              <dt className="max-w-[26ch] text-muted">{n.label}</dt>
-              <dd className="display text-4xl">{n.value}</dd>
+            <div key={n.label} className="flex flex-col-reverse justify-end">
+              <dt className="mt-3 max-w-[30ch] text-[1.0625rem] text-muted">{n.label}</dt>
+              <dd className="giant text-[clamp(3rem,5vw,5.25rem)] whitespace-nowrap">{n.value}</dd>
             </div>
           ))}
-          <div className="border-t border-rule pt-5">
-            <dt className="font-semibold">Status</dt>
-            <dd className="text-muted">{project.status}</dd>
-          </div>
-          <div>
-            <dt className="font-semibold">When</dt>
-            <dd className="text-muted">{project.when}</dd>
-          </div>
-          <div>
-            <dt className="font-semibold">Built with</dt>
-            <dd className="text-muted">{project.stack.join(", ")}</dd>
-          </div>
         </dl>
+      </div>
 
-        <div className="space-y-12">
+      <div className="zone zone-paper panel">
+        <div className="wrap pt-16 pb-32 lg:pt-28 lg:pb-40">
+          <dl className="grid gap-x-14 gap-y-5 text-[1.0625rem] sm:grid-cols-3">
+            {[
+              ["Status", project.status],
+              ["When", project.when],
+              ["Built with", project.stack.join(", ")],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt className="font-semibold">{label}</dt>
+                <dd className="text-muted">{value}</dd>
+              </div>
+            ))}
+          </dl>
           {project.blocks.map((block, i) => (
             <Fragment key={block.heading}>
-              <section>
-                <h2 className="display text-2xl">{block.heading}</h2>
-                {block.text ? <p className="mt-3 max-w-[64ch] text-[1.125rem]">{block.text}</p> : null}
+              <section className="mt-14 grid grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-4 border-t-2 border-rule pt-8 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+                <h2 className="display text-[clamp(1.75rem,3vw,2.75rem)]">{block.heading}</h2>
+                {block.text ? <p className="max-w-[44rem] text-[1.1875rem] leading-relaxed lg:text-[1.3125rem]">{block.text}</p> : null}
                 {block.items ? (
-                  <ul className="mt-3 max-w-[66ch] list-disc space-y-3 pl-5 text-[1.0625rem] marker:text-signal">
+                  <ul className="max-w-[44rem] space-y-5 text-[1.125rem]">
                     {block.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
                 ) : null}
               </section>
-              {i === 1 ? <Shots slug={slug} /> : null}
+              {i === 1 ? <Shots slug={slug} zone={zones[slug]} /> : null}
             </Fragment>
           ))}
         </div>
       </div>
 
-      <nav aria-label="Next project" className="border-t border-rule">
-        <div className="mx-auto max-w-[78rem] px-5 py-12 sm:px-8">
-          <Link href={`/work/${next.slug}`} className="group block">
-            <span className="text-muted">Next project</span>
-            <span className="display mt-1 block text-4xl group-hover:text-signal">{next.name}</span>
-            <span className="mt-1 block max-w-[60ch] text-muted">{next.line}</span>
-          </Link>
-        </div>
+      <nav aria-label="Next project" className={`zone ${zones[next.slug]} panel`}>
+        <Link href={`/work/${next.slug}`} className="wrap block pt-16 pb-20 lg:pt-24 lg:pb-28">
+          <span className="display text-[1.375rem]">Next project</span>
+          <span className="giant mt-4 block text-[14.2vw] sm:text-[min(14.4vw,15.5rem)]">{next.name}</span>
+          <span className="mt-6 block max-w-[44rem] text-[1.1875rem]">{next.line}</span>
+        </Link>
       </nav>
     </article>
   );

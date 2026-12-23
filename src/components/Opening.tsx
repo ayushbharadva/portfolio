@@ -1,39 +1,43 @@
 import { profile } from "@/data/content";
-import { GitHubIcon, LinkedInIcon } from "./Icons";
-import { Trace } from "./Trace";
+import { Command } from "./Command";
+import { ArrowOut } from "./Icons";
+import { Torch } from "./Torch";
 
-/** Who I am on the left, one of my AI systems at work on the right. */
+/** Name and role across the whole screen, then a command line that works on the page itself. */
 export function Opening() {
   return (
-    <section aria-labelledby="name">
-      <div className="mx-auto grid max-w-[78rem] grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-12 px-5 pt-12 pb-20 sm:px-8 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:items-center lg:py-14">
-        <div>
-          <h1 id="name" className="display text-[clamp(2.75rem,4.8vw,4.5rem)] leading-[1.02]!">
-            {profile.name}
-            <span className="block text-signal">{profile.headline}</span>
-          </h1>
-          <p className="mt-7 max-w-[34rem] text-[1.1875rem] leading-normal sm:text-[1.3125rem]">{profile.statement}</p>
-          <p className="mt-4 max-w-[34rem] text-muted">
-            {profile.background} {profile.location}.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <a className="btn btn-solid" href="#contact">
-              Contact me
-            </a>
-            <a className="btn btn-line" href={profile.resume}>
-              Resume (PDF)
-            </a>
-            <span className="-ml-3 flex sm:ml-0">
-              <a href={profile.links.github} aria-label="GitHub" className="grid h-11 w-11 place-items-center rounded-full text-muted transition-colors hover:text-fg">
-                <GitHubIcon />
+    <section aria-labelledby="name" className="zone zone-hot relative overflow-clip">
+      <Torch />
+      <div className="wrap relative pt-28 pb-24 sm:pt-28 lg:pb-28">
+        <h1 id="name" className="giant text-[15.2vw] sm:text-[min(9.5vw,10.6rem)]">
+          <span className="block max-sm:[word-spacing:100vw]">{profile.name}</span>{" "}
+          <span className="mt-[0.06em] block text-white sm:text-right">{profile.headline}</span>
+        </h1>
+        <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-10 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)]">
+          <div>
+            <p className="text-[1.25rem] leading-snug font-medium lg:text-[1.375rem]">{profile.statement}</p>
+            <p className="mt-4 text-muted">
+              {profile.background} {profile.location}.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a className="btn btn-solid" href="#contact">
+                Contact me
               </a>
-              <a href={profile.links.linkedin} aria-label="LinkedIn" className="grid h-11 w-11 place-items-center rounded-full text-muted transition-colors hover:text-fg">
-                <LinkedInIcon />
+              <a className="btn btn-line" href={profile.resume}>
+                Resume (PDF)
               </a>
-            </span>
+            </div>
+            <p className="mt-6 flex gap-6 font-semibold">
+              <a className="link inline-flex items-center gap-1" href={profile.links.github}>
+                GitHub <ArrowOut />
+              </a>
+              <a className="link inline-flex items-center gap-1" href={profile.links.linkedin}>
+                LinkedIn <ArrowOut />
+              </a>
+            </p>
           </div>
+          <Command />
         </div>
-        <Trace />
       </div>
     </section>
   );

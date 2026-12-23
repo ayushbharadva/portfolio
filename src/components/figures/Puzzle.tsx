@@ -130,8 +130,8 @@ export function Puzzle() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,32rem)_minmax(0,1fr)] lg:items-center lg:gap-12">
-      <div ref={grid} role="group" aria-label="Chess board. Use the arrow keys to move between squares." onKeyDown={steer} className="relative aspect-square w-full overflow-hidden rounded-xl select-none">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 @2xl:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] @2xl:items-center @2xl:gap-10">
+      <div ref={grid} role="group" aria-label="Chess board. Use the arrow keys to move between squares." onKeyDown={steer} className="relative aspect-square w-full max-w-[36rem] overflow-hidden rounded-xl select-none">
         <div className="grid h-full grid-cols-8">
           {SQUARES.map((square, i) => {
             const dark = (i + Math.floor(i / 8)) % 2 === 1;
@@ -147,9 +147,9 @@ export function Puzzle() {
                 onClick={() => select(square)}
                 aria-label={`${square}${piece ? `, ${nameOf(piece)}` : ""}${target ? ", can move here" : ""}`}
                 aria-pressed={picked === square}
-                className={`relative aspect-square focus-visible:z-10 focus-visible:!rounded-none focus-visible:!outline-offset-[-4px] ${marked ? (dark ? "bg-[#e2b740]" : "bg-[#ffdf85]") : dark ? "bg-[#8093cf]" : "bg-[#e6ebfa]"}`}
+                className={`relative aspect-square focus-visible:z-10 focus-visible:!rounded-none focus-visible:!outline-offset-[-4px] ${marked ? (dark ? "bg-[#e8a800]" : "bg-[#ffd75e]") : dark ? "bg-[#e8764b]" : "bg-[#ffe9dd]"}`}
               >
-                {target ? <span className={`absolute inset-0 m-auto rounded-full ${piece ? "h-[88%] w-[88%] border-[5px] border-[#10152a]/60" : "h-[30%] w-[30%] bg-[#10152a]/45"}`} /> : null}
+                {target ? <span className={`absolute inset-0 m-auto rounded-full ${piece ? "h-[88%] w-[88%] border-[5px] border-[#1d0a1f]/60" : "h-[30%] w-[30%] bg-[#1d0a1f]/45"}`} /> : null}
               </button>
             );
           })}
@@ -170,7 +170,7 @@ export function Puzzle() {
 
       <div>
         <h3 className="display text-2xl">{phase === "solved" ? "You won the queen" : puzzle.goal}</h3>
-        <p aria-live="polite" className="mt-3 max-w-[44ch] text-[1.125rem] lg:min-h-[5.5em]">
+        <p aria-live="polite" className="mt-3 max-w-[44ch] text-[1.125rem] @2xl:min-h-[5.5em]">
           {text}
         </p>
         <div className="mt-4 flex flex-wrap gap-3">

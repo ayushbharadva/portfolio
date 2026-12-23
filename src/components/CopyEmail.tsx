@@ -7,7 +7,7 @@ export function CopyEmail({ email }: { email: string }) {
   return (
     <button
       type="button"
-      className="btn btn-white"
+      className="btn btn-solid"
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(email);

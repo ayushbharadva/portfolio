@@ -1,5 +1,5 @@
-/** The colour a project's demo shares with its picture on the front page. */
-export const plates: Record<string, string> = {
-  patchpilot: "plate",
-  chesspal: "plate plate-ice",
+/** Each project's block colour, shared by the front page and its own page. */
+export const zones: Record<string, string> = {
+  patchpilot: "zone-pink",
+  chesspal: "zone-gold",
 };

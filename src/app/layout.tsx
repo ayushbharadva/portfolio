@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Geist_Mono } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { profile } from "@/data/content";
 import "./globals.css";
 
-const sans = Geist({ variable: "--nf-sans", subsets: ["latin"] });
+const sans = Archivo({ variable: "--nf-sans", subsets: ["latin"], axes: ["wdth"] });
 const mono = Geist_Mono({ variable: "--nf-mono", subsets: ["latin"], preload: false });
 
 const title = `${profile.name}, ${profile.headline} | ${profile.subline}`;
@@ -22,8 +22,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f7f9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0d12" },
+    { media: "(prefers-color-scheme: light)", color: "#ff4a1c" },
+    { media: "(prefers-color-scheme: dark)", color: "#170619" },
   ],
 };
 

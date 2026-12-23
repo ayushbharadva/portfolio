@@ -6,7 +6,7 @@ export const profile = {
   headline: "AI Engineer",
   subline: "LLM applications, agents and RAG",
   statement: "I build LLM applications and the Python backends behind them: tool calling, agents and retrieval, with checks in code around what the model does.",
-  background: "3+ years of building production software, now working on AI assistants full time.",
+  background: "3+ years of production software, now working on AI assistants.",
   location: "Ahmedabad, India",
   siteUrl: "https://portfolio-ayushbharadva.vercel.app",
   repo: "https://github.com/ayushbharadva/portfolio",
@@ -19,14 +19,12 @@ export const profile = {
   contactLine: "I'm open to AI Engineer, Applied AI and LLM application roles. Email is the fastest way to reach me.",
 };
 
-export type Step = { by: "Model" | "Tool" | "Check" | "App" | "You"; text: string; code?: string };
+export type Step = { by: "Model" | "Tool" | "Check" | "App" | "Reply"; text: string; code?: string };
 
-/** One example request through each AI system, shown in the opening. The steps are real, the requests are made up. */
-export const traces: { name: string; where: string; href: string; input: string; steps: Step[] }[] = [
+/** One example request through each AI system at work, shown under Experience. The steps are real, the requests are made up. */
+export const traces: { name: string; input: string; steps: Step[] }[] = [
   {
     name: "Qe'ra",
-    where: "Smart-home assistant, from my day job",
-    href: "/#qera",
     input: "Turn off the living room lights",
     steps: [
       { by: "Model", text: "Turns the request into a tool call", code: "set_lights(room: \"living room\", on: false)" },
@@ -37,26 +35,12 @@ export const traces: { name: string; where: string; href: string; input: string;
   },
   {
     name: "Synex",
-    where: "Code review agent, from my day job",
-    href: "/#synex",
     input: "Merge request opened: add retry to the upload job",
     steps: [
       { by: "Tool", text: "Reads the changed files and the code that calls them" },
       { by: "Model", text: "Drafts its review findings" },
       { by: "Check", text: "A second model drops the weak ones" },
       { by: "Model", text: "Comments: \u201cA retry here can upload the same file twice.\u201d" },
-    ],
-  },
-  {
-    name: "PatchPilot",
-    where: "My project, live",
-    href: "/work/patchpilot",
-    input: "Forgot password emails not sending. What is the fix?",
-    steps: [
-      { by: "Tool", text: "Searches past incidents and release notes" },
-      { by: "Check", text: "The 1.8 workaround is stale, so it can't be the answer", code: "workarounds_v1_8" },
-      { by: "Model", text: "\u201cNothing to run by hand. Release 1.9 sends these emails through SendGrid.\u201d" },
-      { by: "Tool", text: "Attaches the incident and release note as evidence" },
     ],
   },
 ];
@@ -76,7 +60,7 @@ export const experience = {
   location: "Ahmedabad, India",
   period: "Aug 2023 – Present",
   summary:
-    "I work on two AI systems here: a smart-home assistant that acts on requests, and an agent that reviews code. I came to them from backend and product work, so I can build the whole path from the model to the screen.",
+    "I work on two AI systems: a smart-home assistant that acts on requests, and an agent that reviews code. I came to them from backend and product work, so I can build the whole path from the model to the screen.",
   areas: [
     {
       id: "qera",

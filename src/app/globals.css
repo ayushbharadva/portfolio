@@ -1,52 +1,65 @@
 @import "tailwindcss";
 
-/* Dark styles apply when <html data-theme="dark"> (set before paint in layout.tsx). */
+/* Dark styles apply when <html data-theme="dark"> (set before paint in layout.tsx). Paper always prints light. */
 @custom-variant dark {
   @media not print {
     &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
   }
 }
 
-/* Cool neutrals and one blue. The blue is the accent, and it fills the plates behind pictures. */
+/*
+ * The page is a stack of full-width blocks, each with its own colours. A .zone sets the same
+ * variables for everything inside it, so a component looks right in any of them.
+ */
 :root {
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --inset: #f1f3f7;
-  --fg: #0e1118;
-  --muted: #565e6c;
-  --line: rgb(14 17 24 / 0.11);
-  --signal: #2a4bdb;
-  --on-signal: #ffffff;
-  --bad: #b42a2a;
-  --cobalt-a: #4263f3;
-  --cobalt-b: #1e36b8;
-  --slate-a: #353e52;
-  --slate-b: #1a1f2b;
-  --ice-a: #dbe3ff;
-  --ice-b: #b3c3fb;
-  --lift: 0 1px 2px rgb(14 17 24 / 0.05), 0 12px 32px -12px rgb(14 17 24 / 0.12);
+  --ink: #1d0a1f;
+  --hot: #ff4a1c;
   color-scheme: light;
 }
+[data-theme="dark"] { color-scheme: dark; }
 
-[data-theme="dark"] {
-  --bg: #0b0d12;
-  --surface: #14171e;
-  --inset: #1f242f;
-  --fg: #eef0f5;
-  --muted: #9ba4b4;
-  --line: rgb(255 255 255 / 0.1);
-  --signal: #93abff;
-  --on-signal: #0b0d12;
-  --bad: #ff9a92;
-  --cobalt-a: #3553d6;
-  --cobalt-b: #16246f;
-  --slate-a: #2c3447;
-  --slate-b: #171b26;
-  --ice-a: #8ea3e8;
-  --ice-b: #5268b8;
-  --lift: 0 1px 0 rgb(255 255 255 / 0.04) inset;
-  color-scheme: dark;
+.zone { background: var(--bg); color: var(--fg); }
+
+:root, .zone-paper {
+  --bg: #fdf4f9; --fg: #1d0a1f; --muted: #67496a; --line: rgb(29 10 31 / 0.16);
+  --surface: #ffffff; --inset: #f8e9f2; --signal: #cc2d04; --on-signal: #ffffff; --bad: #b3122a; --big: #1d0a1f;
 }
+[data-theme="dark"], [data-theme="dark"] .zone-paper {
+  --bg: #170619; --fg: #fbeefb; --muted: #c2a8c6; --line: rgb(251 238 251 / 0.18);
+  --surface: #260e2b; --inset: #34173b; --signal: #ff7a52; --on-signal: #1d0a1f; --bad: #ff9d92; --big: #ff4a1c;
+}
+.zone-hot, .zone-blaze, [data-theme="dark"] .zone-blaze {
+  --bg: #ff4a1c; --fg: #1d0a1f; --muted: #3d0d18; --line: rgb(29 10 31 / 0.35);
+  --surface: #fff3ee; --inset: #ffd9cc; --signal: #1d0a1f; --on-signal: #ffffff; --bad: #8f0c1f; --big: #1d0a1f;
+}
+[data-theme="dark"] .zone-hot {
+  --bg: #170619; --fg: #fbeefb; --muted: #c2a8c6; --line: rgb(251 238 251 / 0.22);
+  --surface: #260e2b; --inset: #34173b; --signal: #ff4a1c; --on-signal: #1d0a1f; --bad: #ff9d92; --big: #ff4a1c;
+}
+.zone-ink {
+  --bg: #1d0a1f; --fg: #fdf1fd; --muted: #cbb2cf; --line: rgb(253 241 253 / 0.2);
+  --surface: #2e1433; --inset: #3d1f43; --signal: #ff7a52; --on-signal: #1d0a1f; --bad: #ff9d92; --big: #ff4a1c;
+}
+[data-theme="dark"] .zone-ink { --bg: #290f2e; --surface: #391a3f; --inset: #482650; }
+.zone-pink {
+  --bg: #ffa3c7; --fg: #1d0a1f; --muted: #54203c; --line: rgb(29 10 31 / 0.24);
+  --surface: #ffffff; --inset: #ffeaf2; --signal: #1d0a1f; --on-signal: #ffffff; --bad: #b3122a; --big: #1d0a1f;
+}
+[data-theme="dark"] .zone-pink {
+  --bg: #540f38; --fg: #ffe9f1; --muted: #f0b0ca; --line: rgb(255 233 241 / 0.24);
+  --surface: #2e0820; --inset: #451330; --signal: #ffa3c7; --on-signal: #1d0a1f; --bad: #ff9d92; --big: #ffa3c7;
+}
+.zone-gold {
+  --bg: #ffc022; --fg: #1d0a1f; --muted: #553507; --line: rgb(29 10 31 / 0.26);
+  --surface: #ffffff; --inset: #fff1cc; --signal: #1d0a1f; --on-signal: #ffffff; --bad: #b3122a; --big: #1d0a1f;
+}
+[data-theme="dark"] .zone-gold {
+  --bg: #4a2700; --fg: #fff1d1; --muted: #eccb8c; --line: rgb(255 241 209 / 0.24);
+  --surface: #271400; --inset: #3d2200; --signal: #ffc022; --on-signal: #1d0a1f; --bad: #ff9d92; --big: #ffc022;
+}
+/* The floating menu flips against the page, so it stands out on every block. */
+.zone-pill { --bg: #1d0a1f; --fg: #ffffff; --muted: #dac7dd; --signal: #ff7a52; }
+[data-theme="dark"] .zone-pill { --bg: #fdf1fd; --fg: #1d0a1f; --muted: #5c405f; --signal: #cc2d04; }
 
 @theme inline {
   --color-bg: var(--bg);
@@ -58,96 +71,98 @@
   --color-on-signal: var(--on-signal);
   --color-inset: var(--inset);
   --color-bad: var(--bad);
+  --color-big: var(--big);
   --font-sans: var(--nf-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--nf-mono), ui-monospace, monospace;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
-  background: var(--bg);
-}
-
-body {
-  background: var(--bg);
-  color: var(--fg);
-}
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; background: var(--bg); }
+body { background: var(--bg); color: var(--fg); }
 
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 
-.display { font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; }
+.wrap { margin-inline: auto; max-width: 104rem; padding-inline: clamp(1.25rem, 3.4vw, 3.5rem); }
 
-/* The coloured field behind a picture or a demo. */
-.plate { border-radius: 1.25rem; background: linear-gradient(155deg, var(--cobalt-a), var(--cobalt-b)); }
-.plate-ice { background: linear-gradient(155deg, var(--ice-a), var(--ice-b)); }
+/* Each block slides over the end of the one before it. */
+.panel { position: relative; margin-top: -2.5rem; border-radius: 2.5rem 2.5rem 0 0; overflow: clip; }
 
-.card { border-radius: 1rem; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--lift); }
+.display { font-weight: 750; font-stretch: 118%; letter-spacing: -0.035em; line-height: 1.05; }
+.giant { color: var(--big); font-weight: 800; font-stretch: 125%; letter-spacing: -0.055em; line-height: 0.86; }
 
-:where(a, button, input, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--signal);
-  outline-offset: 3px;
-  border-radius: 4px;
+/* Giant names drift into place as they scroll in, where the browser can tie motion to scrolling. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .drift-in { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+  }
 }
+@keyframes drift { from { transform: translateX(9vw); } }
 
-.on-plate :where(a, button):focus-visible { outline-color: #fff; }
-.on-plate .link:hover { color: inherit; }
-
+:where(a, button, input, summary, [tabindex]):focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
 ::selection { background: var(--signal); color: var(--on-signal); }
 
 .link {
   text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
-  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.22em;
-  transition: text-decoration-color 0.15s, color 0.15s;
+  transition: text-decoration-color 0.15s;
 }
-.link:hover { color: var(--signal); text-decoration-color: currentColor; }
+.link:hover { text-decoration-color: currentColor; }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 1.25rem;
+  min-height: 3rem;
+  padding: 0 1.4rem;
   border-radius: 999px;
-  font-weight: 500;
-  transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+  font-weight: 650;
+  transition: background-color 0.15s, color 0.15s, transform 0.1s;
 }
 .btn:active { transform: translateY(1px); }
 .btn-solid { background: var(--signal); color: var(--on-signal); }
-.btn-solid:hover { background: color-mix(in oklab, var(--signal) 86%, var(--fg)); }
-.btn-white { background: #fff; color: #14205e; }
-.btn-white:hover { background: #e6ebff; }
-.btn-line { border: 1px solid color-mix(in oklab, currentColor 28%, transparent); }
-.btn-line:hover { border-color: currentColor; }
+.btn-solid:hover { background: color-mix(in oklab, var(--signal) 84%, var(--bg)); }
+.btn-line { border: 2px solid currentColor; }
+.btn-line:hover { background: var(--fg); color: var(--bg); }
 
 /* Show code as it is typed: the font would turn => into an arrow. */
 code, pre, .font-mono { font-variant-ligatures: none; }
 
-/* The opening's trace: each step arrives after the one before it. */
-.step { animation: step 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 0.42s + 0.15s); }
-@keyframes step { from { opacity: 0; transform: translateY(0.5rem); } }
+/* A run: each step arrives after the one before it, under a bar that fills up. */
+.step { animation: step 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 0.45s + 0.1s); }
+.step-bar { transform-origin: left; animation: fill 0.45s linear both; animation-delay: calc(var(--i) * 0.45s); }
+[data-play="false"] :is(.step, .step-bar) { animation: none; opacity: 0; }
+@keyframes step { from { opacity: 0; transform: translateY(0.75rem); } }
+@keyframes fill { from { transform: scaleX(0); } }
+
+/* With the lights off, the pointer works as a torch in the opening. */
+.torch { display: none; }
+[data-theme="dark"] .torch {
+  display: block;
+  background: radial-gradient(circle 26rem at var(--x, 78%) var(--y, 12%), rgb(255 74 28 / 0.34), rgb(255 74 28 / 0.1) 45%, transparent 72%);
+}
+
+/* The new colours open out from the switch (src/lib/lights.ts). */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn { transition: none; }
-  .step { animation: none; }
+  .step, .step-bar { animation: none; }
 }
 
 @media print {
   .no-print { display: none !important; }
-  html { font-size: 75%; }
-  .step { animation: none; }
-  /* Paper is white: print the light colours, without the coloured fields and shadows. */
-  :root, [data-theme="dark"] {
-    --bg: #fff; --surface: #fff; --inset: #f1f3f7; --fg: #0e1118; --muted: #444b57;
-    --line: rgb(14 17 24 / 0.25); --signal: #2a4bdb; --on-signal: #fff; --bad: #b42a2a; --lift: none;
+  html { font-size: 72%; }
+  .step, .step-bar, .drift-in { animation: none !important; opacity: 1 !important; }
+  .panel { margin-top: 0; border-radius: 0; }
+  /* Paper is white: print dark text without the coloured blocks. */
+  :root, [data-theme], [data-theme] .zone, .zone {
+    --bg: #fff; --surface: #fff; --inset: #f5eef4; --fg: #1d0a1f; --muted: #4d3a50; --big: #1d0a1f;
+    --line: rgb(29 10 31 / 0.3); --signal: #1d0a1f; --on-signal: #fff; --bad: #b3122a;
     color-scheme: light;
   }
-  .plate { background: none; border: 1px solid var(--line); }
-  .plate, .plate * { box-shadow: none !important; }
-  .plate .text-white, .plate.text-white { color: var(--fg); }
-  .card, article, li { break-inside: avoid; }
+  article, li { break-inside: avoid; }
 }

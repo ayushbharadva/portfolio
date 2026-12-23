@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { projects, skills, traces, experience } from "../src/data/content";
-import { plates } from "../src/components/figures/plates";
+import { zones } from "../src/components/figures/plates";
+import { check, read, written } from "../src/lib/commands";
 import puzzle from "../src/data/chess-puzzle.json";
 
 test("every stored chess reply is readable and the answer is never listed as wrong", () => {
@@ -16,10 +17,33 @@ test("every stored chess reply is readable and the answer is never listed as wro
 
 test("every link inside the site points at something that exists", () => {
   const targets = new Set([...projects.map((p) => `/work/${p.slug}`), ...experience.areas.map((a) => `/#${a.id}`)]);
-  for (const { href } of [...traces, ...skills.flatMap((s) => s.usedIn)]) assert.ok(targets.has(href), href);
+  for (const { href } of skills.flatMap((s) => s.usedIn)) assert.ok(targets.has(href), href);
 });
 
-test("every project has a colour plate, and every trace has a step that checks the model", () => {
-  for (const { slug } of projects) assert.ok(plates[slug], slug);
+test("every project has a colour, and every trace has a step that checks the model", () => {
+  for (const { slug } of projects) assert.ok(zones[slug], slug);
   for (const { name, steps } of traces) assert.ok(steps.some((step) => step.by === "Check"), name);
+});
+
+test("the command line picks the right tool, and asks when it can't tell", () => {
+  const picks: [string, string][] = [
+    ["Turn off the lights", "set_lights(on: false)"],
+    ["turn the lights back on please", "set_lights(on: true)"],
+    ["Show me PatchPilot", 'open_project(name: "patchpilot")'],
+    ["Copy the email address", "copy_email()"],
+    ["How do I contact you?", 'show_section(id: "contact")'],
+    ["where is your resume", "open_resume()"],
+  ];
+  for (const [request, call] of picks) {
+    const reading = read(request);
+    assert.ok("call" in reading, request);
+    assert.equal(written(reading.call), call);
+  }
+  for (const request of ["Lock the front door", "Don't turn off the lights", "lights", "turn the lights on and off"]) assert.ok("ask" in read(request), request);
+});
+
+test("a repeated light command is stopped before it runs", () => {
+  const off = { tool: "set_lights", args: { on: false } } as const;
+  assert.ok(check(off, { lightsOn: true }).ok);
+  assert.ok(!check(off, { lightsOn: false }).ok);
 });

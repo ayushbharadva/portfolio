@@ -49,7 +49,7 @@ export function Drift() {
   const source = asked && newest(asked);
 
   return (
-    <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 @2xl:grid-cols-2 @2xl:gap-10">
       <div>
         <h3 className="font-semibold">What it remembers</h3>
         <ul className="mt-3 space-y-3">
@@ -108,7 +108,7 @@ export function Drift() {
               </button>
             ) : null}
           </div>
-          <div aria-live="polite" className="lg:min-h-[17rem]">
+          <div aria-live="polite" className="@2xl:min-h-[17rem]">
             {asked && source ? (
               <div className={`mt-5 border-t border-rule pt-4 transition-opacity ${outdated ? "opacity-55" : ""}`}>
                 <p className="text-[1.125rem] font-semibold">{DOCS[source].fix}</p>
