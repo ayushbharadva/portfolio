@@ -85,6 +85,8 @@ p, li { text-wrap: pretty; }
 .window { border-radius: 0.9rem; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
 
 :where(a, button, input, summary, [tabindex]):focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
+/* The box around the command field shows its focus. */
+#command:focus-visible { outline: none; }
 ::selection { background: var(--signal); color: var(--on-signal); }
 
 .link {

@@ -130,7 +130,7 @@ export function Command() {
               ))}
             </ul>
             <form
-              className="mt-3 flex items-center gap-2 rounded-xl border border-rule bg-bg p-1.5 pl-4 transition-colors focus-within:border-signal"
+              className="mt-3 flex items-center gap-2 rounded-xl border border-rule bg-bg p-1.5 pl-4 transition-colors has-[input:focus-visible]:border-signal has-[input:focus-visible]:ring-1 has-[input:focus-visible]:ring-signal"
               onSubmit={(event) => {
                 event.preventDefault();
                 send(text);
