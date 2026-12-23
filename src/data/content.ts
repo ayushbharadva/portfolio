@@ -6,7 +6,7 @@ export const profile = {
   headline: "AI Engineer",
   subline: "LLM applications, agents and RAG",
   statement: "I build LLM applications and the Python backends behind them: tool calling, agents and retrieval, with checks in code around what the model does.",
-  background: "3+ years of production software, now working on AI assistants.",
+  background: "3+ years of production software at ZURU\u00a0Tech, now working on AI assistants.",
   location: "Ahmedabad, India",
   siteUrl: "https://portfolio-ayushbharadva.vercel.app",
   repo: "https://github.com/ayushbharadva/portfolio",
@@ -35,6 +35,7 @@ export type ExperienceArea = {
 
 export const experience = {
   title: "Software Developer I",
+  company: "ZURU Tech",
   location: "Ahmedabad, India",
   period: "Aug 2023 – Present",
   summary:
@@ -94,7 +95,7 @@ export const experience = {
       id: "web-and-mobile",
       area: "Product",
       name: "Web and mobile",
-      tagline: "React and React Native product work",
+      tagline: "React and React Native across ZURU\u00a0Tech products",
       lead: "Built React and React Native features across several products, including two major React Native upgrades onto the New Architecture.",
       points: [
         "Real-time device control over MQTT and BLE, WebRTC video calling, and TurboModules that bridge a native SDK into React Native.",

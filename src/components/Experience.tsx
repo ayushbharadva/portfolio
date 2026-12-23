@@ -12,7 +12,10 @@ export function Experience() {
           <div>
             <p className="text-[1.1875rem] leading-normal">{experience.summary}</p>
             <p className="mt-4 text-muted">
-              <span className="font-medium text-fg">{experience.title}</span>, {experience.period}, {experience.location}
+              <span className="font-medium text-fg">
+                {experience.title}, <span className="whitespace-nowrap">{experience.company}</span>
+              </span>
+              , {experience.period}, {experience.location}
             </p>
           </div>
         </div>

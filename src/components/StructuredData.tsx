@@ -1,4 +1,4 @@
-import { education, profile, type Project } from "@/data/content";
+import { education, experience, profile, type Project } from "@/data/content";
 
 // schema.org Person data so search engines can tie the name to these profiles.
 const person = {
@@ -10,6 +10,8 @@ const person = {
   url: profile.siteUrl,
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Ahmedabad", addressCountry: "IN" },
+  // The role keeps the real job title, which differs from the headline above.
+  worksFor: { "@type": "EmployeeRole", roleName: experience.title, startDate: "2023-08", worksFor: { "@type": "Organization", name: experience.company } },
   alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
   sameAs: [profile.links.github, profile.links.linkedin],
   knowsAbout: [
