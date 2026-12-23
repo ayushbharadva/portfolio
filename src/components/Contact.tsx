@@ -4,19 +4,18 @@ import { ArrowOut } from "./Icons";
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="zone zone-blaze panel">
-      <div className="wrap pt-20 pb-20 lg:pt-28 lg:pb-28">
-        <h2 id="contact-title" className="display text-3xl">
+    <section id="contact" aria-labelledby="contact-title" className="wrap pb-16 lg:pb-24">
+      <div className="haze px-6 py-14 sm:px-12 lg:px-16 lg:py-24">
+        <h2 id="contact-title" className="display text-[clamp(1.875rem,3.4vw,2.75rem)]">
           Contact
         </h2>
-        <p className="mt-4 max-w-[34ch] text-[clamp(1.375rem,2.4vw,2.125rem)] leading-snug font-medium">{profile.contactLine}</p>
-        <p className="mt-14">
-          <a href={`mailto:${profile.email}`} className="giant block text-[7vw] leading-[1.1]! sm:text-[4.85vw] decoration-[0.06em] underline-offset-[0.14em] hover:underline min-[104rem]:text-[5rem]">
-            {profile.email.split("@")[0]}
-            <wbr />@{profile.email.split("@")[1]}
+        <p className="mt-4 max-w-[36rem] text-[1.1875rem] leading-normal">{profile.contactLine}</p>
+        <p className="mt-9">
+          <a href={`mailto:${profile.email}`} className="link display text-[clamp(1.125rem,3vw,2rem)]">
+            {profile.email}
           </a>
         </p>
-        <div className="mt-12 flex flex-wrap gap-3">
+        <div className="mt-9 flex flex-wrap gap-2.5">
           <CopyEmail email={profile.email} />
           <a className="btn btn-line" href={profile.links.linkedin}>
             LinkedIn <ArrowOut />

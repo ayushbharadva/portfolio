@@ -7,59 +7,42 @@
   }
 }
 
-/*
- * The page is a stack of full-width blocks, each with its own colours. A .zone sets the same
- * variables for everything inside it, so a component looks right in any of them.
- */
+/* Fog greys, with two muted tints: powder blue for actions and links, clay for checks. */
 :root {
-  --ink: #1d0a1f;
-  --hot: #ff4a1c;
+  --bg: #f3f4f5;
+  --surface: #fcfcfd;
+  --inset: #eaecef;
+  --fg: #23272e;
+  --muted: #5a616b;
+  --line: rgb(35 39 46 / 0.12);
+  --signal: #3d5c7c;
+  --on-signal: #ffffff;
+  --clay: #83604b;
+  --bad: #96463f;
+  --haze-a: #c3d2e0;
+  --haze-b: #dde2e6;
+  --haze-c: #e9d8cb;
+  --shadow: 0 1px 2px rgb(35 39 46 / 0.06), 0 24px 48px -24px rgb(35 39 46 / 0.28);
   color-scheme: light;
 }
-[data-theme="dark"] { color-scheme: dark; }
 
-.zone { background: var(--bg); color: var(--fg); }
-
-:root, .zone-paper {
-  --bg: #fdf4f9; --fg: #1d0a1f; --muted: #67496a; --line: rgb(29 10 31 / 0.16);
-  --surface: #ffffff; --inset: #f8e9f2; --signal: #cc2d04; --on-signal: #ffffff; --bad: #b3122a; --big: #1d0a1f;
+[data-theme="dark"] {
+  --bg: #15171a;
+  --surface: #1c1f23;
+  --inset: #272b30;
+  --fg: #e7e7e5;
+  --muted: #a3a8af;
+  --line: rgb(231 231 229 / 0.11);
+  --signal: #a9c1d9;
+  --on-signal: #15171a;
+  --clay: #d6b7a2;
+  --bad: #e6a59e;
+  --haze-a: #2f4152;
+  --haze-b: #252b31;
+  --haze-c: #4a3b32;
+  --shadow: 0 0 0 1px rgb(231 231 229 / 0.06), 0 28px 56px -24px rgb(0 0 0 / 0.65);
+  color-scheme: dark;
 }
-[data-theme="dark"], [data-theme="dark"] .zone-paper {
-  --bg: #170619; --fg: #fbeefb; --muted: #c2a8c6; --line: rgb(251 238 251 / 0.18);
-  --surface: #260e2b; --inset: #34173b; --signal: #ff7a52; --on-signal: #1d0a1f; --bad: #ff9d92; --big: #ff4a1c;
-}
-.zone-hot, .zone-blaze, [data-theme="dark"] .zone-blaze {
-  --bg: #ff4a1c; --fg: #1d0a1f; --muted: #3d0d18; --line: rgb(29 10 31 / 0.35);
-  --surface: #fff3ee; --inset: #ffd9cc; --signal: #1d0a1f; --on-signal: #ffffff; --bad: #8f0c1f; --big: #1d0a1f;
-}
-[data-theme="dark"] .zone-hot {
-  --bg: #170619; --fg: #fbeefb; --muted: #c2a8c6; --line: rgb(251 238 251 / 0.22);
-  --surface: #260e2b; --inset: #34173b; --signal: #ff4a1c; --on-signal: #1d0a1f; --bad: #ff9d92; --big: #ff4a1c;
-}
-.zone-ink {
-  --bg: #1d0a1f; --fg: #fdf1fd; --muted: #cbb2cf; --line: rgb(253 241 253 / 0.2);
-  --surface: #2e1433; --inset: #3d1f43; --signal: #ff7a52; --on-signal: #1d0a1f; --bad: #ff9d92; --big: #ff4a1c;
-}
-[data-theme="dark"] .zone-ink { --bg: #290f2e; --surface: #391a3f; --inset: #482650; }
-.zone-pink {
-  --bg: #ffa3c7; --fg: #1d0a1f; --muted: #54203c; --line: rgb(29 10 31 / 0.24);
-  --surface: #ffffff; --inset: #ffeaf2; --signal: #1d0a1f; --on-signal: #ffffff; --bad: #b3122a; --big: #1d0a1f;
-}
-[data-theme="dark"] .zone-pink {
-  --bg: #540f38; --fg: #ffe9f1; --muted: #f0b0ca; --line: rgb(255 233 241 / 0.24);
-  --surface: #2e0820; --inset: #451330; --signal: #ffa3c7; --on-signal: #1d0a1f; --bad: #ff9d92; --big: #ffa3c7;
-}
-.zone-gold {
-  --bg: #ffc022; --fg: #1d0a1f; --muted: #553507; --line: rgb(29 10 31 / 0.26);
-  --surface: #ffffff; --inset: #fff1cc; --signal: #1d0a1f; --on-signal: #ffffff; --bad: #b3122a; --big: #1d0a1f;
-}
-[data-theme="dark"] .zone-gold {
-  --bg: #4a2700; --fg: #fff1d1; --muted: #eccb8c; --line: rgb(255 241 209 / 0.24);
-  --surface: #271400; --inset: #3d2200; --signal: #ffc022; --on-signal: #1d0a1f; --bad: #ff9d92; --big: #ffc022;
-}
-/* The floating menu flips against the page, so it stands out on every block. */
-.zone-pill { --bg: #1d0a1f; --fg: #ffffff; --muted: #dac7dd; --signal: #ff7a52; }
-[data-theme="dark"] .zone-pill { --bg: #fdf1fd; --fg: #1d0a1f; --muted: #5c405f; --signal: #cc2d04; }
 
 @theme inline {
   --color-bg: var(--bg);
@@ -70,8 +53,8 @@
   --color-signal: var(--signal);
   --color-on-signal: var(--on-signal);
   --color-inset: var(--inset);
+  --color-clay: var(--clay);
   --color-bad: var(--bad);
-  --color-big: var(--big);
   --font-sans: var(--nf-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--nf-mono), ui-monospace, monospace;
 }
@@ -82,30 +65,33 @@ body { background: var(--bg); color: var(--fg); }
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 
-.wrap { margin-inline: auto; max-width: 104rem; padding-inline: clamp(1.25rem, 3.4vw, 3.5rem); }
+.wrap { margin-inline: auto; max-width: 82rem; padding-inline: clamp(1.25rem, 3.6vw, 3rem); }
+.display { font-weight: 500; letter-spacing: -0.028em; line-height: 1.12; }
 
-/* Each block slides over the end of the one before it. */
-.panel { position: relative; margin-top: -2.5rem; border-radius: 2.5rem 2.5rem 0 0; overflow: clip; }
-
-.display { font-weight: 750; font-stretch: 118%; letter-spacing: -0.035em; line-height: 1.05; }
-.giant { color: var(--big); font-weight: 800; font-stretch: 125%; letter-spacing: -0.055em; line-height: 0.86; }
-
-/* Giant names drift into place as they scroll in, where the browser can tie motion to scrolling. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .drift-in { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
-  }
+/* Early light behind a product window: blue at one corner, clay at the other. */
+.haze {
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(90% 120% at 0% 0%, var(--haze-a), transparent 70%),
+    radial-gradient(80% 110% at 100% 100%, var(--haze-c), transparent 70%),
+    var(--haze-b);
 }
-@keyframes drift { from { transform: translateX(9vw); } }
+.haze-warm {
+  background:
+    radial-gradient(90% 120% at 100% 0%, var(--haze-c), transparent 72%),
+    radial-gradient(70% 100% at 0% 100%, var(--haze-a), transparent 65%),
+    var(--haze-b);
+}
+.window { border-radius: 0.9rem; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
 
-:where(a, button, input, summary, [tabindex]):focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
+:where(a, button, input, summary, [tabindex]):focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
 ::selection { background: var(--signal); color: var(--on-signal); }
 
 .link {
   text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
   transition: text-decoration-color 0.15s;
 }
 .link:hover { text-decoration-color: currentColor; }
@@ -115,33 +101,31 @@ p, li { text-wrap: pretty; }
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 3rem;
-  padding: 0 1.4rem;
-  border-radius: 999px;
-  font-weight: 650;
-  transition: background-color 0.15s, color 0.15s, transform 0.1s;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 0.65rem;
+  font-weight: 500;
+  transition: background-color 0.15s, border-color 0.15s;
 }
-.btn:active { transform: translateY(1px); }
-.btn-solid { background: var(--signal); color: var(--on-signal); }
-.btn-solid:hover { background: color-mix(in oklab, var(--signal) 84%, var(--bg)); }
-.btn-line { border: 2px solid currentColor; }
-.btn-line:hover { background: var(--fg); color: var(--bg); }
+.btn-solid { background: var(--fg); color: var(--bg); }
+.btn-solid:hover { background: color-mix(in oklab, var(--fg) 86%, var(--bg)); }
+.btn-line { border: 1px solid color-mix(in oklab, currentColor 24%, transparent); }
+.btn-line:hover { border-color: currentColor; }
 
 /* Show code as it is typed: the font would turn => into an arrow. */
 code, pre, .font-mono { font-variant-ligatures: none; }
 
-/* A run: each step arrives after the one before it, under a bar that fills up. */
-.step { animation: step 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 0.45s + 0.1s); }
-.step-bar { transform-origin: left; animation: fill 0.45s linear both; animation-delay: calc(var(--i) * 0.45s); }
-[data-play="false"] :is(.step, .step-bar) { animation: none; opacity: 0; }
-@keyframes step { from { opacity: 0; transform: translateY(0.75rem); } }
-@keyframes fill { from { transform: scaleX(0); } }
+/* Steps of a run arrive one after another. */
+.step { animation: step 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 0.4s + 0.1s); }
+@keyframes step { from { opacity: 0; transform: translateY(0.4rem); } }
 
-/* With the lights off, the pointer works as a torch in the opening. */
-.torch { display: none; }
-[data-theme="dark"] .torch {
-  display: block;
-  background: radial-gradient(circle 26rem at var(--x, 78%) var(--y, 12%), rgb(255 74 28 / 0.34), rgb(255 74 28 / 0.1) 45%, transparent 72%);
+/* A small light travels along a system, from one part to the next. */
+.pulse { animation: pulse 5s linear infinite; animation-delay: calc(var(--i) * 1s); opacity: 0; }
+@keyframes pulse {
+  0% { left: 0; top: 0; opacity: 0; }
+  3% { opacity: 1; }
+  17% { opacity: 1; }
+  20%, 100% { left: 100%; top: 100%; opacity: 0; }
 }
 
 /* The new colours open out from the switch (src/lib/lights.ts). */
@@ -149,20 +133,18 @@ code, pre, .font-mono { font-variant-ligatures: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn { transition: none; }
-  .step, .step-bar { animation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
 @media print {
   .no-print { display: none !important; }
-  html { font-size: 72%; }
-  .step, .step-bar, .drift-in { animation: none !important; opacity: 1 !important; }
-  .panel { margin-top: 0; border-radius: 0; }
-  /* Paper is white: print dark text without the coloured blocks. */
-  :root, [data-theme], [data-theme] .zone, .zone {
-    --bg: #fff; --surface: #fff; --inset: #f5eef4; --fg: #1d0a1f; --muted: #4d3a50; --big: #1d0a1f;
-    --line: rgb(29 10 31 / 0.3); --signal: #1d0a1f; --on-signal: #fff; --bad: #b3122a;
+  html { font-size: 78%; }
+  .step { animation: none; }
+  :root, [data-theme="dark"] {
+    --bg: #fff; --surface: #fff; --inset: #f0f1f3; --fg: #23272e; --muted: #4a5059; --line: rgb(35 39 46 / 0.25);
+    --signal: #3d5c7c; --on-signal: #fff; --clay: #83604b; --bad: #96463f; --shadow: none;
     color-scheme: light;
   }
-  article, li { break-inside: avoid; }
+  .haze { background: none; border: 1px solid var(--line); }
+  article, li, tr { break-inside: avoid; }
 }

@@ -21,19 +21,19 @@ const shots: Record<string, { images: Shot[]; caption: string; phones?: boolean 
   },
 };
 
-export function Shots({ slug, zone }: { slug: string; zone: string }) {
+export function Shots({ slug }: { slug: string }) {
   const set = shots[slug];
   if (!set) return null;
   return (
     <figure className="mt-14 lg:mt-20">
-      <div className={set.phones ? `zone ${zone} flex justify-center gap-[6%] rounded-[1.75rem] px-6 py-10 lg:py-16` : "overflow-x-auto rounded-[1.75rem]"} {...(set.phones ? {} : { tabIndex: 0, role: "group", "aria-label": "Screenshot" })}>
+      <div className={set.phones ? "haze haze-warm flex justify-center gap-[6%] px-6 py-10 lg:py-16" : "overflow-x-auto rounded-[1.25rem] border border-rule"} {...(set.phones ? {} : { tabIndex: 0, role: "group", "aria-label": "Screenshot" })}>
         {set.images.map((shot) => (
           <Image
             key={shot.alt}
             src={shot.src}
             alt={shot.alt}
             sizes={set.phones ? "(min-width: 640px) 18rem, 40vw" : "(min-width: 1024px) 94vw, 46rem"}
-            className={set.phones ? "h-auto w-[44%] max-w-72 rounded-[1.4rem] border-[6px] border-[#1d0a1f]" : "h-auto w-full max-sm:w-[46rem] max-sm:max-w-none"}
+            className={set.phones ? "h-auto w-[44%] max-w-72 rounded-[1.4rem] border-[6px] border-[#2b3038]" : "h-auto w-full max-sm:w-[46rem] max-sm:max-w-none"}
           />
         ))}
       </div>

@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { profile, type Step } from "@/data/content";
 import { check, read, written, type Call } from "@/lib/commands";
 import { lightsOn, setLights } from "@/lib/lights";
-import { Flow } from "./Flow";
 
 const IDLE: Step[] = [
   { by: "Model", text: "Turns your words into a tool call" },
@@ -29,7 +28,7 @@ const done = (call: Call): [doing: string, reply: string] => {
   }
 };
 
-/** A command line for the page itself. "Turn off the lights" really does. */
+/** A small assistant for the page itself. "Turn off the lights" really does. Its steps follow Qe'ra, the assistant I work on. */
 export function Command() {
   const router = useRouter();
   const [text, setText] = useState("");
@@ -94,47 +93,84 @@ export function Command() {
   }
 
   const suggestions = [dark ? "Turn on the lights" : "Turn off the lights", "Show me PatchPilot", "Copy the email address", "Lock the front door"];
+  const steps = run?.steps ?? IDLE;
+  const reply = run?.steps.at(-1);
 
   return (
-    <div className="zone zone-ink no-print rounded-[1.75rem] p-5 sm:p-8">
-      <form
-        className="flex items-center gap-3 border-b-2 border-rule pb-4 focus-within:border-signal"
-        onSubmit={(event) => {
-          event.preventDefault();
-          send(text);
-        }}
-      >
-        <label htmlFor="command" className="sr-only">
-          Give this page a command
-        </label>
-        <input
-          ref={field}
-          id="command"
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          placeholder="Try a command"
-          autoComplete="off"
-          maxLength={90}
-          className="display min-w-0 flex-1 bg-transparent py-1 text-[clamp(1.125rem,2.5vw,2.125rem)] text-fg outline-none placeholder:text-muted"
-        />
-        <button type="submit" className="btn btn-solid">
-          Run
-        </button>
-      </form>
-      <ul className="mt-4 flex flex-wrap gap-2">
-        {suggestions.map((s) => (
-          <li key={s}>
-            <button type="button" onClick={() => send(s)} className="min-h-10 rounded-full bg-inset px-4 text-[0.9375rem] font-medium transition-colors hover:bg-signal hover:text-on-signal">
-              {s}
-            </button>
-          </li>
-        ))}
-      </ul>
-      <div aria-live="polite" className="mt-7 xl:min-h-[11.5rem]">
-        {run ? <p className="sr-only">You asked: {run.request}</p> : null}
-        <Flow key={run?.id ?? 0} steps={run?.steps ?? IDLE} />
+    <div className="haze no-print mt-12 p-2.5 sm:p-8 lg:mt-16 lg:p-12">
+      <div className="window mx-auto max-w-[66rem]">
+        <div className="flex flex-wrap justify-between gap-x-4 border-b border-rule px-4 py-3 text-[0.9375rem] sm:px-6">
+          <h2 className="font-medium">An assistant for this page</h2>
+          <p className="text-muted">Runs on a few rules, not a live model</p>
+        </div>
+        <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2">
+          <div className="flex flex-col p-4 sm:p-6 md:min-h-[24rem]">
+            <div aria-live="polite" className="flex-1 space-y-3" key={run?.id ?? 0}>
+              {run && reply ? (
+                <>
+                  <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-inset px-4 py-2.5">
+                    <span className="sr-only">You: </span>
+                    {run.request}
+                  </p>
+                  <p className="step w-fit max-w-[90%] py-1.5" style={{ "--i": run.steps.length - 1 } as React.CSSProperties}>
+                    {reply.text.replace(/[\u201c\u201d]/g, "")}
+                  </p>
+                </>
+              ) : (
+                <p className="max-w-[90%] py-1.5">Tell me what to do on this page, or pick one of these. The steps show how each request is handled.</p>
+              )}
+            </div>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {suggestions.map((s) => (
+                <li key={s}>
+                  <button type="button" onClick={() => send(s)} className="min-h-9 rounded-lg border border-rule px-3 text-[0.9375rem] transition-colors hover:border-signal hover:text-signal">
+                    {s}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <form
+              className="mt-3 flex items-center gap-2 rounded-xl border border-rule bg-bg p-1.5 pl-4 transition-colors focus-within:border-signal"
+              onSubmit={(event) => {
+                event.preventDefault();
+                send(text);
+              }}
+            >
+              <label htmlFor="command" className="sr-only">
+                Give this page a command
+              </label>
+              <input
+                ref={field}
+                id="command"
+                value={text}
+                onChange={(event) => setText(event.target.value)}
+                placeholder="Type a request"
+                autoComplete="off"
+                maxLength={90}
+                className="min-w-0 flex-1 bg-transparent text-fg outline-none placeholder:text-muted"
+              />
+              <button type="submit" className="btn btn-solid min-h-10!">
+                Send
+              </button>
+            </form>
+          </div>
+
+          <div className="border-t border-rule bg-inset/60 p-4 sm:p-6 md:border-t-0 md:border-l">
+            <h3 className="text-[0.9375rem] text-muted">What happens to a request</h3>
+            <ol key={run?.id ?? 0} className="mt-5">
+              {steps.map((step, i) => (
+                <li key={step.by} className="step relative pb-6 pl-7 last:pb-0" style={{ "--i": i } as React.CSSProperties}>
+                  {i < steps.length - 1 ? <span aria-hidden className="absolute top-4 bottom-[-0.35rem] left-[4.5px] w-px bg-rule" /> : null}
+                  <span aria-hidden className={`absolute top-[0.45rem] left-0 h-2.5 w-2.5 rounded-full ${step.by === "Check" ? "bg-clay" : "bg-signal"}`} />
+                  <p className={`font-medium ${step.by === "Check" ? "text-clay" : ""}`}>{step.by}</p>
+                  <p className="text-muted">{step.text}</p>
+                  {step.code ? <code className="mt-2 inline-block max-w-full rounded-md border border-rule bg-surface px-2.5 py-1.5 font-mono text-[0.8125rem] leading-5 break-words">{step.code}</code> : null}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </div>
-      <p className="mt-6 text-[0.9375rem] text-muted">Runs on a few rules in the page, not a live model. The steps follow Qe&apos;ra, the assistant I work on, simplified.</p>
     </div>
   );
 }

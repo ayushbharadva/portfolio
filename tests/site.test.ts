@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { projects, skills, traces, experience } from "../src/data/content";
-import { zones } from "../src/components/figures/plates";
+import { projects, skills, experience } from "../src/data/content";
 import { check, read, written } from "../src/lib/commands";
 import puzzle from "../src/data/chess-puzzle.json";
 
@@ -20,9 +19,14 @@ test("every link inside the site points at something that exists", () => {
   for (const { href } of skills.flatMap((s) => s.usedIn)) assert.ok(targets.has(href), href);
 });
 
-test("every project has a colour, and every trace has a step that checks the model", () => {
-  for (const { slug } of projects) assert.ok(zones[slug], slug);
-  for (const { name, steps } of traces) assert.ok(steps.some((step) => step.by === "Check"), name);
+test("every project has a walkthrough, and every AI system at work has a step that checks the model", () => {
+  for (const { slug, story } of projects) assert.equal(story.length, 4, slug);
+  for (const { id, parts } of experience.areas.filter((a) => a.parts)) assert.ok(parts!.some((part) => part.check), id);
+});
+
+test("the chess walkthrough uses a wrong move and reply from the stored data", () => {
+  assert.ok(puzzle.refutations[0].split(" ").includes("g1e1e4e1c"));
+  assert.equal(puzzle.moves[0], "e8f6");
 });
 
 test("the command line picks the right tool, and asks when it can't tell", () => {

@@ -2,34 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import puzzle from "@/data/chess-puzzle.json";
+import { isDark, play, SQUARES, START, type Piece } from "./chess";
 import { PIECES } from "./pieces";
 
-type Piece = { id: number; kind: string; square: string };
-
 const NAMES: Record<string, string> = { K: "king", Q: "queen", R: "rook", B: "bishop", N: "knight", P: "pawn" };
-const FILES = "abcdefgh";
-const SQUARES = [..."87654321"].flatMap((rank) => [...FILES].map((file) => file + rank));
 
-function readFen(fen: string): Piece[] {
-  const pieces: Piece[] = [];
-  let at = 0;
-  for (const c of fen.split(" ")[0]) {
-    if (c === "/") continue;
-    if (/\d/.test(c)) at += Number(c);
-    else pieces.push({ id: pieces.length, kind: (c === c.toUpperCase() ? "w" : "b") + c.toUpperCase(), square: SQUARES[at++] });
-  }
-  return pieces;
-}
-
-const play = (pieces: Piece[], move: string) =>
-  pieces.filter((p) => p.square !== move.slice(2, 4)).map((p) => (p.square === move.slice(0, 2) ? { ...p, square: move.slice(2, 4) } : p));
 const on = (pieces: Piece[], square: string) => pieces.find((p) => p.square === square);
 const nameOf = (piece: Piece) => `${piece.kind[0] === "w" ? "white" : "black"} ${NAMES[piece.kind[1]]}`;
 
 // Each token is a wrong move, the reply that punishes it, and a letter for the reason.
 const replies = puzzle.refutations.map((line) => new Map(line.split(" ").map((t) => [t.slice(0, 4), { reply: t.slice(4, 8), reason: t[8] }])));
 
-const START = readFen(puzzle.fen);
 const PROMPT = "You play White. Pick a piece, then the square to move it to.";
 type Phase = "ready" | "watching" | "wrong" | "solved";
 
@@ -134,7 +117,7 @@ export function Puzzle() {
       <div ref={grid} role="group" aria-label="Chess board. Use the arrow keys to move between squares." onKeyDown={steer} className="relative aspect-square w-full max-w-[36rem] overflow-hidden rounded-xl select-none">
         <div className="grid h-full grid-cols-8">
           {SQUARES.map((square, i) => {
-            const dark = (i + Math.floor(i / 8)) % 2 === 1;
+            const dark = isDark(i);
             const piece = on(board, square);
             const target = targets.includes(square);
             const marked = picked === square || last?.slice(0, 2) === square || last?.slice(2) === square;
@@ -147,9 +130,9 @@ export function Puzzle() {
                 onClick={() => select(square)}
                 aria-label={`${square}${piece ? `, ${nameOf(piece)}` : ""}${target ? ", can move here" : ""}`}
                 aria-pressed={picked === square}
-                className={`relative aspect-square focus-visible:z-10 focus-visible:!rounded-none focus-visible:!outline-offset-[-4px] ${marked ? (dark ? "bg-[#e8a800]" : "bg-[#ffd75e]") : dark ? "bg-[#e8764b]" : "bg-[#ffe9dd]"}`}
+                className={`relative aspect-square focus-visible:z-10 focus-visible:!rounded-none focus-visible:!outline-offset-[-4px] ${marked ? (dark ? "bg-[#c5a469]" : "bg-[#ecd9a8]") : dark ? "bg-[#8fa3b8]" : "bg-[#e6ebf0]"}`}
               >
-                {target ? <span className={`absolute inset-0 m-auto rounded-full ${piece ? "h-[88%] w-[88%] border-[5px] border-[#1d0a1f]/60" : "h-[30%] w-[30%] bg-[#1d0a1f]/45"}`} /> : null}
+                {target ? <span className={`absolute inset-0 m-auto rounded-full ${piece ? "h-[88%] w-[88%] border-[5px] border-[#23272e]/60" : "h-[30%] w-[30%] bg-[#23272e]/45"}`} /> : null}
               </button>
             );
           })}

@@ -4,16 +4,16 @@ import { ImageResponse } from "next/og";
 import { profile } from "@/data/content";
 
 // Icons and share images can't read the site's CSS, so its typeface and colours are repeated here.
-const colors = { plate: "#ff4a1c", text: "#1d0a1f" };
+const colors = { plate: "#f3f4f5", text: "#23272e", muted: "#5a616b", signal: "#3d5c7c" };
 
 // Read from @fontsource at build time, so no network fetch is needed.
-const file = (weight: number) => readFile(join(process.cwd(), `node_modules/@fontsource/archivo/files/archivo-latin-${weight}-normal.woff`));
+const file = (weight: number) => readFile(join(process.cwd(), `node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-${weight}-normal.woff`));
 
 async function fonts() {
-  const [regular, bold] = await Promise.all([file(600), file(800)]);
+  const [regular, bold] = await Promise.all([file(500), file(600)]);
   return [
-    { name: "Archivo", data: regular, weight: 600 as const, style: "normal" as const },
-    { name: "Archivo", data: bold, weight: 800 as const, style: "normal" as const },
+    { name: "Instrument Sans", data: regular, weight: 500 as const, style: "normal" as const },
+    { name: "Instrument Sans", data: bold, weight: 600 as const, style: "normal" as const },
   ];
 }
 
@@ -27,13 +27,13 @@ export async function iconImage(size: number, radius: number) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: colors.plate,
+          background: colors.text,
           borderRadius: radius,
-          fontFamily: "Archivo",
-          fontWeight: 800,
-          fontSize: size * 0.56,
+          fontFamily: "Instrument Sans",
+          fontWeight: 600,
+          fontSize: size * 0.5,
           letterSpacing: size * -0.035,
-          color: colors.text,
+          color: colors.plate,
         }}
       >
         AB
@@ -43,8 +43,8 @@ export async function iconImage(size: number, radius: number) {
   );
 }
 
-/** The preview card shown when a page is shared: two big lines, then one sentence. */
-export async function shareImage(first: string, second: string, line: string, background = colors.plate) {
+/** The preview card shown when a page is shared: a name, what it is, then one sentence. */
+export async function shareImage(first: string, second: string, line: string) {
   return new ImageResponse(
     (
       <div
@@ -54,19 +54,20 @@ export async function shareImage(first: string, second: string, line: string, ba
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "68px 72px 60px",
-          background,
+          padding: "72px 80px 64px",
+          background: "linear-gradient(120deg, #c9d6e2 0%, #e6e9ec 48%, #ecdfd5 100%)",
           color: colors.text,
-          fontFamily: "Archivo",
+          fontFamily: "Instrument Sans",
+          fontWeight: 500,
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 132, fontWeight: 800, lineHeight: 1, letterSpacing: -6 }}>{first}</div>
-          <div style={{ marginTop: 6, fontSize: second.length > 14 ? 56 : 132, fontWeight: 800, lineHeight: 1.05, letterSpacing: second.length > 14 ? -2.5 : -6, color: second.length > 14 ? colors.text : "#ffffff" }}>{second}</div>
+        <div style={{ display: "flex", flexDirection: "column", letterSpacing: -3 }}>
+          <div style={{ fontSize: 104, lineHeight: 1.08 }}>{first}</div>
+          <div style={{ fontSize: second.length > 14 ? 60 : 104, lineHeight: 1.12, color: colors.signal }}>{second}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 34, fontWeight: 600, lineHeight: 1.35, maxWidth: 1000 }}>{line}</div>
-          <div style={{ marginTop: 28, fontSize: 26, fontWeight: 600 }}>{new URL(profile.siteUrl).host}</div>
+          <div style={{ fontSize: 34, lineHeight: 1.4, maxWidth: 1000 }}>{line}</div>
+          <div style={{ marginTop: 28, fontSize: 26, color: colors.muted }}>{new URL(profile.siteUrl).host}</div>
         </div>
       </div>
     ),

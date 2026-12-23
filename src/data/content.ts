@@ -19,31 +19,7 @@ export const profile = {
   contactLine: "I'm open to AI Engineer, Applied AI and LLM application roles. Email is the fastest way to reach me.",
 };
 
-export type Step = { by: "Model" | "Tool" | "Check" | "App" | "Reply"; text: string; code?: string };
-
-/** One example request through each AI system at work, shown under Experience. The steps are real, the requests are made up. */
-export const traces: { name: string; input: string; steps: Step[] }[] = [
-  {
-    name: "Qe'ra",
-    input: "Turn off the living room lights",
-    steps: [
-      { by: "Model", text: "Turns the request into a tool call", code: "set_lights(room: \"living room\", on: false)" },
-      { by: "Check", text: "Not a repeat, and within the round and usage limits" },
-      { by: "App", text: "Runs the command on the device and reports the result" },
-      { by: "Model", text: "\u201cThe living room lights are off.\u201d" },
-    ],
-  },
-  {
-    name: "Synex",
-    input: "Merge request opened: add retry to the upload job",
-    steps: [
-      { by: "Tool", text: "Reads the changed files and the code that calls them" },
-      { by: "Model", text: "Drafts its review findings" },
-      { by: "Check", text: "A second model drops the weak ones" },
-      { by: "Model", text: "Comments: \u201cA retry here can upload the same file twice.\u201d" },
-    ],
-  },
-];
+export type Step = { by: "Model" | "Check" | "App" | "Reply"; text: string; code?: string };
 
 export type ExperienceArea = {
   id: string;
@@ -53,6 +29,8 @@ export type ExperienceArea = {
   lead: string;
   points: string[];
   tags: string[];
+  /** The parts a request passes through, in order. */
+  parts?: { name: string; does: string; check?: boolean }[];
 };
 
 export const experience = {
@@ -74,6 +52,13 @@ export const experience = {
         "Works by voice and text: speech-to-text feeds the model, and replies are cleaned of markdown and symbols before text-to-speech. The system prompt keeps Qe'ra to smart-home requests and has it ask a clarifying question when a request is ambiguous.",
       ],
       tags: ["LLM (OpenAI API)", "Function calling", "PostgreSQL", "Speech-to-text and text-to-speech"],
+      parts: [
+        { name: "App", does: "Takes a request by voice or text" },
+        { name: "Backend", does: "Adds the prompt, the tools and the conversation so far" },
+        { name: "Model", does: "Answers with a tool call" },
+        { name: "Checks", does: "Stop repeats, extra tool rounds and late requests", check: true },
+        { name: "Device", does: "The app runs the command and reports the result" },
+      ],
     },
     {
       id: "synex",
@@ -86,6 +71,13 @@ export const experience = {
         "A critic model then reads the findings and filters out the weak ones before anything is posted.",
       ],
       tags: ["LangGraph", "Tool calling", "Code retrieval", "GitLab and GitHub"],
+      parts: [
+        { name: "Event", does: "A merge request opens in GitLab or GitHub" },
+        { name: "Tools", does: "Read the changed files and the code around them" },
+        { name: "Model", does: "Writes its review findings" },
+        { name: "Critic", does: "A second model filters out the weak ones", check: true },
+        { name: "Comments", does: "Posted on the merge request, in context" },
+      ],
     },
     {
       id: "octopus-home",
@@ -131,6 +123,8 @@ export type Project = {
   repo: string;
   live?: string;
   figure: { title: string; note: string };
+  /** The walkthrough on the front page. Each stage has its own picture in src/components/stories. */
+  story: { title: string; text: string }[];
   numbers: { value: string; label: string }[];
   blocks: Block[];
 };
@@ -150,6 +144,12 @@ export const projects: Project[] = [
       title: "Watch an old fix go stale",
       note: "A replay of the project's own demo, using the three documents in its seed folder. The live app runs this through Cognee and Mistral.",
     },
+    story: [
+      { title: "A bug comes in", text: "Someone reports that forgot-password emails aren't sending. The team has seen this before, but the answer sits in old tickets and chat." },
+      { title: "PatchPilot recalls what happened", text: "Past incidents and release notes live in a knowledge graph. It finds the report on the stuck mail worker, and the workaround the team used in 1.8." },
+      { title: "A new release changes the answer", text: "The 1.9 notes say the mail worker is gone. PatchPilot marks the 1.8 workaround as stale, so it can't be recommended any more." },
+      { title: "The answer shows its evidence", text: "The recommendation now follows 1.9 and lists the documents behind it. Forgetting the stale workaround leaves the incident record untouched." },
+    ],
     numbers: [
       { value: "12", label: "FastAPI endpoints" },
       { value: "68", label: "pytest tests" },
@@ -204,6 +204,12 @@ export const projects: Project[] = [
       title: "Play a puzzle from the app",
       note: "Puzzle 02NG1 from the app, with its real stored replies. Pieces: RhosGFX, CC0.",
     },
+    story: [
+      { title: "A beginner tries a move", text: "The rook slides over to attack the queen. It looks right, but it loses the rook." },
+      { title: "The app plays the reply", text: "Black takes the rook. Seeing the punishment teaches more than a red cross does." },
+      { title: "The reply was checked in advance", text: "There's no chess engine on the phone. Stockfish worked out the best answer to every wrong move beforehand, and the app looks it up." },
+      { title: "Then the right move makes sense", text: "The knight takes on f6 and attacks the king and the queen at once. Black can only save one of them." },
+    ],
     numbers: [
       { value: "3,200", label: "puzzles checked with Stockfish" },
       { value: "164,296", label: "wrong moves with a stored reply" },

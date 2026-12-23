@@ -51,15 +51,15 @@ export function Drift() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8 @2xl:grid-cols-2 @2xl:gap-10">
       <div>
-        <h3 className="font-semibold">What it remembers</h3>
+        <h3 className="font-medium">What it remembers</h3>
         <ul className="mt-3 space-y-3">
           {memory.map((name) => {
             const stale = isStale(name, memory);
             return (
               <li key={name} className={`rounded-xl border bg-inset p-4 ${stale ? "border-bad" : "border-rule"}`}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <span className="font-semibold">{DOCS[name].title}</span>
-                  <span className={`text-[0.875rem] ${stale ? "font-semibold text-bad" : "text-muted"}`}>{stale ? "stale, 1.9 replaced it" : name === "incidents" ? "kept for good" : "current"}</span>
+                  <span className="font-medium">{DOCS[name].title}</span>
+                  <span className={`text-[0.875rem] ${stale ? "font-medium text-bad" : "text-muted"}`}>{stale ? "stale, 1.9 replaced it" : name === "incidents" ? "kept for good" : "current"}</span>
                 </div>
                 <p className={`mt-1 text-[0.9375rem] text-muted ${stale ? "line-through decoration-bad" : ""}`}>{DOCS[name].quote}</p>
                 <button type="button" onClick={() => forget(name)} className={`mt-2 min-h-8 text-[0.9375rem] ${next === "forget" && stale ? "btn btn-solid" : "link"}`}>
@@ -87,7 +87,7 @@ export function Drift() {
       </div>
 
       <div>
-        <h3 className="font-semibold">What it answers</h3>
+        <h3 className="font-medium">What it answers</h3>
         <div className="mt-3 rounded-xl border border-rule bg-inset p-4 sm:p-5">
           <p>&ldquo;Forgot password emails not sending. What is the fix?&rdquo;</p>
           <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -111,7 +111,7 @@ export function Drift() {
           <div aria-live="polite" className="@2xl:min-h-[17rem]">
             {asked && source ? (
               <div className={`mt-5 border-t border-rule pt-4 transition-opacity ${outdated ? "opacity-55" : ""}`}>
-                <p className="text-[1.125rem] font-semibold">{DOCS[source].fix}</p>
+                <p className="text-[1.125rem] font-medium">{DOCS[source].fix}</p>
                 <p className="mt-4 text-[0.875rem] text-muted">Evidence</p>
                 <ul className="mt-1 space-y-2 text-[0.9375rem]">
                   {asked.map((name) => (
@@ -127,7 +127,7 @@ export function Drift() {
                 Ask first. Then add the 1.9 release notes and ask again to see the answer change.
               </p>
             )}
-            {outdated ? <p className="mt-4 font-semibold">Its memory changed after this answer. Ask again.</p> : null}
+            {outdated ? <p className="mt-4 font-medium">Its memory changed after this answer. Ask again.</p> : null}
           </div>
         </div>
       </div>

@@ -34,13 +34,12 @@ function useCurrentSection(home: boolean) {
   return current;
 }
 
-const style =
-  "flex min-h-11 items-center rounded-full px-2 text-muted transition-colors hover:text-fg aria-[current]:text-signal sm:px-3";
+const style = "flex min-h-11 items-center px-1.5 text-muted transition-colors hover:text-fg aria-[current]:text-fg sm:px-2.5";
 
 export function NavLinks() {
   const current = useCurrentSection(usePathname() === "/");
   return (
-    <ul className="flex text-[0.8125rem] font-semibold sm:text-[0.9375rem]">
+    <ul className="flex text-[0.8125rem] sm:text-[0.9375rem]">
       {sections.map(({ id, label }) => (
         <li key={id}>
           <Link href={`/#${id}`} aria-current={current === id ? "location" : undefined} className={style}>

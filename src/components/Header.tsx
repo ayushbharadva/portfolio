@@ -3,25 +3,21 @@ import { profile } from "@/data/content";
 import { NavLinks } from "./NavLinks";
 import { ThemeToggle } from "./ThemeToggle";
 
-/** A floating menu, so each block of colour can run to the edges of the screen. */
 export function Header() {
   return (
-    <header className="no-print pointer-events-none fixed inset-x-0 top-3 z-30 px-3 sm:top-4">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:pointer-events-auto focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-signal focus:px-4 focus:py-2 focus:text-on-signal"
-      >
+    <header className="no-print sticky top-0 z-30 border-b border-rule bg-bg/85 backdrop-blur-lg">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-fg focus:px-4 focus:py-2 focus:text-bg">
         Skip to content
       </a>
-      <div className="zone zone-pill pointer-events-auto mx-auto flex h-13 max-w-fit items-center gap-1 rounded-full pr-1.5 pl-3 shadow-[0_10px_30px_-10px_rgb(29_10_31/0.5)] sm:gap-4 sm:pl-6">
-        <Link href="/" className="display flex min-h-11 items-center text-[1.0625rem] max-[380px]:hidden">
-          <span className="hidden md:inline">{profile.name}</span>
-          <span aria-hidden className="md:hidden">
+      <div className="wrap flex h-15 items-center gap-2 sm:gap-6">
+        <Link href="/" className="flex min-h-11 items-center font-medium">
+          <span className="hidden sm:inline">{profile.name}</span>
+          <span aria-hidden className="sm:hidden">
             AB
           </span>
-          <span className="sr-only md:hidden">{profile.name}</span>
+          <span className="sr-only sm:hidden">{profile.name}</span>
         </Link>
-        <nav aria-label="Main">
+        <nav aria-label="Main" className="ml-auto">
           <NavLinks />
         </nav>
         <ThemeToggle />
