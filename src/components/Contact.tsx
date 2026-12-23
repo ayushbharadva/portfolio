@@ -11,7 +11,7 @@ export function Contact() {
         </h2>
         <p className="mt-4 max-w-[36rem] text-[1.1875rem] leading-normal">{profile.contactLine}</p>
         <p className="mt-9">
-          <a href={`mailto:${profile.email}`} className="link display text-[clamp(1.125rem,3vw,2rem)]">
+          <a href={`mailto:${profile.email}`} className="link display text-[clamp(1rem,4.6vw,2rem)]">
             {profile.email}
           </a>
         </p>
