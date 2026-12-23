@@ -122,7 +122,7 @@ export type Project = {
   when: string;
   stack: string[];
   repo: string;
-  live?: string;
+  live?: { url: string; card: string; page: string }; // where to get it, and its button on the front page and the project page
   figure: { title: string; note: string };
   /** The walkthrough on the front page. Each stage has its own picture in src/components/stories. */
   story: { title: string; text: string }[];
@@ -140,7 +140,7 @@ export const projects: Project[] = [
     when: "Jun to Jul 2026, for the WeMakeDevs × Cognee hackathon",
     stack: ["Python", "FastAPI", "Cognee", "Mistral", "Next.js", "pytest"],
     repo: "https://github.com/ayushbharadva/patch-pilot",
-    live: "https://patchpilotapp.vercel.app",
+    live: { url: "https://patchpilotapp.vercel.app", card: "Live app", page: "Open the live app" },
     figure: {
       title: "Watch an old fix go stale",
       note: "A replay of the project's own demo, using the three documents in its seed folder. The live app runs this through Cognee and Mistral.",
@@ -197,9 +197,10 @@ export const projects: Project[] = [
     name: "ChessPal",
     kind: "Offline chess app with engine-checked answers",
     line: "Teaches beginners with 3,200 puzzles, and answers every wrong move with the reply that punishes it. No account and no internet needed.",
-    status: "Pre-release",
+    status: "Live on Google Play",
     when: "Since Oct 2026",
     stack: ["React Native", "Expo", "TypeScript", "Stockfish", "Zustand", "Jest"],
+    live: { url: "https://play.google.com/store/apps/details?id=com.ayushbharadva.chess", card: "Google Play", page: "Get it on Google Play" },
     repo: "https://github.com/ayushbharadva/chesspal",
     figure: {
       title: "Play a puzzle from the app",
@@ -240,7 +241,7 @@ export const projects: Project[] = [
       },
       {
         heading: "Known limits",
-        text: "It isn't in a store yet. The checks on Android phones, the signed build and the Google Play release are still to do.",
+        text: "It's out for Android only, with no iPhone release yet. Progress is stored only on the phone, so uninstalling the app deletes it.",
       },
     ],
   },

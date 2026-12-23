@@ -20,7 +20,7 @@ npm run lint && npm run typecheck && npm test && npm run build
 - `src/data/content.ts` holds all the copy: profile, experience, projects and skills. Adding a project there creates its page, share image and sitemap entry. It also needs a working piece in `src/components/figures` and a walkthrough picture in `src/components/stories`.
 - `src/components/figures` has the working piece on each project page:
   - PatchPilot: the rule that marks old workarounds as stale.
-  - ChessPal: one puzzle with its stored replies.
+  - ChessPal: one puzzle with its stored replies, and a phone that plays the first three lessons.
 - `src/components/stories` has the scroll walkthroughs on the front page.
 - `src/lib/commands.ts` turns what a visitor types in the opening into an action on the page. It is a small set of rules, not a language model.
 - `src/app/globals.css` has the colours. One set for light and one for dark.

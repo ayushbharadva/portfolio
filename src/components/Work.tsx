@@ -27,8 +27,8 @@ export function Work() {
                   <Link href={`/work/${project.slug}`} className="btn btn-solid">
                     Try it<span className="sr-only">: {project.name}</span>
                   </Link>
-                  <a href={project.live ?? project.repo} className="btn btn-line">
-                    {project.live ? "Live app" : "Code"} <ArrowOut />
+                  <a href={project.live?.url ?? project.repo} className="btn btn-line">
+                    {project.live?.card ?? "Code"} <ArrowOut />
                   </a>
                 </div>
               </div>

@@ -53,8 +53,8 @@ export default async function ProjectPage({ params }: Props) {
           </div>
           <div className="flex flex-wrap gap-2.5 lg:justify-end">
             {project.live ? (
-              <a className="btn btn-solid" href={project.live}>
-                Open the live app <ArrowOut />
+              <a className="btn btn-solid" href={project.live.url}>
+                {project.live.page} <ArrowOut />
               </a>
             ) : null}
             <a className={`btn ${project.live ? "btn-line" : "btn-solid"}`} href={project.repo}>
