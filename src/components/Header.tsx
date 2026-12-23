@@ -10,17 +10,19 @@ export function Header() {
         Skip to content
       </a>
       <div className="wrap flex h-15 items-center gap-2 sm:gap-6">
-        <Link href="/" className="flex min-h-11 items-center font-medium">
+        <Link href="/" className="flex min-h-11 items-center font-medium max-[359px]:hidden">
           <span className="hidden sm:inline">{profile.name}</span>
           <span aria-hidden className="sm:hidden">
             AB
           </span>
           <span className="sr-only sm:hidden">{profile.name}</span>
         </Link>
-        <nav aria-label="Main" className="ml-auto">
+        <nav aria-label="Main" className="ml-auto max-[359px]:-ml-1.5">
           <NavLinks />
         </nav>
-        <ThemeToggle />
+        <span className="max-[359px]:ml-auto">
+          <ThemeToggle />
+        </span>
       </div>
     </header>
   );
