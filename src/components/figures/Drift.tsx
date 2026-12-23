@@ -123,7 +123,7 @@ export function Drift() {
                 </ul>
               </div>
             ) : (
-              <p className="mt-5 max-w-[40ch] border-t border-rule pt-4 text-[0.9375rem] text-muted">
+              <p className="mt-5 border-t border-rule pt-4 text-[0.9375rem] text-muted">
                 Ask first. Then add the 1.9 release notes and ask again to see the answer change.
               </p>
             )}

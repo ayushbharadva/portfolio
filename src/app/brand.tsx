@@ -44,7 +44,7 @@ export async function iconImage(size: number, radius: number) {
 }
 
 /** The preview card shown when a page is shared: two big lines, then one sentence. */
-export async function shareImage(first: string, second: string, line: string) {
+export async function shareImage(first: string, second: string, line: string, background = colors.plate) {
   return new ImageResponse(
     (
       <div
@@ -55,14 +55,14 @@ export async function shareImage(first: string, second: string, line: string) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "68px 72px 60px",
-          background: colors.plate,
+          background,
           color: colors.text,
           fontFamily: "Archivo",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 150, fontWeight: 800, lineHeight: 1, letterSpacing: -6 }}>{first}</div>
-          <div style={{ marginTop: 6, fontSize: second.length > 14 ? 56 : 150, fontWeight: 800, lineHeight: 1.05, letterSpacing: second.length > 14 ? -2.5 : -6, color: colors.text }}>{second}</div>
+          <div style={{ fontSize: 132, fontWeight: 800, lineHeight: 1, letterSpacing: -6 }}>{first}</div>
+          <div style={{ marginTop: 6, fontSize: second.length > 14 ? 56 : 132, fontWeight: 800, lineHeight: 1.05, letterSpacing: second.length > 14 ? -2.5 : -6, color: second.length > 14 ? colors.text : "#ffffff" }}>{second}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 34, fontWeight: 600, lineHeight: 1.35, maxWidth: 1000 }}>{line}</div>

@@ -96,7 +96,7 @@ export function Command() {
   const suggestions = [dark ? "Turn on the lights" : "Turn off the lights", "Show me PatchPilot", "Copy the email address", "Lock the front door"];
 
   return (
-    <div className="zone zone-ink rounded-[1.75rem] p-5 sm:p-8">
+    <div className="zone zone-ink no-print rounded-[1.75rem] p-5 sm:p-8">
       <form
         className="flex items-center gap-3 border-b-2 border-rule pb-4 focus-within:border-signal"
         onSubmit={(event) => {

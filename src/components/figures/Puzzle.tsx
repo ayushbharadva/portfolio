@@ -130,7 +130,7 @@ export function Puzzle() {
   }
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 @2xl:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] @2xl:items-center @2xl:gap-10">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 @2xl:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] @5xl:grid-cols-[minmax(0,36rem)_minmax(0,1fr)] @2xl:items-center @2xl:gap-10">
       <div ref={grid} role="group" aria-label="Chess board. Use the arrow keys to move between squares." onKeyDown={steer} className="relative aspect-square w-full max-w-[36rem] overflow-hidden rounded-xl select-none">
         <div className="grid h-full grid-cols-8">
           {SQUARES.map((square, i) => {

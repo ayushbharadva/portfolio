@@ -17,11 +17,12 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 ## Where things are
 
-- `src/data/content.ts` holds all the copy: profile, AI traces, experience, projects and skills. Adding a project there creates its page, share image and sitemap entry. It also needs a figure and a plate in `src/components/figures`.
+- `src/data/content.ts` holds all the copy: profile, experience, projects and skills. Adding a project there creates its page, share image and sitemap entry. It also needs a figure and a colour in `src/components/figures`.
 - `src/components/figures` has the working piece on each project page:
   - PatchPilot: the rule that marks old workarounds as stale.
   - ChessPal: one puzzle with its stored replies.
-- `src/app/globals.css` has the colours for light and dark.
+- `src/lib/commands.ts` turns what a visitor types in the opening into an action on the page. It is a small set of rules, not a language model.
+- `src/app/globals.css` has the colours. Each section is a `.zone` with its own set, for light and dark.
 - `src/app/brand.tsx` draws the icons and share images.
 
 ## Deploy
@@ -30,4 +31,4 @@ Vercel builds and deploys it. It needs no settings or environment variables.
 
 ## Credits
 
-Chess pieces by RhosGFX, CC0 1.0.
+Type: Archivo by Omnibus-Type, SIL Open Font License. Chess pieces by RhosGFX, CC0 1.0.

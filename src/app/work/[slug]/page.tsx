@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }: Props) {
           {project.numbers.map((n) => (
             <div key={n.label} className="flex flex-col-reverse justify-end">
               <dt className="mt-3 max-w-[30ch] text-[1.0625rem] text-muted">{n.label}</dt>
-              <dd className="giant text-[clamp(3rem,5vw,5.25rem)] whitespace-nowrap">{n.value}</dd>
+              <dd className="giant text-[clamp(2.5rem,5vw,5.25rem)] whitespace-nowrap">{n.value}</dd>
             </div>
           ))}
         </dl>

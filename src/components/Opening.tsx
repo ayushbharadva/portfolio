@@ -11,7 +11,7 @@ export function Opening() {
       <div className="wrap relative pt-28 pb-24 sm:pt-28 lg:pb-28">
         <h1 id="name" className="giant text-[15.2vw] sm:text-[min(9.5vw,10.6rem)]">
           <span className="block max-sm:[word-spacing:100vw]">{profile.name}</span>{" "}
-          <span className="mt-[0.06em] block text-white sm:text-right">{profile.headline}</span>
+          <span className="mt-[0.06em] block text-white sm:text-right print:text-[#1d0a1f]">{profile.headline}</span>
         </h1>
         <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-10 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)]">
           <div>
