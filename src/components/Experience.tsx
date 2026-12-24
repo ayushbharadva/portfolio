@@ -44,7 +44,7 @@ export function Experience() {
             </div>
             {area.parts ? (
               <div className="mt-9">
-                <Pipeline parts={area.parts} label={`How a request moves through ${area.name}`} />
+                <Pipeline parts={area.parts} label={`${area.name}: how a request moves through it`} />
               </div>
             ) : null}
           </article>

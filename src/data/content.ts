@@ -42,15 +42,15 @@ export const experience = {
     "I work on two AI systems: a smart-home assistant that acts on requests, and an agent that reviews code. I came to them from backend and product work, so I can build the whole path from the model to the screen.",
   areas: [
     {
-      id: "qera",
+      id: "ai-assistant",
       area: "Applied AI",
-      name: "Qe'ra",
-      tagline: "AI-powered smart-home assistant",
+      name: "AI assistant",
+      tagline: "Smart-home control by voice and text",
       lead: "Moved the assistant's LLM orchestration out of the app and onto the server. OpenAI API access, prompts, tool definitions and conversation management now live in backend services; device commands still run in the app.",
       points: [
         "Built a multi-step function-calling workflow that turns a natural-language request into structured device actions, reads back the results the app reports, and writes the confirmation reply.",
         "Added PostgreSQL persistence for conversations, turns and tool calls, with idempotency, a cap on tool rounds, request deadlines, usage limits and safety checks enforced in code.",
-        "Works by voice and text: speech-to-text feeds the model, and replies are cleaned of markdown and symbols before text-to-speech. The system prompt keeps Qe'ra to smart-home requests and has it ask a clarifying question when a request is ambiguous.",
+        "Works by voice and text: speech-to-text feeds the model, and replies are cleaned of markdown and symbols before text-to-speech. The system prompt keeps it to smart-home requests and has it ask a clarifying question when a request is ambiguous.",
       ],
       tags: ["LLM (OpenAI API)", "Function calling", "PostgreSQL", "Speech-to-text and text-to-speech"],
       parts: [
@@ -264,7 +264,7 @@ export const skills: { group: string; items: string[]; usedIn: { label: string; 
     group: "LLM applications",
     items: ["OpenAI API", "LiteLLM", "Function and tool calling", "Structured outputs", "Prompt engineering"],
     usedIn: [
-      { label: "Qe'ra", href: "/#qera" },
+      { label: "AI assistant", href: "/#ai-assistant" },
       { label: "PatchPilot", href: "/work/patchpilot" },
     ],
   },
@@ -290,7 +290,7 @@ export const skills: { group: string; items: string[]; usedIn: { label: string; 
     group: "Data and infrastructure",
     items: ["PostgreSQL", "pgvector", "Redis", "SQLite", "SQL", "Docker", "AWS", "Cloudflare R2"],
     usedIn: [
-      { label: "Qe'ra", href: "/#qera" },
+      { label: "AI assistant", href: "/#ai-assistant" },
       { label: "Octopus Home", href: "/#octopus-home" },
     ],
   },

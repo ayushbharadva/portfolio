@@ -28,7 +28,7 @@ const done = (call: Call): [doing: string, reply: string] => {
   }
 };
 
-/** A small assistant for the page itself. "Turn off the lights" really does. Its steps follow Qe'ra, the assistant I work on. */
+/** A small assistant for the page itself. "Turn off the lights" really does. Its steps follow the AI assistant I work on. */
 export function Command() {
   const router = useRouter();
   const [text, setText] = useState("");
