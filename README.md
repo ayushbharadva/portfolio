@@ -19,6 +19,7 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 - `src/data/content.ts` holds all the copy: profile, experience, projects and skills. Adding a project there creates its page, share image and sitemap entry. It also needs a working piece in `src/components/figures` and a walkthrough picture in `src/components/stories`.
 - `src/components/figures` has the working piece on each project page:
+  - pwork: the checks on the model's email, and an approval that counts for one exact text.
   - PatchPilot: the rule that marks old workarounds as stale.
   - ChessPal: one puzzle with its stored replies, and a phone that plays the first three lessons.
 - `src/components/stories` has the scroll walkthroughs on the front page.

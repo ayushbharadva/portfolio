@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/data/content";
 import { ChessPalStory } from "./ChessPalStory";
 import { PatchPilotStory } from "./PatchPilotStory";
+import { PworkStory } from "./PworkStory";
 
 const pictures: Record<string, { Picture: (props: { stage: number }) => React.ReactNode; haze: string }> = {
+  pwork: { Picture: PworkStory, haze: "haze haze-warm" },
   patchpilot: { Picture: PatchPilotStory, haze: "haze" },
   chesspal: { Picture: ChessPalStory, haze: "haze haze-warm" },
 };

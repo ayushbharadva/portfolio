@@ -3,7 +3,7 @@
 
 export type Call =
   | { tool: "set_lights"; args: { on: boolean } }
-  | { tool: "open_project"; args: { name: "patchpilot" | "chesspal" } }
+  | { tool: "open_project"; args: { name: "pwork" | "patchpilot" | "chesspal" } }
   | { tool: "show_section"; args: { id: "experience" | "work" | "skills" | "contact" } }
   | { tool: "copy_email"; args: Record<string, never> }
   | { tool: "open_resume"; args: Record<string, never> };
@@ -24,6 +24,7 @@ export function read(request: string): Reading {
     if (off === on) return { ask: "Do you want the lights on or off?" };
     return { call: { tool: "set_lights", args: { on } } };
   }
+  if (has(/\bp-?work\b|insurance|renewal/)) return { call: { tool: "open_project", args: { name: "pwork" } } };
   if (has(/patch ?pilot|incident/)) return { call: { tool: "open_project", args: { name: "patchpilot" } } };
   if (has(/chess/)) return { call: { tool: "open_project", args: { name: "chesspal" } } };
   if (has(/\b(resume|cv|résumé)\b/)) return { call: { tool: "open_resume", args: {} } };

@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { profile, type Step } from "@/data/content";
+import { profile, projects, type Step } from "@/data/content";
 import { check, read, written, type Call } from "@/lib/commands";
 import { lightsOn, setLights } from "@/lib/lights";
 
@@ -18,7 +18,7 @@ const done = (call: Call): [doing: string, reply: string] => {
     case "set_lights":
       return ["Switches the colours of the whole site", `\u201cThe lights are ${call.args.on ? "on" : "off"}.\u201d`];
     case "open_project":
-      return ["Scrolls to the project", `\u201cHere is ${call.args.name === "patchpilot" ? "PatchPilot" : "ChessPal"}.\u201d`];
+      return ["Scrolls to the project", `\u201cHere is ${projects.find((p) => p.slug === call.args.name)!.name}.\u201d`];
     case "show_section":
       return ["Scrolls to that section", "\u201cHere you go.\u201d"];
     case "copy_email":
@@ -92,7 +92,7 @@ export function Command() {
     timer.current = setTimeout(() => act(call), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1250);
   }
 
-  const suggestions = [dark ? "Turn on the lights" : "Turn off the lights", "Show me PatchPilot", "Copy the email address", "Lock the front door"];
+  const suggestions = [dark ? "Turn on the lights" : "Turn off the lights", "Show me pwork", "Copy the email address", "Lock the front door"];
   const steps = run?.steps ?? IDLE;
   const reply = run?.steps.at(-1);
 

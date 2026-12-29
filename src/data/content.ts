@@ -132,6 +132,67 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "pwork",
+    name: "pwork",
+    kind: "Agent for insurance renewals",
+    line: "Compares a renewal letter with last year's policy and writes the email that asks why the price went up. Nothing is sent without your approval.",
+    status: "Live demo with made-up papers",
+    when: "Dec 2026, for the Sarvam Year-End Hackathon",
+    stack: ["Python", "FastAPI", "LangGraph", "Sarvam AI", "MCP", "Celery", "Redis", "PostgreSQL", "pgvector", "Next.js", "Docker", "AWS", "pytest"],
+    repo: "https://github.com/ayushbharadva/agent-pwork",
+    live: { url: "https://pwork.site", card: "Live app", page: "Open the live app" },
+    figure: {
+      title: "Try to get a wrong email past the checks",
+      note: "The facts and the first draft come from the project's made-up sample papers. The checks are its own rules, ported from Python to run on this page. No model runs here.",
+    },
+    story: [
+      { title: "A renewal letter arrives", text: "It asks for ₹9,200 and says the no-claim discount is not applied. It doesn't say what you paid last year." },
+      { title: "pwork finds what changed", text: "It reads the letter, finds last year's policy and asks you about anything it isn't sure of. Python does the maths: ₹1,400 more, and a 20% discount is gone." },
+      { title: "The model writes, code checks", text: "The model writes the email to the insurer. Code compares its numbers with the papers and sends a wrong draft back." },
+      { title: "You decide", text: "An approval counts for one exact text. Change a word and you approve again. Only then is the email sent, and only once." },
+    ],
+    numbers: [
+      { value: "168 of 170", label: "facts read correctly from 40 made-up papers, with the other 2 marked for a person to check" },
+      { value: "0 of 27", label: "attempts to send an email without approval got through" },
+      { value: "326", label: "automatic tests, run on every push" },
+    ],
+    blocks: [
+      {
+        heading: "The problem",
+        text: "A renewal letter tells you what to pay, but often not what changed. To find out, you have to dig out the old policy, compare the two and write to the insurer. That is easy to put off until the policy ends.",
+      },
+      {
+        heading: "What it does",
+        text: "It takes a PDF or a photo of the letter and checks it for hidden instructions to an AI. Then it finds the old policy, compares the two and drafts the email. It can explain the result in 10 Indian languages and read it aloud. If the insurer doesn't reply in three days, it drafts a reminder, which also needs your approval.",
+      },
+      {
+        heading: "Decisions that mattered",
+        items: [
+          "The model reads and writes. Python does the maths, compares the policies and checks every number in the email.",
+          "The tool that sends email takes only the number of an approval, never a text or an address. A fooled agent can't send anything else.",
+          "The agent's state is saved in PostgreSQL, so it can wait days for an answer and continue after a restart.",
+          "The public demo has a fixed AI budget and daily limits, so a stranger can't use up all the credit.",
+        ],
+      },
+      {
+        heading: "What broke along the way",
+        items: [
+          "The document model read a wrong policy number with high confidence. Code now checks the value too, not only the confidence.",
+          "A draft swapped two correct amounts, and the check for invented numbers let it pass. There is now a check for the direction as well.",
+          "A hidden instruction scored as harmless once it was cut into two pieces, so whole pages are scored.",
+        ],
+      },
+      {
+        heading: "Testing",
+        text: "The tests use a pretend model, so they are free and run on every push. A separate script measures the real models on 40 papers: reading, search, emails, and letters that try to trick the agent.",
+      },
+      {
+        heading: "Known limits",
+        text: "All test papers are made up, so real letters can still surprise it. It compares only the premium and the discount, and its emails go to a test inbox, not to a real insurer.",
+      },
+    ],
+  },
+  {
     slug: "patchpilot",
     name: "PatchPilot",
     kind: "Incident memory for engineering teams",
@@ -265,32 +326,41 @@ export const skills: { group: string; items: string[]; usedIn: { label: string; 
     items: ["OpenAI API", "LiteLLM", "Function and tool calling", "Structured outputs", "Prompt engineering"],
     usedIn: [
       { label: "AI assistant", href: "/#ai-assistant" },
+      { label: "pwork", href: "/work/pwork" },
       { label: "PatchPilot", href: "/work/patchpilot" },
     ],
   },
   {
     group: "Agents",
     items: ["LangGraph", "Agentic workflows", "MCP (Model Context Protocol)"],
-    usedIn: [{ label: "Synex", href: "/#synex" }],
+    usedIn: [
+      { label: "pwork", href: "/work/pwork" },
+      { label: "Synex", href: "/#synex" },
+    ],
   },
   {
     group: "RAG and retrieval",
     items: ["RAG", "Embeddings", "Vector search", "Knowledge graphs (Cognee)"],
     usedIn: [
       { label: "PatchPilot", href: "/work/patchpilot" },
+      { label: "pwork", href: "/work/pwork" },
       { label: "Synex", href: "/#synex" },
     ],
   },
   {
     group: "Python backend",
     items: ["Python", "FastAPI", "Pydantic", "REST API design", "Async processing", "Background jobs"],
-    usedIn: [{ label: "PatchPilot", href: "/work/patchpilot" }],
+    usedIn: [
+      { label: "pwork", href: "/work/pwork" },
+      { label: "PatchPilot", href: "/work/patchpilot" },
+    ],
   },
   {
     group: "Data and infrastructure",
     items: ["PostgreSQL", "pgvector", "Redis", "SQLite", "SQL", "Docker", "AWS", "Cloudflare R2"],
     usedIn: [
       { label: "AI assistant", href: "/#ai-assistant" },
+      { label: "pwork", href: "/work/pwork" },
       { label: "Octopus Home", href: "/#octopus-home" },
     ],
   },
@@ -298,6 +368,7 @@ export const skills: { group: string; items: string[]; usedIn: { label: string; 
     group: "Testing and delivery",
     items: ["pytest", "Jest", "API testing", "LLM output validation", "GitHub Actions", "GitLab CI"],
     usedIn: [
+      { label: "pwork", href: "/work/pwork" },
       { label: "PatchPilot", href: "/work/patchpilot" },
       { label: "ChessPal", href: "/work/chesspal" },
     ],

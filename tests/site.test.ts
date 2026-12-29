@@ -5,6 +5,7 @@ import { check, read, written } from "../src/lib/commands";
 import puzzle from "../src/data/chess-puzzle.json";
 import app from "../src/data/chesspal-app.json";
 import { readFen, SQUARES } from "../src/components/figures/chess";
+import { DRAFT, findProblems, MISTAKES } from "../src/components/figures/email";
 
 test("every stored chess reply is readable and the answer is never listed as wrong", () => {
   puzzle.refutations.forEach((line, i) => {
@@ -24,6 +25,20 @@ test("every link inside the site points at something that exists", () => {
 test("every project has a walkthrough, and every AI system at work has a step that checks the model", () => {
   for (const { slug, story } of projects) assert.equal(story.length, 4, slug);
   for (const { id, parts } of experience.areas.filter((a) => a.parts)) assert.ok(parts!.some((part) => part.check), id);
+});
+
+test("pwork's real draft passes its checks, and every offered mistake is refused for its own reason", () => {
+  assert.deepEqual(findProblems(DRAFT), []);
+  assert.deepEqual(
+    MISTAKES.map(({ text }) => findProblems(text)),
+    [
+      ["it says 'from ₹9200', but that is the wrong way around"],
+      ["these numbers are not in the facts: 1500"],
+      ["it talks about a claim, which is not in the facts"],
+      ["the body must mention discount"],
+    ],
+  );
+  assert.deepEqual(findProblems(`${DRAFT} That is high compared to ₹7,800.`), []);
 });
 
 test("the chess walkthrough uses a wrong move and reply from the stored data", () => {
@@ -53,6 +68,7 @@ test("the command line picks the right tool, and asks when it can't tell", () =>
   const picks: [string, string][] = [
     ["Turn off the lights", "set_lights(on: false)"],
     ["turn the lights back on please", "set_lights(on: true)"],
+    ["Show me pwork", 'open_project(name: "pwork")'],
     ["Show me PatchPilot", 'open_project(name: "patchpilot")'],
     ["Copy the email address", "copy_email()"],
     ["How do I contact you?", 'show_section(id: "contact")'],

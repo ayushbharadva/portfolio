@@ -5,14 +5,14 @@ import { Fragment } from "react";
 import { ChessPalApp } from "@/components/chesspal/ChessPalApp";
 import { figures } from "@/components/figures";
 import { ArrowOut } from "@/components/Icons";
-import { Shots } from "@/components/Shots";
+import { PatchPilotShot, PworkShot } from "@/components/Shots";
 import { projectData, StructuredData } from "@/components/StructuredData";
 import { profile, projects } from "@/data/content";
 
 type Props = { params: Promise<{ slug: string }> };
 
 /** What sits in the middle of each project page. */
-const inside: Record<string, React.ReactNode> = { patchpilot: <Shots />, chesspal: <ChessPalApp /> };
+const inside: Record<string, React.ReactNode> = { pwork: <PworkShot />, patchpilot: <PatchPilotShot />, chesspal: <ChessPalApp /> };
 
 export const dynamicParams = false;
 export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
@@ -62,7 +62,7 @@ export default async function ProjectPage({ params }: Props) {
             </a>
           </div>
         </div>
-        <section aria-labelledby="figure-title" className={`${slug === "chesspal" ? "haze haze-warm" : "haze"} mt-12 p-2.5 sm:p-8 lg:mt-16 lg:p-12`}>
+        <section aria-labelledby="figure-title" className={`${slug === "patchpilot" ? "haze" : "haze haze-warm"} mt-12 p-2.5 sm:p-8 lg:mt-16 lg:p-12`}>
           <div className="window mx-auto max-w-[66rem] p-4 sm:p-8">
             <h2 id="figure-title" className="display text-[1.5rem]">
               {project.figure.title}
