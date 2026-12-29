@@ -1,6 +1,6 @@
 import { profile } from "@/data/content";
 import { Command } from "./Command";
-import { GitHubIcon, LinkedInIcon } from "./Icons";
+import { GitHubIcon, LinkedInIcon, XIcon } from "./Icons";
 
 /** Who I am in one sentence, then a small assistant that works on this page. */
 export function Opening() {
@@ -27,11 +27,14 @@ export function Opening() {
                 Resume (PDF)
               </a>
               <span className="flex">
-                <a href={profile.links.github} aria-label="GitHub" className="grid h-11 w-10 place-items-center rounded-lg text-muted transition-colors hover:text-fg">
+                <a href={profile.links.github} aria-label="GitHub" className="grid h-11 w-9 place-items-center rounded-lg text-muted transition-colors hover:text-fg">
                   <GitHubIcon />
                 </a>
-                <a href={profile.links.linkedin} aria-label="LinkedIn" className="grid h-11 w-10 place-items-center rounded-lg text-muted transition-colors hover:text-fg">
+                <a href={profile.links.linkedin} aria-label="LinkedIn" className="grid h-11 w-9 place-items-center rounded-lg text-muted transition-colors hover:text-fg">
                   <LinkedInIcon />
+                </a>
+                <a href={profile.links.x} aria-label="X" className="grid h-11 w-9 place-items-center rounded-lg text-muted transition-colors hover:text-fg">
+                  <XIcon />
                 </a>
               </span>
             </div>

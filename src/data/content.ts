@@ -15,6 +15,7 @@ export const profile = {
   links: {
     github: "https://github.com/ayushbharadva",
     linkedin: "https://www.linkedin.com/in/ayushbharadva256/",
+    x: "https://x.com/aayush_bharadva",
   },
   contactLine: "I'm open to AI Engineer, Applied AI and LLM application roles. Email is the fastest way to reach me.",
 };

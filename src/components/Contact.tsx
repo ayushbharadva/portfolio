@@ -23,6 +23,9 @@ export function Contact() {
           <a className="btn btn-line" href={profile.links.github}>
             GitHub <ArrowOut />
           </a>
+          <a className="btn btn-line" href={profile.links.x}>
+            X <ArrowOut />
+          </a>
           <a className="btn btn-line" href={profile.resume}>
             Resume (PDF)
           </a>

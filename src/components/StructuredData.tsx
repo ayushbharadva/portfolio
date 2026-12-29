@@ -13,7 +13,7 @@ const person = {
   // The role keeps the real job title, which differs from the headline above.
   worksFor: { "@type": "EmployeeRole", roleName: experience.title, startDate: "2023-08", worksFor: { "@type": "Organization", name: experience.company } },
   alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
-  sameAs: [profile.links.github, profile.links.linkedin],
+  sameAs: [profile.links.github, profile.links.linkedin, profile.links.x],
   knowsAbout: [
     "AI engineering",
     "LLM applications",
